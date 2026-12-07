@@ -39,3 +39,7 @@ Foggy teal backdrop, film grain, glass panels and soft sepia highlights for Stea
 - Buttons are rounded squares, never pills or circles: use `var(--vf-btn-radius, 8px)`, or `var(--vf-btn-radius-sm, 5px)` for buttons under about 22px tall (both in `Core/tokens.css`). Tags, badges, text fields, sliders, toggles and progress bars keep their round shape.
 - Buttons whose label starts with "Decline" are tagged `data-vf-decline` by the same script at the end of `Core/grey-lift.js` and `webkit.js` (keep the two identical) and turned red in `Core/widgets.css`.
 - Game logos (three on/off settings in the Appearance tab: "Game logos: Game Card" on, "Game List" off, "Store Page" on): `libraryroot.custom.js` (block "Game logos") swaps a game's name for its logo. Each setting loads one file from `Settings/Appearance/` (`game-logos-card.css`, `game-logos-list.css`, `store-logo.css`) that sets `--vf-game-logos-card` / `--vf-game-logos-list` / `--vf-store-logo` to 1; the script reads those. The logo address comes from `window.opener.appDetailsStore.GetLogoImages()`, so custom logos work, and the script crops each logo to its artwork (Steam's logo files have empty margins). Store pages can't see the client's artwork, so `webkit.js` asks the library window for the address over Steam's browser bridge (`SteamClient.BrowserView` message) and the library window answers only when the Store Page setting is on.
+
+## Changelog
+
+- 0.8.1: test release to check Millennium auto-update.
