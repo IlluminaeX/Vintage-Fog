@@ -1,0 +1,123 @@
+@import url("../../Core/animations.css?v=10");
+/* Vintage Fog - right-click menus, tray menu and dropdown popups */
+.ContextMenuPopupBody, .ContextMenuPopup { background: transparent !important; }
+
+.contextMenu, .DialogMenuPosition,
+.ContextMenuPopupBody .contextMenuContents {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 16%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(18px);
+  color: var(--vf-text) !important;
+  overflow: hidden;
+}
+/* the list container inside a dropdown has its own flat grey fill */
+.contextMenu > div, .contextMenu > div > div:not(.ContextMenuSeparator):not(.contextMenuItem):not(.DialogCheckbox):not(.contextMenuContents), .MenuPopup, .DialogDropDownMenu { background: transparent !important; box-shadow: none !important; }
+/* Steam's own rule for this container is !important with high specificity, so the class is repeated to outrank it */
+.DesktopUI .DialogDropDownMenu.DialogDropDownMenu.DialogDropDownMenu._DialogInputContainer { background: transparent !important; box-shadow: none !important; }
+/* items in dropdown lists (shelf picker, sort order, and so on) */
+.DialogDropDownMenu_Item {
+  border-radius: 9px !important;
+  margin: 1px 0;
+  color: var(--vf-text) !important;
+  background: transparent !important;
+  text-shadow: var(--vf-glow);
+}
+.DialogDropDownMenu_Item:hover, .DialogDropDownMenu_Item:focus, .DialogDropDownMenu_Item.gpfocus, .DialogDropDownMenu_Item.Focused {
+  background: var(--vf-accent-soft) !important;
+  color: var(--vf-highlight) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+.DialogDropDownMenu_Item [class*="OptionsRule"], .DialogDropDownMenu_Item.OptionsRule { border-color: var(--vf-border) !important; }
+
+/* grain layer: scales with the Film grain slider. Only in popup windows, where the menu is the whole window;
+   in the main window these menus are positioned by Steam and must not be changed. */
+.ContextMenuPopup .contextMenu, .ContextMenuPopup .DialogMenuPosition { position: relative; }
+.ContextMenuPopup .contextMenu::before, .ContextMenuPopup .DialogMenuPosition::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--vf-grain);
+  opacity: calc(var(--vf-grain-pct, 50) / 50);
+}
+/* the popup window already has a body; keep the outer wrapper plain */
+.ContextMenuPopupBody .contextMenu { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+
+.contextMenu, .contextMenuItem { text-shadow: var(--vf-glow); }
+.contextMenuItem {
+  border-radius: 9px !important;
+  margin: 1px 0;
+  color: var(--vf-text) !important;
+  transition: background .12s, color .12s;
+  /* Steam draws a grey top border on the item after each divider (a full-width line with curved ends) */
+  border-top: 0 !important;
+}
+.contextMenuItem:hover, .contextMenuItem.Focused, .contextMenuItem.active, .contextMenuItem:focus {
+  background: var(--vf-accent-soft) !important;
+  color: var(--vf-highlight) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+/* greyed out: Steam uses `disabled` for entries that don't apply, such as collections the game is already in */
+.contextMenuItem.disabled, .contextMenuItem.Disabled { opacity: .4; color: var(--vf-dim) !important; text-shadow: none; }
+.contextMenuItem.disabled:hover, .contextMenuItem.Disabled:hover { background: transparent !important; box-shadow: none; }
+.UpperCase.disabled::after { content: "\2713"; margin-left: 10px; color: var(--vf-accent); }
+.contextMenuItem svg { color: var(--vf-accent); }
+/* group dividers: short and centered, fading out at the ends */
+.ContextMenuSeparator, .contextMenu hr.Separator, .contextMenu.DropDown > .Rule {
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 56% !important;
+  height: 1px !important;
+  margin: 6px auto !important;
+  background: var(--vf-divider) !important;
+}
+
+/* a divider with nothing after it (the tray menu ends with one) is just a stray line */
+.ContextMenuSeparator:last-child, .contextMenu hr.Separator:last-child { display: none !important; }
+
+/* primary action (Install / Play) */
+.contextMenuItem.ContextMenuAction {
+  background: var(--vf-accent-fill) !important;
+  color: #1a1209 !important;
+  font-weight: 600;
+  text-shadow: none;
+}
+.contextMenuItem.ContextMenuAction svg, .contextMenuItem.ContextMenuAction svg * { color: #1a1209 !important; fill: #1a1209 !important; }
+
+/* ---------- Notifications bell popout ---------- */
+.NotificationHeader { padding-bottom: 8px; }
+.AllNotificationsTitle { color: var(--vf-highlight) !important; }
+button.AllNotificationsButton {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border: 0 !important;
+  border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; padding: 0 14px !important; transition: background .15s;
+}
+button.AllNotificationsButton:hover, button.AllNotificationsButton:focus { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+.NotificationsMenuEntriesContainer { display: flex; flex-direction: column; gap: 6px; }
+.NotificationsMenuEntriesContainer .StandardTemplateDesktop {
+  background: rgb(from var(--vf-deep) r g b / .45) !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important; overflow: hidden; transition: background .15s;
+}
+.NotificationsMenuEntriesContainer .StandardTemplateDesktop:hover { background: rgb(from var(--vf-mist) r g b / .12) !important; }
+.NotificationsMenuEntriesContainer .StandardTemplateDesktop img { border-radius: 8px; }
+.NotificationsMenuEntriesContainer .StandardTemplateDesktop .Title, .NotificationsMenuEntriesContainer .TimestampDesktop { color: var(--vf-dim) !important; }
+.NotificationsMenuEntriesContainer .StandardNotificationDescription { color: var(--vf-text) !important; }
+.NotificationsMenuEntriesContainer .StandardNotificationSubText span { color: var(--vf-highlight) !important; }
+
+/* Tray menu (the window titled "Menu"): on dark colour themes it was nearly black, so it gets the theme's fog:
+   a warm bank rising from the bottom right, a cool one from the top left, and a light overall haze.
+   Strength follows the Fog slider. */
+html.Menu.ContextMenuPopup .ContextMenuPopupBody .contextMenuContents {
+  background:
+    radial-gradient(ellipse 120% 60% at 100% 108%, rgb(from var(--vf-fog-c) r g b / calc(0.05 + var(--vf-fog-pct, 50) * 0.003)), transparent 72%),
+    radial-gradient(ellipse 100% 55% at -5% -6%, rgb(from var(--vf-fog-cool) r g b / calc(0.04 + var(--vf-fog-pct, 50) * 0.0024)), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 16%, transparent), transparent 70%),
+    linear-gradient(rgb(from var(--vf-mist) r g b / calc(0.03 + var(--vf-fog-pct, 50) * 0.0012)), rgb(from var(--vf-mist) r g b / calc(0.03 + var(--vf-fog-pct, 50) * 0.0012))),
+    var(--vf-menu) !important;
+}
+
+/* the hover nudge (animations.css) pushed a notification card 4px wider than the menu, which brought up a gold
+   horizontal scrollbar under it; cards here only brighten on hover, and the list never scrolls sideways */
+.NotificationsMenuEntriesContainer .StandardTemplateDesktop:hover { translate: none !important; }
+[class*="NotificationsMenuScrollable"] { overflow-x: hidden !important; }

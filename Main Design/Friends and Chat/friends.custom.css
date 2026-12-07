@@ -1,0 +1,486 @@
+@import url("../Menus/menus.css"); /* right-click menus inside the chat window use the same look as Steam's popup menus */
+/* Vintage Fog - friends list and chat */
+html.friendsui-container {
+  background-color: var(--vf-ink) !important;
+  background-image: var(--vf-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--vf-text);
+}
+body { background: transparent !important; }
+
+.titleBarContainer, .friendListFooter, .chatSectionTitle, .friendTab.socialListTab {
+  background: var(--vf-glass) !important;
+  backdrop-filter: blur(12px);
+}
+.friendTab.activeTab { background: color-mix(in srgb, var(--vf-accent) 32%, transparent) !important; color: #fff !important; }
+
+/* Steam's blue strips and grey gradient wash */
+.FriendsListInsetShadowCtn { display: none; }
+/* the friend list and the containers around it (named rather than found with div:has(.friendGroup), which made every div in the chat UI search its contents) */
+.friendGroup, .popup_chat_frame, .chat_main, .chat_main_flex, .friendsListContainer, .friendlist, .FriendsListContent, .friendlistListContainer, .listContentContainer { background: transparent !important; }
+
+/* Name colors that default to blue */
+.playerName { color: var(--vf-accent) !important; }
+
+/* small grey status lines are hard to read on the fog */
+.gameName, .richPresenceLabel { color: #cfe0e0 !important; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--vf-highlight) 22%, transparent); border-radius: 8px; }
+
+/* ---------- Friends list header, tabs and the chat side ---------- */
+.friendTab.socialListTab, .friendTab.socialListTab.activeTab {
+  background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)) !important;
+  color: var(--vf-highlight) !important;
+  border-radius: 10px;
+  margin: 0 !important; width: 100% !important; flex: 1 1 auto; box-sizing: border-box; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+.friendTab.socialListTab * { color: var(--vf-highlight) !important; }
+.friendListHeaderContainer, .friendListFooter, .chatSectionTitle { border: 0 !important; }
+.friendlist, .friendlistListContainer { background: transparent !important; }
+.friendsListSectionTitle, .friendGroupTitle { border-radius: 8px; }
+
+/* chat side: no grey wash, the fog shows through */
+.chatDialogs, .emptyChatDialogs, .ChatTabs { background: transparent !important; }
+.multiChatDialog { background: color-mix(in srgb, var(--vf-deep) 45%, transparent) !important; border-left: 1px solid var(--vf-border); }
+.emptyChatDialogs { color: var(--vf-dim); }
+.chatEntry textarea, .chatEntry .chatMessageEntry, [class*="ChatMessageEntry"] {
+  background: color-mix(in srgb, var(--vf-mist) 7%, var(--vf-glass)) !important;
+  border-radius: 12px !important;
+}
+.chatEntry button, [class*="ChatMessageEntry"] button { border-radius: 10px !important; }
+.ChatHistorySelector { background: var(--vf-glass) !important; border-radius: 12px !important; }
+.chatWindow, .chatHistory { background: transparent !important; }
+.chatHeader, .chatTitleBar { background: transparent !important; }
+.ChatTabs .chatTab, .chatTabContainer .chatTab { border-radius: 10px 10px 0 0; }
+.chatTab.active, .chatTab.activeTab { background: color-mix(in srgb, var(--vf-mist) 18%, var(--vf-glass)) !important; }
+
+/* the chat tab bar is only 9px tall with no chat open, so its window buttons hang over the empty chat area and need to stay on top of it to be clickable */
+.ChatTabs.HasWindowControls { position: relative; z-index: 20; overflow: visible !important; }
+
+/* names: gold for online friends, Steam's grey for offline ones (the gold rule above caught every name) */
+.friend.offline .playerName { color: inherit !important; }
+/* Steam's blue "online / away" text and its small icons become the theme's pale mist */
+.labelHolder.online:not(.inGame), .friend.online:not(.inGame) .statusAndName { color: var(--vf-mist) !important; }
+.friend.online:not(.inGame) .SVGIcon_Button { color: var(--vf-mist) !important; }
+/* the bar between the friends list and the chat side */
+/* the resize handle between the list and the chat: Steam gives it a 4px charcoal body with near-black edges. It keeps its grab width but
+   overlaps the chat, so all that shows is one hairline in the theme border color */
+.singleWindowDivider { background: transparent !important; border: 0 !important; border-left: 1px solid var(--vf-border) !important; width: 5px !important; min-width: 5px !important; margin-right: -6px !important; position: relative; }
+.resizingSingleWindow .singleWindowDivider, .singleWindowDivider:hover { border-left-color: var(--vf-accent) !important; }
+
+/* ================= Second pass ================= */
+/* the strip across the top: no gold line and no glass band above the window buttons; the tab bar sits straight on the fog */
+.title-area-highlight, .singleWindowFocusBar { display: none !important; }
+.ChatTabs.titleBarContainer, .ChatTabs { background: transparent !important; backdrop-filter: none !important; box-shadow: none !important; }
+
+/* chat tabs: rounded glass tabs, the open one lighter with a gold top edge */
+.ChatTabs .ChatTab { background: color-mix(in srgb, var(--vf-mist) 6%, var(--vf-glass)) !important; border-radius: 12px 12px 0 0 !important; margin-right: 3px; box-shadow: inset 0 1px 0 var(--vf-border); }
+.ChatTabs .ChatTab:hover { background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-glass)) !important; }
+.ChatTabs .ChatTab.Active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vf-mist) 22%, var(--vf-glass)), color-mix(in srgb, var(--vf-mist) 12%, var(--vf-glass))) !important;
+  box-shadow: inset 0 2px 0 var(--vf-accent), inset 1px 0 0 var(--vf-border), inset -1px 0 0 var(--vf-border) !important;
+}
+/* a clear line between the tabs and the conversation */
+.chatHistoryAndMembers, .chatStack > .ChatRoomGroupDialog_history { border-top: 1px solid transparent; }
+.chatStack { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vf-highlight) 22%, transparent); }
+
+/* dividers between chat sessions and dates: the theme's short fading line instead of Steam's dashed cyan and flat grey */
+.msg.timeDivision .preHorizDivider, .msg.timeDivision .horizDivider { background: var(--vf-divider, linear-gradient(90deg, transparent, color-mix(in srgb, var(--vf-highlight) 32%, transparent), transparent)) !important; border: 0 !important; height: 1px !important; }
+.msg.timeDivision { color: var(--vf-dim) !important; }
+.FriendChatTimeStamp { border-top-color: var(--vf-border) !important; color: var(--vf-dim) !important; }
+.speakerTimeStamp { color: var(--vf-dim) !important; }
+
+/* hovering a message: a soft mist glow instead of a flat grey box, and the reaction buttons on glass */
+.msg.MsgWithAddons:hover, .msg:hover { background: color-mix(in srgb, var(--vf-mist) 7%, transparent) !important; border-radius: 10px; }
+.msg .Addons { background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-glass)) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+
+/* the message box and its buttons */
+.chatEntry { background: color-mix(in srgb, var(--vf-deep) 55%, transparent) !important; border-top: 1px solid transparent !important; border-image: var(--vf-divider) 1 !important; }
+.chatEntryControls, .chatEntryActionsGroup { background: transparent !important; }
+.chatEntry .chatTextarea { background: color-mix(in srgb, var(--vf-mist) 8%, var(--vf-glass)) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
+.chatEntry .chatSubmitButton, .chatEntry .VoiceToggle {
+  background: color-mix(in srgb, var(--vf-mist) 13%, var(--vf-glass)) !important; border: 1px solid var(--vf-border) !important; border-radius: 10px !important; color: var(--vf-highlight) !important;
+}
+.chatEntry .chatSubmitButton:hover, .chatEntry .VoiceToggle:hover { background: color-mix(in srgb, var(--vf-mist) 24%, var(--vf-glass)) !important; }
+.chatEntry .chatSubmitButton:not(.EmoticonPickerButton):not(.EmbedButton) { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border: 0 !important; }
+.chatEntry .chatSubmitButton svg, .chatEntry .chatSubmitButton svg * { fill: currentColor; }
+.ChatMessageEntryVoice { background: transparent !important; }
+
+/* store links posted in chat: a rounded glass card with a gold price pill and button */
+.ChatMessageSteamStore { background: linear-gradient(90deg, color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)), var(--vf-glass)) !important; border-radius: 14px !important; box-shadow: inset 0 0 0 1px var(--vf-border); overflow: hidden; }
+.ChatMessageSteamStore_Header { background: linear-gradient(90deg, rgb(from var(--vf-deep) r g b / 0.6) 60%, transparent) !important; border-radius: 10px; overflow: hidden; }
+.ChatMessageSteamStore_HeaderImage, .ChatMessageSteamStore_Screenshot, .ChatMessageSteamStore_MainMedia { border-radius: 8px !important; border-color: transparent !important; overflow: hidden; }
+.ChatMessageSteamStore_PricingContainer { background: transparent !important; border: 0 !important; display: flex; gap: 6px; }
+.ChatMessageSteamStore_Pricing { background: rgb(from var(--vf-deep) r g b / 0.8) !important; color: var(--vf-highlight) !important; border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.ChatMessageSteamStore_ViewStore { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: 0 var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0 !important; text-shadow: none !important; }
+.ChatMessageSteamStore_Pricing_Discount { background: var(--vf-accent) !important; color: #1a1209 !important; }
+
+/* Friends header: the bar spans the list with even space on both sides, the buttons sit inside it,
+   and the search field fills the bar as one rounded field instead of a dark box */
+.socialTabContainer { padding: 0 6px !important; box-sizing: border-box; }
+.friendsTabButtonsContainer { padding-right: 6px !important; align-items: center; }
+.friendsTabButtonsContainer > a { display: flex; align-items: center; justify-content: center; }
+.socialSearchContainer, .socialInputContainer, .socialSearchContainer .inputContainer { background: transparent !important; height: 100% !important; display: flex; align-items: center; }
+.TabSearchActive .TabSearchButton, .TabSearchActive .tabSearchTransitionGroup { height: 100% !important; margin: 0 !important; align-items: center; }
+.friendSearchInput[type="text"], .friendSearchInput[type="text"]:focus {
+  background-color: transparent !important; box-shadow: none !important; border-radius: 10px !important; color: var(--vf-text) !important;
+  height: 26px !important; filter: none;
+}
+.friendSearchInput::placeholder { color: var(--vf-dim) !important; }
+.friendSearchInput::selection { background-color: color-mix(in srgb, var(--vf-accent) 55%, transparent) !important; }
+
+/* group chats list: Steam's grey radial wash goes, the fog shows through */
+.chatRoomListContainer, .ChatRoomList, .ChatRoomListContainerParent { background: transparent !important; }
+.ChatRoomList_Empty { color: var(--vf-dim) !important; }
+.ChatRoomListGroupItem, .chatRoomListGroupItem { background: transparent !important; border-radius: 10px; }
+.ChatRoomListGroupItem:hover, .chatRoomListGroupItem:hover { background: color-mix(in srgb, var(--vf-mist) 10%, transparent) !important; }
+.createChatRoomButton { border-radius: 8px; }
+.createChatRoomButton:hover { background: color-mix(in srgb, var(--vf-highlight) 16%, transparent) !important; }
+/* online friends group: no blue top line */
+.onlineFriends, .offlineFriends, .gameGroup { border-top-color: var(--vf-border) !important; }
+
+/* ---------- Favorites strip and drag targets ---------- */
+/* Steam draws the "drag friends here" hint and every drop outline in bright cyan; a sliver of it showed as a blue line under the header */
+.quickAccessFriendsMessage { color: var(--vf-dim) !important; border-color: rgb(from var(--vf-accent) r g b / 0.35) !important; }
+body.in_global_drag .quickAccessFriendsMessage { border-color: transparent !important; }
+.quickAccessFriends.emptyQuickAccess.hintDismissed:not(:hover) .quickAccessFriendsMessage { border-color: transparent !important; }
+.quickAccessFriends.emptyQuickAccess .quickAccessFriendsMessageDismiss { background: var(--vf-accent-soft, rgb(from var(--vf-accent) r g b / 0.25)) !important; color: var(--vf-highlight) !important; border-radius: var(--vf-btn-radius, 8px) !important; }
+.dropTargetBox, .chatRoomActiveDrop .dropTargetBox, .chatRoomVoiceChannel.voiceRoomActiveDrop .dropTargetBox { border-color: rgb(from var(--vf-accent) r g b / 0.55) !important; }
+body.in_global_drag .dropTargetBox:hover { border-color: var(--vf-accent) !important; }
+
+/* Avatars: soft corners and a themed outline instead of Steam's grey one (avatar frames are left as they are) */
+.avatarHolder img.avatar { border-radius: 6px !important; border-color: var(--vf-border) !important; }
+
+/* chat entry bar: Steam draws dark square inset shadows on the boxes holding the buttons; drop them */
+.chatEntryControls, .chatEntryActionsGroup, .ChatMessageEntryVoice { box-shadow: none !important; background: none !important; }
+.chatEntryActionsGroup { gap: 4px; }
+
+/* "Open Friends List" tab at the top of the chat window: a glass pill */
+.chatTabOpenFriendsList {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text) !important; margin: 0 6px !important; padding: 0 12px !important; height: 34px !important; align-self: center; display: flex !important; align-items: center;
+  transition: background .15s;
+}
+.chatTabOpenFriendsList:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+.chatTabOpenFriendsList svg, .chatTabOpenFriendsList path { fill: currentColor !important; }
+
+/* right-click menus open inside this window (not as their own popup), so they need their own solid backing */
+.contextMenu { background: color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .96)) !important; backdrop-filter: blur(20px); border: 1px solid var(--vf-border) !important; border-radius: 14px !important; box-shadow: 0 12px 32px rgb(0 0 0 / .55) !important; }
+
+/* emoticon picker (opens from the smiley button in chat) */
+.contextMenu .Tabs { border-bottom: 1px solid transparent !important; border-image: var(--vf-divider) 1 !important; }
+.contextMenu .Tabs .Tab { border-bottom-color: transparent !important; border-radius: 8px 8px 0 0; transition: background .15s; }
+.contextMenu .Tabs .Tab:hover { background: rgb(from var(--vf-mist) r g b / .08); }
+.contextMenu .Tabs .Tab.Active { border-bottom: 3px solid var(--vf-accent) !important; }
+.contextMenu .Tabs .Tab svg { color: var(--vf-text); }
+.contextMenu .Tabs .Tab.Active svg { color: var(--vf-highlight); }
+.contextMenu:has(.SectionTitle) .SectionTitle { color: var(--vf-dim) !important; letter-spacing: .06em; }
+.contextMenu:has(.SectionTitle) input.DialogInput {
+  background: rgb(from var(--vf-deep) r g b / .6) !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text) !important; box-shadow: none !important; padding-left: 14px !important; caret-color: var(--vf-accent);
+}
+.contextMenu:has(.SectionTitle) input.DialogInput:focus { border-color: rgb(from var(--vf-accent) r g b / .6) !important; }
+
+/* ---------- voice chat bar in a 1-on-1 chat ---------- */
+.OneOnOneVoiceRoomControls { background: color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .7)) !important; border-bottom: 1px solid transparent !important; border-image: var(--vf-divider) 1 !important; }
+.OneOnOneVoiceRoomControls .OneOnOneVoiceStatusLabel { color: var(--vf-dim) !important; }
+.OneOnOneVoiceRoomControls .friendSettingsButton { color: var(--vf-dim) !important; }
+.OneOnOneVoiceRoomControls .friendSettingsButton:hover { color: var(--vf-highlight) !important; }
+.OneOnOneVoiceRoomControls button.inviteButton {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important; border: 0 !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .3) !important; padding: 0 16px !important; text-shadow: none !important;
+}
+.OneOnOneVoiceRoomControls button.inviteButton:hover { filter: brightness(1.1); }
+.OneOnOneVoiceRoomControls .emptyFriend img.avatar { background: rgb(from var(--vf-deep) r g b / .6) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: 8px !important; }
+.OneOnOneVoiceRoomControls img.avatar { border-radius: 8px !important; }
+/* round icon buttons: close voice, and the + person invite button */
+.OneOnOneVoiceClose, .inviteAnotherFriendButton {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; color: var(--vf-text) !important; transition: background .15s;
+}
+.OneOnOneVoiceClose:hover, .inviteAnotherFriendButton:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+.OneOnOneVoiceClose svg, .inviteAnotherFriendButton svg { color: inherit !important; fill: currentColor; }
+/* the add-person icon is drawn in dark grey; make the button solid and the icon light so it reads */
+.inviteAnotherFriendButton { background: color-mix(in srgb, var(--vf-mist) 10%, rgb(from var(--vf-deep) r g b / .92)) !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 2px 8px rgb(0 0 0 / .35) !important; }
+.inviteAnotherFriendButton:hover { background: color-mix(in srgb, var(--vf-mist) 18%, rgb(from var(--vf-deep) r g b / .92)) !important; }
+.inviteAnotherFriendButton svg path, .inviteAnotherFriendButton svg g { fill: var(--vf-dim) !important; }
+.inviteAnotherFriendButton svg line { stroke: var(--vf-dim) !important; }
+.inviteAnotherFriendButton svg { width: 18px !important; height: 18px !important; }
+.inviteAnotherFriendButton { display: flex !important; align-items: center; justify-content: center; }
+.inviteAnotherFriendButton:hover svg path, .inviteAnotherFriendButton:hover svg g { fill: var(--vf-highlight) !important; }
+.inviteAnotherFriendButton:hover svg line { stroke: var(--vf-highlight) !important; }
+
+/* search and add-friend icons on the FRIENDS bar: same size, centred in the bar, off the right edge */
+.friendsTabButtonsContainer { align-self: stretch; align-items: center !important; padding-right: 8px !important; gap: 2px; }
+.friendsTabButtonsContainer .TabSearchButton { align-items: center !important; height: 28px !important; }
+.friendsTabButtonsContainer .searchIconButton, .friendsTabButtonsContainer > a {
+  display: flex !important; align-items: center; justify-content: center; width: 28px !important; height: 28px !important;
+  padding: 0 !important; margin: 0 !important; border-radius: var(--vf-btn-radius, 8px); transition: background .15s;
+}
+.friendsTabButtonsContainer .searchIconButton:hover, .friendsTabButtonsContainer > a:hover { background: rgb(from var(--vf-mist) r g b / .12); }
+.friendsTabButtonsContainer .searchIconButton svg, .friendsTabButtonsContainer > a svg { width: 18px !important; height: 18px !important; margin: 0 !important; display: block; }
+/* the icon drawings aren't centred inside their own boxes; nudge each so the visible shape sits in the middle */
+.friendsTabButtonsContainer .searchIconButton svg { transform: translateY(-1px); }
+.friendsTabButtonsContainer > a svg { transform: translate(1px, 1.5px); }
+.inviteAnotherFriendButton svg { transform: translate(-1px, -1px); }
+.friendsTabButtonsContainer .searchIconButton svg { width: 21px !important; height: 21px !important; }
+
+/* empty footer strip at the bottom of the friends list: hide it while it has nothing in it */
+.friendListFooter:not(:has(.flexRowCentered > *)) { display: none !important; }
+/* empty Group Chats message: tighter spacing so it fits Steam's largest list height without a scroll bar */
+.ChatRoomList:has(> .ChatRoomList_Empty) { padding-top: 0 !important; }
+.ChatRoomList_Empty { padding: 6px 14px 4px !important; font-size: 13px !important; line-height: 1.35 !important; }
+
+/* ---------- Confirm dialogs in the friends/chat windows (Remove as Friend, Block All Communication...) ---------- */
+/* fog glass card with rounded corners instead of the flat grey box with a gold line on top */
+.ModalPosition .ModalPosition_Content { border-radius: 16px !important; overflow: hidden; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6) !important; }
+.ModalPosition .ModalPosition_Content > .ModalPosition_TopBar { display: none !important; }
+.ModalPosition .GenericConfirmDialog {
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%), var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; backdrop-filter: blur(18px);
+}
+.ModalPosition .GenericConfirmDialog .DialogHeader { color: var(--vf-highlight) !important; text-shadow: var(--vf-glow); }
+.ModalPosition .GenericConfirmDialog .DialogBodyText, .ModalPosition .GenericConfirmDialog .DialogBodyText * { color: var(--vf-text) !important; }
+/* close X: round glass button */
+.ModalPosition .ModalPosition_Dismiss { top: 12px !important; right: 12px !important; }
+.ModalPosition .ModalPosition_Dismiss .closeButton {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--vf-btn-radius, 8px);
+  background: var(--vf-glass-ctl); box-shadow: var(--vf-glass-ctl-edge); transition: background .15s ease;
+}
+.ModalPosition .ModalPosition_Dismiss .closeButton:hover { background: var(--vf-glass-ctl-hover); }
+.ModalPosition .ModalPosition_Dismiss .closeButton svg { width: 12px; height: 12px; }
+.ModalPosition .ModalPosition_Dismiss .closeButton svg * { fill: var(--vf-highlight) !important; stroke: var(--vf-highlight) !important; }
+/* buttons: pills. Cancel is glass; the action is gold, or red in destructive dialogs */
+.ModalPosition .GenericConfirmDialog .DialogButton {
+  border-radius: var(--vf-btn-radius, 8px) !important; height: 34px; border: 0 !important; text-shadow: none !important;
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; color: var(--vf-text) !important;
+  transition: background .15s ease, box-shadow .15s ease, color .15s ease;
+}
+.ModalPosition .GenericConfirmDialog .DialogButton:hover, .ModalPosition .GenericConfirmDialog .DialogButton.gpfocus { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+.ModalPosition .GenericConfirmDialog .DialogButton.Primary { background: var(--vf-accent-fill) !important; box-shadow: none !important; color: #1a1209 !important; font-weight: 600; }
+.ModalPosition .GenericConfirmDialog .DialogButton.Primary:hover { filter: brightness(1.1); color: #1a1209 !important; }
+.ModalPosition:is(.Destructive, .vf-destructive) .GenericConfirmDialog .DialogButton.Primary {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important; color: #fde4e4 !important;
+}
+.ModalPosition:is(.Destructive, .vf-destructive) .GenericConfirmDialog .DialogButton.Primary:hover { filter: none; box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important; }
+
+/* "<friend> is typing a message...": a small glass pill with three pulsing gold dots, instead of Steam's dark band across the chat */
+.FriendChatTypingNotification {
+  width: auto !important; max-width: calc(100% - 40px); inset-inline-start: 12px !important; bottom: 8px !important;
+  padding: 5px 14px 5px 12px !important; display: flex; align-items: center; gap: 8px; box-sizing: border-box;
+  background: rgb(from var(--vf-deep) r g b / 0.72) !important; backdrop-filter: blur(10px);
+  border-radius: var(--vf-btn-radius, 8px); box-shadow: inset 0 0 0 1px var(--vf-border), 0 4px 14px rgb(0 0 0 / 0.3);
+  color: var(--vf-dim) !important; font-weight: 400 !important; font-size: 12px;
+  translate: 0 4px; transition: opacity .3s ease, translate .3s ease !important;
+}
+.FriendChatTypingNotification.FriendIsTyping { translate: 0 0; }
+.FriendChatTypingNotification::before {
+  content: ""; flex: none; width: 22px; height: 6px;
+  background:
+    radial-gradient(circle, var(--vf-accent) 2.6px, transparent 3px) 0 50% / 6px 6px no-repeat,
+    radial-gradient(circle, var(--vf-accent) 2.6px, transparent 3px) 8px 50% / 6px 6px no-repeat,
+    radial-gradient(circle, var(--vf-accent) 2.6px, transparent 3px) 16px 50% / 6px 6px no-repeat;
+  animation: vf-typing-dots 1.2s ease-in-out infinite;
+}
+@keyframes vf-typing-dots {
+  0%, 100% { background-position: 0 50%, 8px 50%, 16px 50%; opacity: .75; }
+  20% { background-position: 0 0, 8px 50%, 16px 50%; opacity: 1; }
+  40% { background-position: 0 50%, 8px 0, 16px 50%; }
+  60% { background-position: 0 50%, 8px 50%, 16px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .FriendChatTypingNotification::before { animation: none; } }
+
+/* ---------- Friends list rows: hover and the friend whose chat is open ---------- */
+.friendCategoryContainer .friend, .friendlistListContainer .friend { border-radius: 10px; margin-inline: 6px !important; transition: background-color .15s ease, box-shadow .15s ease; }
+.friend.friendStatusHover:is(:hover, .Friend_ContextMenuActive) { background: var(--vf-glass-ctl-hover) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.friend.vf-active-chat, .friend.vf-active-chat.friendStatusHover:is(:hover, .Friend_ContextMenuActive) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--vf-accent) 26%, transparent), color-mix(in srgb, var(--vf-accent) 6%, transparent) 85%), var(--vf-glass) !important;
+  box-shadow: inset 3px 0 0 var(--vf-accent), inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 40%, transparent) !important;
+}
+.friend.vf-active-chat .playerName { color: var(--vf-highlight) !important; }
+
+/* ---------- Chat box: a raised glass bar, and every button the same size with the same 8px gap ---------- */
+.chatEntry {
+  background: linear-gradient(rgb(from var(--vf-mist) r g b / 0.08), transparent), rgb(from var(--vf-deep) r g b / 0.7) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vf-highlight) 22%, transparent), 0 -8px 24px rgb(0 0 0 / 0.25);
+  padding: 10px 12px !important; align-items: flex-end !important; gap: 8px; backdrop-filter: blur(12px);
+}
+.chatEntry .chatEntryControls { gap: 8px; margin: 0 !important; padding: 0 !important; align-items: flex-end; }
+.chatEntry textarea.chatTextarea {
+  margin: 0 !important; background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)) !important;
+  border: 1px solid color-mix(in srgb, var(--vf-highlight) 22%, transparent) !important; border-radius: 14px !important;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.3) !important; padding: 12px 14px !important; line-height: 20px !important;
+  /* exactly as tall as the 46px buttons at rest (Steam sets 42px content height, so padding made it 60px) */
+  box-sizing: border-box !important; height: 46px; min-height: 46px; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.chatEntry textarea.chatTextarea:focus { border-color: color-mix(in srgb, var(--vf-accent) 65%, transparent) !important; box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.3), 0 0 0 3px color-mix(in srgb, var(--vf-accent) 18%, transparent) !important; }
+.chatEntry .chatEntryActionsContainer { margin: 0 !important; padding: 0 !important; gap: 8px; display: flex; align-items: center; }
+.chatEntry .chatEntryActionsGroup { margin: 0 !important; padding: 0 !important; gap: 8px; display: flex; align-items: center; }
+.chatEntry .ChatMessageEntryVoice { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.chatEntry .chatSubmitButton, .chatEntry .ChatMessageEntryVoice .buttonsContainer { margin: 0 !important; width: 46px !important; height: 46px !important; border-radius: 14px !important; }
+.chatEntry .chatEntryActionsGroup .chatSubmitButton, .chatEntry .ChatMessageEntryVoice .buttonsContainer {
+  background: color-mix(in srgb, var(--vf-mist) 16%, var(--vf-glass)) !important; box-shadow: var(--vf-glass-ctl-edge) !important;
+  transition: background .15s ease;
+}
+.chatEntry .chatEntryActionsGroup .chatSubmitButton:hover, .chatEntry .ChatMessageEntryVoice:not(.Disabled) .buttonsContainer:hover { background: var(--vf-glass-ctl-hover) !important; }
+
+/* voice button: its mic icon sat 2px right and 2px low; centred in the 46px button */
+.chatEntry .ChatMessageEntryVoice .VoiceToggle { display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; }
+.chatEntry .ChatMessageEntryVoice .VoiceToggleIconCtn { margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; justify-content: center; position: static !important; }
+.chatEntry .ChatMessageEntryVoice .VoiceToggleIconCtn svg { margin: 0 !important; display: block; }
+
+/* game invites in chat: a fog glass card at rest too (before, only the theme's hovered-message rule replaced Steam's grey),
+   with rounded art and the gold pill for Play Game, like the other chat actions */
+.msg.ChatMessageInvite.gameInviteMsg, .msg.ChatMessageInvite.gameInviteMsg:hover {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, color-mix(in srgb, var(--vf-highlight) 10%, transparent), transparent 70%),
+    var(--vf-glass) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border), 0 8px 22px -10px rgb(0 0 0 / .6) !important;
+}
+.msg.ChatMessageInvite.gameInviteMsg:hover {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    color-mix(in srgb, var(--vf-mist) 6%, var(--vf-glass)) !important;
+}
+.gameInviteMsg .productImage { border-radius: 10px; }
+.gameInviteMsg .DialogButton.GreenPlay {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important; border: 0 !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  font-weight: 600; text-shadow: none !important; box-shadow: 0 0 14px -4px color-mix(in srgb, var(--vf-accent) 70%, transparent) !important;
+}
+.gameInviteMsg .DialogButton.GreenPlay:hover { filter: brightness(1.1); color: #1a1209 !important; }
+.gameInviteMsg .closeButton { border-radius: var(--vf-btn-radius, 8px); }
+
+/* ---------- Workshop items posted in chat ---------- */
+.SteamPublishedFile {
+  display: block; box-sizing: border-box; max-width: 440px; padding: 10px; margin: 4px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)), var(--vf-glass)) !important;
+  border-radius: 14px !important; box-shadow: inset 0 0 0 1px var(--vf-border); overflow: hidden;
+}
+.SteamPublishedFile .ChatLargeImageContainer { display: block; border: 0 !important; border-radius: 10px !important; overflow: hidden; background: rgb(from var(--vf-deep) r g b / .7) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.SteamPublishedFile .ChatLargeImageContainer_Image, .SteamPublishedFile .ChatLargeImageContainer img { border-radius: 10px !important; display: block; }
+.SteamPublishedFile .ChatLargeImageContainer_Description { padding: 8px 2px 4px; }
+.SteamPublishedFile .ChatMessageOpenGraph_Title { color: var(--vf-highlight) !important; font-weight: 600; text-decoration: none !important; }
+.SteamPublishedFile .ChatMessageOpenGraph_Title:hover { color: var(--vf-cream, #e8dcc0) !important; }
+.SteamPublishedFile .ChatMessageOpenGraph_Description { color: var(--vf-dim) !important; }
+.SteamPublishedFile .workshopItemControls {
+  background: rgb(from var(--vf-deep) r g b / .55) !important; background-image: none !important; border: 0 !important; border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important; padding: 6px 8px !important; margin-top: 6px;
+}
+.SteamPublishedFile .workshopItemControlCtn { display: flex; align-items: center; gap: 8px; }
+.SteamPublishedFile .upvoteCount, .SteamPublishedFile .commentCount { color: var(--vf-dim) !important; background-image: none; }
+.SteamPublishedFile .general_btn {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border: 0 !important;
+  border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; cursor: pointer; transition: background .15s, color .15s;
+}
+.SteamPublishedFile .general_btn:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+.SteamPublishedFile .general_btn.toggled { background: var(--vf-accent-fill) !important; color: #1a1209 !important; box-shadow: none !important; }
+
+/* voice button: the inner toggle also had its own 1px border, which drew a second outline inside the button; the outer container carries the outline like the other three */
+.chatEntry .ChatMessageEntryVoice .VoiceToggle { border: 0 !important; background: transparent !important; border-radius: inherit !important; width: 100% !important; height: 100% !important; box-shadow: none !important; }
+.chatEntry .ChatMessageEntryVoice .buttonsContainer { border: 1px solid var(--vf-border) !important; box-sizing: border-box !important; }
+.chatEntry .chatSubmitButton, .chatEntry .VoiceToggle, .chatEntry .ChatMessageEntryVoice .buttonsContainer { border: 0 !important; }
+
+/* ---------- Friends search: a normal-looking search field ----------
+   Steam shows a bare magnifier that grows into a field when clicked. The closed state is now drawn as the same rounded field with its
+   placeholder, so there is one box that you click and type in, and the open state matches it. */
+.friendTab.socialListTab:not(.TabSearchActive) .tabLabel { display: none !important; }
+.friendTab.socialListTab:not(.TabSearchActive) .friendsTabButtonsContainer { gap: 6px; padding-right: 8px !important; }
+.friendTab.socialListTab:not(.TabSearchActive) .TabSearchButton { flex: 1 1 auto !important; min-width: 0; height: 30px !important; }
+.friendTab.socialListTab:not(.TabSearchActive) .searchIconButton {
+  width: 100% !important; height: 30px !important; justify-content: flex-start !important; gap: 8px; padding: 0 10px !important; cursor: text;
+  background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)) !important; border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border), inset 0 1px 3px rgb(0 0 0 / .3);
+}
+.friendTab.socialListTab:not(.TabSearchActive) .searchIconButton::after { content: "Search Friends"; font-size: 14px; font-style: italic; color: var(--vf-dim); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.friendTab.socialListTab:not(.TabSearchActive) .searchIconButton:hover { background: color-mix(in srgb, var(--vf-mist) 16%, var(--vf-glass)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 30%, transparent), inset 0 1px 3px rgb(0 0 0 / .3); }
+/* open state: same field, a gold edge while typing */
+.TabSearchActive .tabSearchTransitionGroup { background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-glass)); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--vf-border), inset 0 1px 3px rgb(0 0 0 / .3); }
+.TabSearchActive .tabSearchTransitionGroup:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 30%, transparent), inset 0 1px 3px rgb(0 0 0 / .3); }
+.TabSearchActive .tabSearchTransitionGroup { margin-left: 3px !important; margin-right: -4px !important; }
+.TabSearchActive .friendSearchInput, .TabSearchActive .friendSearchInput:focus { box-shadow: none !important; outline: none !important; border: 0 !important; background-color: transparent !important; }
+.TabSearchActive .searchIconButton { display: none !important; }
+.TabSearchActive .TabSearchButton { flex: 1 1 auto !important; }
+.friendSearchClear { color: var(--vf-dim) !important; }
+.friendSearchClear:hover { color: var(--vf-highlight) !important; }
+/* the FRIENDS bar no longer draws its own box around the search field: the field is the only box, in both states */
+.friendTab.socialListTab, .friendTab.socialListTab.activeTab { background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; overflow: visible; }
+
+/* open state matches the closed field exactly: same height, same drawn magnifier, same 14px italic text */
+.TabSearchActive .tabSearchTransitionGroup { height: 30px !important; }
+.TabSearchActive .socialSearchContainer, .TabSearchActive .socialInputContainer, .TabSearchActive .inputContainer { height: 30px !important; }
+.TabSearchActive .friendSearchInput { height: 30px !important; font-size: 14px !important; padding: 0 28px 0 38px !important; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cg%20transform%3D%27translate(0%2C-952.36218)%27%3E%3Cpath%20d%3D%27m%2040.99855%2C964.36216%20c%20-15.9798%2C0%20-28.9986%2C13.01864%20-28.9986%2C28.99862%200%2C15.97992%2013.0188%2C28.99862%2028.9986%2C28.99862%206.9189%2C0%2013.2881%2C-2.4349%2018.2803%2C-6.4997%20l%2023.5927%2C23.6239%20c%201.1714%2C1.1714%203.0784%2C1.1715%204.2498%2C0%201.1716%2C-1.1715%201.1716%2C-3.0783%200%2C-4.2498%20l%20-23.6239%2C-23.5926%20c%204.0649%2C-4.9923%206.4997%2C-11.3615%206.4997%2C-18.28042%200%2C-15.97998%20-13.0187%2C-28.99862%20-28.9986%2C-28.99862%20z%20m%200%2C5.99972%20c%2012.7374%2C0%2022.9989%2C10.26145%2022.9989%2C22.9989%200%2C12.73732%20-10.2615%2C22.99892%20-22.9989%2C22.99892%20-12.7374%2C0%20-22.9989%2C-10.2616%20-22.9989%2C-22.99892%200%2C-12.73745%2010.2615%2C-22.9989%2022.9989%2C-22.9989%20z%27%20fill%3D%27rgb(232%2C220%2C192)%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important; background-repeat: no-repeat !important; background-position: 10px 50% !important; background-size: 18px !important; }
+.TabSearchActive .friendSearchInput::placeholder { font-size: 14px; font-style: italic; }
+/* the thin grey lines under the profile header and above the list */
+.currentUserContainer { border-bottom: 0 !important; box-shadow: none !important; }
+.preHorizDivider:not(.msg.timeDivision *), .horizDivider:not(.msg.timeDivision *) { display: none !important; }
+/* add-friend icon: same distance from the right edge as the search field is from the left */
+.friendsTabButtonsContainer > a { margin-right: 6px !important; }
+/* price + View Store Page: one joined control, flush in the middle like the store search field and its button */
+.ChatMessageSteamStore_PricingContainer { gap: 0 !important; }
+.ChatMessageSteamStore_Pricing { border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; }
+.ChatMessageSteamStore_ViewStore { border-radius: 0 var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0 !important; }
+
+/* ---------- pasted / dropped image preview ("Upload", "Tag as Spoiler") ---------- */
+.chatFileUploadPreviewContainer {
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 12%, transparent), transparent 70%), var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; box-shadow: 0 18px 44px rgb(0 0 0 / .55) !important; backdrop-filter: blur(16px);
+}
+.chatFileUploadPreview { border-radius: 12px !important; box-shadow: 0 0 0 1px var(--vf-border), 0 6px 18px rgb(0 0 0 / .4); }
+.chatFileUploadFileName { color: var(--vf-dim) !important; }
+.chatFileUploadCancel { border-radius: var(--vf-btn-radius, 8px) !important; background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; }
+.chatFileUploadCancel:hover { background: var(--vf-glass-ctl-hover) !important; }
+.chatFileUploadCancel svg, .chatFileUploadCancel svg * { fill: var(--vf-highlight) !important; stroke: var(--vf-highlight) !important; }
+.chatFileUploadBtn.DialogButton {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 2px 8px rgb(0 0 0 / .3) !important; text-shadow: none !important; font-weight: 600;
+}
+.chatFileUploadBtn.DialogButton:hover { filter: brightness(1.08); }
+.spoilerCheckBox .DialogCheckbox { border-radius: 6px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+.spoilerCheckBox .DialogToggle_Label { color: var(--vf-text) !important; }
+
+/* "Uploading: image.png" progress card */
+.chatFileUploadProgressContainer {
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 12%, transparent), transparent 70%), var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 14px !important; box-shadow: 0 14px 34px rgb(0 0 0 / .5) !important; padding: 6px 14px 22px !important; box-sizing: border-box;
+}
+.chatFileUploadProgressName { color: var(--vf-dim) !important; text-align: center; padding: 2px 0 10px !important; font-size: 13px; }
+.chatFileUploadProgressBarContainer {
+  display: block; position: relative; width: 100% !important; height: 8px !important; min-height: 8px !important; max-height: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box;
+  border-radius: 999px !important; overflow: hidden; background: rgb(from var(--vf-deep) r g b / .7) !important; box-shadow: inset 0 0 0 1px var(--vf-border), inset 0 1px 3px rgb(0 0 0 / .4);
+}
+.chatFileUploadProgressBarContainer .DialogProgressBar_Value {
+  position: absolute !important; top: 0 !important; left: 0 !important; bottom: 0 !important; height: auto !important; display: block; margin: 0 !important; border-radius: 999px !important; background: var(--vf-accent-fill) !important; transition: width .2s ease;
+}
+
+/* Workshop / published-file card in chat: the row of counts and Rate buttons.
+   The theme's flat glass dropped Steam's icon images, so the icons are drawn here and everything is centred on one line. */
+.SteamPublishedFile .workshopItemControlCtn { align-items: center !important; gap: 4px; }
+.SteamPublishedFile .upvoteCount, .SteamPublishedFile .commentCount {
+  display: inline-flex !important; align-items: center; height: 30px !important; line-height: 1 !important; padding: 0 8px 0 0 !important; margin: 0 !important;
+  background: none !important; font-size: 14px; color: var(--vf-dim) !important;
+}
+.SteamPublishedFile .upvoteCount::before, .SteamPublishedFile .commentCount::before, .SteamPublishedFile .voteUp::before, .SteamPublishedFile .voteDown::before {
+  content: ''; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--vf-ico) center / contain no-repeat; mask: var(--vf-ico) center / contain no-repeat;
+}
+.SteamPublishedFile .upvoteCount::before { --vf-ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M2%2010h4v11H2zM8%2021V10l4-8c1.6%200%202.6%201.1%202.1%203.1L13.4%208H20c1.2%200%202.1%201.1%201.9%202.3l-1.4%208.2A2.3%202.3%200%200%201%2018.2%2021z%27%2F%3E%3C%2Fsvg%3E"); margin-right: 6px; }
+.SteamPublishedFile .commentCount::before { --vf-ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%204h18v12H9l-5%204v-4H3z%27%2F%3E%3C%2Fsvg%3E"); margin-right: 6px; }
+.SteamPublishedFile .voteUp, .SteamPublishedFile .voteDown { display: inline-flex !important; align-items: center; justify-content: center; height: 30px !important; line-height: 1 !important; margin: 0 !important; gap: 6px; }
+.SteamPublishedFile .voteUp { padding: 0 12px !important; }
+.SteamPublishedFile .voteDown { padding: 0 !important; width: 34px; }
+.SteamPublishedFile .voteUp::before { --vf-ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M2%2010h4v11H2zM8%2021V10l4-8c1.6%200%202.6%201.1%202.1%203.1L13.4%208H20c1.2%200%202.1%201.1%201.9%202.3l-1.4%208.2A2.3%202.3%200%200%201%2018.2%2021z%27%2F%3E%3C%2Fsvg%3E"); width: 14px; height: 14px; }
+.SteamPublishedFile .voteDown::before { --vf-ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M2%2010h4v11H2zM8%2021V10l4-8c1.6%200%202.6%201.1%202.1%203.1L13.4%208H20c1.2%200%202.1%201.1%201.9%202.3l-1.4%208.2A2.3%202.3%200%200%201%2018.2%2021z%27%2F%3E%3C%2Fsvg%3E"); width: 14px; height: 14px; transform: scaleY(-1); }
+
+/* price + View Store Page as one control, like the store search field: a single outlined rounded box, the gold button sits inside the outline at the same height as the price half */
+.ChatMessageSteamStore_PricingContainer {
+  display: inline-flex !important; align-items: stretch; gap: 0 !important; width: auto !important; padding: 3px !important; box-sizing: border-box;
+  background: rgb(from var(--vf-deep) r g b / .8) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important;
+}
+.ChatMessageSteamStore_Pricing {
+  background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 12px !important; height: 28px !important; box-sizing: border-box;
+  display: flex !important; align-items: center;
+}
+.ChatMessageSteamStore_ViewStore { border-radius: 9px !important; height: 28px !important; box-sizing: border-box; display: flex !important; align-items: center; padding: 0 14px !important; white-space: nowrap; }
+.ChatMessageSteamStore_PricingContainer { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; }

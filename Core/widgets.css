@@ -1,0 +1,756 @@
+/* Vintage Fog - Steam's shared widgets that default to blue: progress bars, sliders, toggles */
+.DialogProgressBar_Value, .DialogSlider_Value { background: var(--vf-accent-fill) !important; }
+.DialogProgressBar { background: var(--vf-glass) !important; border-color: var(--vf-border) !important; box-shadow: none !important; }
+.DialogToggleField_Option.Active { background: var(--vf-accent) !important; color: #1a1209 !important; }
+.ModalPosition_TopBar { background: var(--vf-accent) !important; }
+.DialogRoundCheckboxField_InnerCircle { background: var(--vf-accent) !important; box-shadow: 0 0 8px color-mix(in srgb, var(--vf-accent) 50%, transparent) !important; }
+
+/* ---------- Sliders ---------- */
+/* Steam colors the filled part with --left-track-color (blue) and draws a plain white knob */
+.SliderTrack { --left-track-color: var(--vf-accent) !important; height: 6px; border-radius: 999px !important; background-color: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.SliderHandle { background: var(--vf-cream, #e8dcc0) !important; border-radius: 999px !important; box-shadow: 0 0 0 2px var(--vf-accent), 0 2px 8px rgba(0, 0, 0, 0.5) !important; }
+.SliderControl:hover .SliderHandle { box-shadow: 0 0 0 2px var(--vf-accent), 0 0 12px color-mix(in srgb, var(--vf-accent) 60%, transparent), 0 2px 8px rgba(0, 0, 0, 0.5) !important; }
+
+/* ---------- Scrollbars ---------- */
+/* one look everywhere: a slim rounded thumb floating in a transparent track. The html prefix outranks Steam's per-panel scrollbar rules. */
+html ::-webkit-scrollbar { width: 12px !important; height: 12px !important; background: transparent !important; }
+html ::-webkit-scrollbar-button { background: transparent !important; box-shadow: none !important; }
+/* the track: a dark glass groove with the theme edge. Steam's Chromium never paints ::-webkit-scrollbar-track itself, so the
+   groove is drawn on the track pieces (the parts above and below the thumb). */
+html ::-webkit-scrollbar-track-piece {
+  background: linear-gradient(90deg, rgb(from var(--vf-deep) r g b / .55), rgb(from var(--vf-mist) r g b / .06) 50%, rgb(from var(--vf-deep) r g b / .55)) !important;
+  border-radius: 0 !important; margin: 0 !important; /* runs the full length; only the outer ends are rounded (below) */
+  box-shadow: inset 0 0 0 1px var(--vf-border), inset 0 2px 4px rgb(0 0 0 / .35) !important;
+}
+html ::-webkit-scrollbar-track-piece:vertical:start { border-radius: 999px 999px 0 0 !important; }
+html ::-webkit-scrollbar-track-piece:vertical:end { border-radius: 0 0 999px 999px !important; }
+html ::-webkit-scrollbar-track-piece:horizontal:start { border-radius: 999px 0 0 999px !important; }
+html ::-webkit-scrollbar-track-piece:horizontal:end { border-radius: 0 999px 999px 0 !important; }
+html ::-webkit-scrollbar-track-piece:horizontal {
+  background: linear-gradient(180deg, rgb(from var(--vf-deep) r g b / .55), rgb(from var(--vf-mist) r g b / .06) 50%, rgb(from var(--vf-deep) r g b / .55)) !important;
+}
+html ::-webkit-scrollbar-corner { background: transparent !important; }
+html ::-webkit-scrollbar-thumb {
+  background-color: var(--vf-accent) !important;
+  background-clip: padding-box !important;
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45) !important;
+}
+html ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--vf-accent) 82%, #fff) !important; }
+html ::-webkit-scrollbar-thumb:active { background-color: color-mix(in srgb, var(--vf-accent) 85%, #000) !important; }
+
+/* ---------- Achievement Styles plugin (trophy-styles) ----------
+   Its PS5-style achievement card, recoloured to the theme: frosted panel, soft border, cream title,
+   dim description and a gold badge. The trophy grade icon keeps its bronze/silver/gold colour. */
+.trophy-styles-card.trophy-styles-popup-card {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  color: var(--vf-text) !important;
+}
+.trophy-styles-card.trophy-styles-popup-card > div:first-child img { border-radius: 10px; }
+.trophy-styles-card.trophy-styles-popup-card .trophy-styles-grade-icon + div { color: var(--vf-highlight) !important; }
+.trophy-styles-card.trophy-styles-popup-card .trophy-styles-subtitle { color: var(--vf-dim) !important; }
+.trophy-styles-card.trophy-styles-popup-card .trophy-styles-badge > div { background: var(--vf-accent-fill) !important; }
+
+/* ---------- Notifications in Big Picture and in games ----------
+   Big Picture and the in-game overlay show notifications in their own toast windows, as Steam's
+   controller-style cards (ShortTemplate and friends). These rules live in widgets.css because every window loads it, including a game's toast window in regular mode; the card is the popup's direct child. */
+/* cards drawn by the Achievement Styles plugin bring their own frame (themed in widgets.css), so they are left out here */
+.GamepadToastPopup > :not(:has(.trophy-styles-popup-card)) {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border); border-radius: 12px !important; overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important; color: var(--vf-text) !important;
+  /* Steam leaves room only on the side the card slides in from; this keeps it off the window edge on either side */
+  margin: 0 12px !important;
+}
+/* Steam's grey sheen and hover tint on the card */
+.GamepadToastPopup > :not(:has(.trophy-styles-popup-card))::before { display: none !important; }
+.GamepadToastPopup .Title { color: var(--vf-highlight) !important; }
+.GamepadToastPopup .Body { color: var(--vf-text) !important; }
+.GamepadToastPopup .Header .Icon, .GamepadToastPopup .Header svg, .GamepadToastPopup .Header svg * { color: var(--vf-accent) !important; fill: var(--vf-accent) !important; }
+.GamepadToastPopup .AppLogo, .GamepadToastPopup .AppLogo img { border-radius: 8px; overflow: hidden; }
+
+/* Controller "battery low" toast: Steam paints it solid yellow (#ffc82c) with black text, and a nearly dead battery solid red.
+   It gets the same fog card as the other toasts, with the warning shown as a thin gold edge (red when almost empty). */
+html .On3PDOY50xqcQitEfj5mg, html ._3R8-daxoANPJHkxN-YuSzC, html ._2D1nUUYs5QgM5yRUYc4Q8T {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 45%, transparent), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 12px !important; color: var(--vf-text) !important; text-shadow: none !important; overflow: hidden;
+}
+html .On3PDOY50xqcQitEfj5mg *, html ._3R8-daxoANPJHkxN-YuSzC *, html ._2D1nUUYs5QgM5yRUYc4Q8T * { color: var(--vf-text) !important; }
+html .On3PDOY50xqcQitEfj5mg._2YXlg9lpRSCTEHal53o6iD, html ._3R8-daxoANPJHkxN-YuSzC._1iaw2TyPWe_xQFT0LkXPLx, html ._2D1nUUYs5QgM5yRUYc4Q8T._1iaw2TyPWe_xQFT0LkXPLx {
+  background: linear-gradient(color-mix(in srgb, #de3618 30%, transparent), color-mix(in srgb, #de3618 30%, transparent)), var(--vf-menu) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #ff6a4d 60%, transparent), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Regular notifications restyled by the Achievement Styles plugin into its PS5 card (it injects its own style tag
+   at runtime). Its layout, size and fonts stay; the colours match the theme and its themed trophy card.
+   Millennium's own notifications carry only Steam's scrambled class names, so these use them as the plugin does;
+   "html" and the tripled card class make these more specific than the plugin's rules, which load later.
+   The plugin replaces this card with its own, so these need no :has() check for it; one here made Steam restyle the
+   whole library window on every scroll step. */
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  color: var(--vf-text) !important;
+}
+/* title, description, header icon, game logo */
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 ._18PwvOcpWfW3M8j2-bEPPJ { color: var(--vf-highlight) !important; }
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 ._2jpxEWvo06efD6-NR1cplA { color: var(--vf-dim) !important; }
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 ._2F0wqsu2mqsHxBSJcu1sPJ,
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 ._2F0wqsu2mqsHxBSJcu1sPJ svg * { color: var(--vf-accent) !important; fill: var(--vf-accent) !important; }
+html .GamepadToastPopup .fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99.fntOoeLPSTpmyXGGmgf99 ._1-CP3jNFd252Y0uV_Ua0VE img { border-radius: 10px; }
+
+/* ---------- Dropdown lists inside windows (Settings, Properties, dialogs) ----------
+   menus.css only reaches menu windows and the main window; these open inside the window that owns them */
+.DialogMenuPosition {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 16%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 14px !important; padding: 6px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(18px); color: var(--vf-text) !important; overflow: hidden;
+}
+.DesktopUI .DialogDropDownMenu.DialogDropDownMenu.DialogDropDownMenu._DialogInputContainer, .DialogMenuPosition .DialogDropDownMenu { background: transparent !important; box-shadow: none !important; border-radius: 10px !important; }
+.DialogMenuPosition .DialogDropDownMenu_Item { border-radius: 9px !important; margin: 1px 0; color: var(--vf-text) !important; background: transparent !important; text-shadow: var(--vf-glow); }
+.DialogMenuPosition .DialogDropDownMenu_Item:hover, .DialogMenuPosition .DialogDropDownMenu_Item:focus, .DialogMenuPosition .DialogDropDownMenu_Item.gpfocus, .DialogMenuPosition .DialogDropDownMenu_Item.Focused {
+  background: var(--vf-accent-soft) !important; color: var(--vf-highlight) !important; box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+.DialogMenuPosition .DialogDropDownMenu_Item[aria-selected="true"] { color: var(--vf-accent) !important; }
+
+/* ---------- 100% achievements icon ----------
+   Steam's all-unlocked icon is a blue gear with a small yellow dot (a 36x36 svg with a #FFC82C circle outlined #FFAB2C).
+   grey-lift.js tags it data-vf-rosette: finding it with svg:has() made Steam recheck every icon on every scroll step.
+   Its parts are hidden and a rosette is drawn instead: pleated, glossy blue scalloped badge, a gold gem center with space around it, and two blue ribbon tails tucked under the edge. */
+svg[data-vf-rosette] > * { display: none !important; }
+svg[data-vf-rosette] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fb4ff'/%3E%3Cstop offset='.55' stop-color='%231f7ce8'/%3E%3Cstop offset='1' stop-color='%231457c4'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233d9cf5'/%3E%3Cstop offset='1' stop-color='%231a5fcf'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.38' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23fff4b8'/%3E%3Cstop offset='.45' stop-color='%23ffd24a'/%3E%3Cstop offset='1' stop-color='%23e99a12'/%3E%3C/radialGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='.5' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='mr' maskUnits='userSpaceOnUse' x='0' y='0' width='36' height='36'%3E%3Crect width='36' height='36' fill='%23fff'/%3E%3Cpath d='M18 0.45L18.45 0.56L18.88 0.86L19.28 1.27L19.64 1.7L20 2.04L20.37 2.22L20.78 2.22L21.25 2.06L21.77 1.84L22.3 1.64L22.82 1.56L23.27 1.65L23.63 1.95L23.89 2.4L24.07 2.95L24.21 3.49L24.38 3.95L24.64 4.27L25.01 4.45L25.5 4.52L26.06 4.54L26.63 4.59L27.13 4.74L27.5 5.02L27.7 5.44L27.73 5.97L27.65 6.53L27.55 7.09L27.5 7.58L27.6 7.98L27.85 8.3L28.26 8.57L28.76 8.83L29.25 9.13L29.64 9.48L29.85 9.9L29.84 10.36L29.64 10.85L29.33 11.32L28.99 11.78L28.74 12.2L28.65 12.6L28.74 13L28.99 13.42L29.33 13.88L29.64 14.35L29.84 14.84L29.85 15.3L29.64 15.72L29.25 16.07L28.76 16.37L28.26 16.63L27.85 16.9L27.6 17.22L27.5 17.62L27.55 18.11L27.65 18.67L27.73 19.23L27.7 19.76L27.5 20.18L27.13 20.46L26.63 20.61L26.06 20.66L25.5 20.68L25.01 20.75L24.64 20.93L24.38 21.25L24.21 21.71L24.07 22.25L23.89 22.8L23.63 23.25L23.27 23.55L22.82 23.64L22.3 23.56L21.77 23.36L21.25 23.14L20.78 22.98L20.37 22.98L20 23.16L19.64 23.5L19.28 23.93L18.88 24.34L18.45 24.64L18 24.75L17.55 24.64L17.12 24.34L16.72 23.93L16.36 23.5L16 23.16L15.63 22.98L15.22 22.98L14.75 23.14L14.23 23.36L13.7 23.56L13.18 23.64L12.73 23.55L12.37 23.25L12.11 22.8L11.93 22.25L11.79 21.71L11.62 21.25L11.36 20.93L10.99 20.75L10.5 20.68L9.94 20.66L9.37 20.61L8.87 20.46L8.5 20.18L8.3 19.76L8.27 19.23L8.35 18.67L8.45 18.11L8.5 17.62L8.4 17.22L8.15 16.9L7.74 16.63L7.24 16.37L6.75 16.07L6.36 15.72L6.15 15.3L6.16 14.84L6.36 14.35L6.67 13.88L7.01 13.42L7.26 13L7.35 12.6L7.26 12.2L7.01 11.78L6.67 11.32L6.36 10.85L6.16 10.36L6.15 9.9L6.36 9.48L6.75 9.13L7.24 8.83L7.74 8.57L8.15 8.3L8.4 7.98L8.5 7.58L8.45 7.09L8.35 6.53L8.27 5.97L8.3 5.44L8.5 5.02L8.87 4.74L9.37 4.59L9.94 4.54L10.5 4.52L10.99 4.45L11.36 4.27L11.62 3.95L11.79 3.49L11.93 2.95L12.11 2.4L12.37 1.95L12.73 1.65L13.18 1.56L13.7 1.64L14.23 1.84L14.75 2.06L15.22 2.22L15.63 2.22L16 2.04L16.36 1.7L16.72 1.27L17.12 0.86L17.55 0.56Z' fill='%23000'/%3E%3C/mask%3E%3Cmask id='mc' maskUnits='userSpaceOnUse' x='0' y='0' width='36' height='36'%3E%3Crect width='36' height='36' fill='%23fff'/%3E%3Ccircle cx='18' cy='12.6' r='6.5' fill='%23000'/%3E%3C/mask%3E%3CclipPath id='gc'%3E%3Ccircle cx='18' cy='12.6' r='5.2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg mask='url(%23mr)' fill='url(%23r)' stroke='%239fd4ff' stroke-opacity='.5' stroke-width='.5' stroke-linejoin='round'%3E%3Cpath d='M11.2 17.6C9.6 22.4 7.4 27.4 4.6 33.2L8.1 31.9L9.4 35.3C12 30 14.1 25.2 15.6 20.6Z'/%3E%3Cpath d='M24.8 17.6C26.4 22.4 28.6 27.4 31.4 33.2L27.9 31.9L26.6 35.3C24 30 21.9 25.2 20.4 20.6Z'/%3E%3C/g%3E%3Cg mask='url(%23mc)'%3E%3Cpath d='M18 1.85L18.4 1.96L18.78 2.25L19.12 2.66L19.43 3.08L19.74 3.41L20.06 3.58L20.42 3.57L20.84 3.4L21.3 3.16L21.79 2.94L22.26 2.84L22.66 2.91L22.98 3.18L23.19 3.61L23.32 4.13L23.42 4.65L23.55 5.08L23.77 5.37L24.1 5.51L24.55 5.54L25.07 5.53L25.61 5.54L26.07 5.65L26.4 5.9L26.57 6.28L26.57 6.76L26.47 7.28L26.34 7.79L26.27 8.23L26.33 8.59L26.57 8.86L26.96 9.08L27.44 9.3L27.91 9.54L28.29 9.84L28.48 10.21L28.46 10.62L28.26 11.05L27.94 11.48L27.6 11.88L27.34 12.25L27.25 12.6L27.34 12.95L27.6 13.32L27.94 13.72L28.26 14.15L28.46 14.58L28.48 14.99L28.29 15.36L27.91 15.66L27.44 15.9L26.96 16.12L26.57 16.34L26.33 16.61L26.27 16.97L26.34 17.41L26.47 17.92L26.57 18.44L26.57 18.92L26.4 19.3L26.07 19.55L25.61 19.66L25.07 19.67L24.55 19.66L24.1 19.69L23.77 19.83L23.55 20.12L23.42 20.55L23.32 21.07L23.19 21.59L22.98 22.02L22.66 22.29L22.26 22.36L21.79 22.26L21.3 22.04L20.84 21.8L20.42 21.63L20.06 21.62L19.74 21.79L19.43 22.12L19.12 22.54L18.78 22.95L18.4 23.24L18 23.35L17.6 23.24L17.22 22.95L16.88 22.54L16.57 22.12L16.26 21.79L15.94 21.62L15.58 21.63L15.16 21.8L14.7 22.04L14.21 22.26L13.74 22.36L13.34 22.29L13.02 22.02L12.81 21.59L12.68 21.07L12.58 20.55L12.45 20.12L12.23 19.83L11.9 19.69L11.45 19.66L10.93 19.67L10.39 19.66L9.93 19.55L9.6 19.3L9.43 18.92L9.43 18.44L9.53 17.92L9.66 17.41L9.73 16.97L9.67 16.61L9.43 16.34L9.04 16.12L8.56 15.9L8.09 15.66L7.71 15.36L7.52 14.99L7.54 14.58L7.74 14.15L8.06 13.72L8.4 13.32L8.66 12.95L8.75 12.6L8.66 12.25L8.4 11.88L8.06 11.48L7.74 11.05L7.54 10.62L7.52 10.21L7.71 9.84L8.09 9.54L8.56 9.3L9.04 9.08L9.43 8.86L9.67 8.59L9.73 8.23L9.66 7.79L9.53 7.28L9.43 6.76L9.43 6.28L9.6 5.9L9.93 5.65L10.39 5.54L10.93 5.53L11.45 5.54L11.9 5.51L12.23 5.37L12.45 5.08L12.58 4.65L12.68 4.13L12.81 3.61L13.02 3.18L13.34 2.91L13.74 2.84L14.21 2.94L14.7 3.16L15.16 3.4L15.58 3.57L15.94 3.58L16.26 3.41L16.57 3.08L16.88 2.66L17.22 2.25L17.6 1.96Z' fill='url(%23b)' stroke='%23bfe4ff' stroke-opacity='.7' stroke-width='.6'/%3E%3Cpath d='M19.56 5.78L20.2 2.95M22.36 7.13L24.17 4.86M24.31 9.56L26.92 8.3M25 12.6L27.9 12.6M24.31 15.64L26.92 16.9M22.36 18.07L24.17 20.34M19.56 19.42L20.2 22.25M16.44 19.42L15.8 22.25M13.64 18.07L11.83 20.34M11.69 15.64L9.08 16.9M11 12.6L8.1 12.6M11.69 9.56L9.08 8.3M13.64 7.13L11.83 4.86M16.44 5.78L15.8 2.95' stroke='%230b3f96' stroke-opacity='.35' stroke-width='.5' stroke-linecap='round'/%3E%3Cpath d='M18 1.85L18.4 1.96L18.78 2.25L19.12 2.66L19.43 3.08L19.74 3.41L20.06 3.58L20.42 3.57L20.84 3.4L21.3 3.16L21.79 2.94L22.26 2.84L22.66 2.91L22.98 3.18L23.19 3.61L23.32 4.13L23.42 4.65L23.55 5.08L23.77 5.37L24.1 5.51L24.55 5.54L25.07 5.53L25.61 5.54L26.07 5.65L26.4 5.9L26.57 6.28L26.57 6.76L26.47 7.28L26.34 7.79L26.27 8.23L26.33 8.59L26.57 8.86L26.96 9.08L27.44 9.3L27.91 9.54L28.29 9.84L28.48 10.21L28.46 10.62L28.26 11.05L27.94 11.48L27.6 11.88L27.34 12.25L27.25 12.6L27.34 12.95L27.6 13.32L27.94 13.72L28.26 14.15L28.46 14.58L28.48 14.99L28.29 15.36L27.91 15.66L27.44 15.9L26.96 16.12L26.57 16.34L26.33 16.61L26.27 16.97L26.34 17.41L26.47 17.92L26.57 18.44L26.57 18.92L26.4 19.3L26.07 19.55L25.61 19.66L25.07 19.67L24.55 19.66L24.1 19.69L23.77 19.83L23.55 20.12L23.42 20.55L23.32 21.07L23.19 21.59L22.98 22.02L22.66 22.29L22.26 22.36L21.79 22.26L21.3 22.04L20.84 21.8L20.42 21.63L20.06 21.62L19.74 21.79L19.43 22.12L19.12 22.54L18.78 22.95L18.4 23.24L18 23.35L17.6 23.24L17.22 22.95L16.88 22.54L16.57 22.12L16.26 21.79L15.94 21.62L15.58 21.63L15.16 21.8L14.7 22.04L14.21 22.26L13.74 22.36L13.34 22.29L13.02 22.02L12.81 21.59L12.68 21.07L12.58 20.55L12.45 20.12L12.23 19.83L11.9 19.69L11.45 19.66L10.93 19.67L10.39 19.66L9.93 19.55L9.6 19.3L9.43 18.92L9.43 18.44L9.53 17.92L9.66 17.41L9.73 16.97L9.67 16.61L9.43 16.34L9.04 16.12L8.56 15.9L8.09 15.66L7.71 15.36L7.52 14.99L7.54 14.58L7.74 14.15L8.06 13.72L8.4 13.32L8.66 12.95L8.75 12.6L8.66 12.25L8.4 11.88L8.06 11.48L7.74 11.05L7.54 10.62L7.52 10.21L7.71 9.84L8.09 9.54L8.56 9.3L9.04 9.08L9.43 8.86L9.67 8.59L9.73 8.23L9.66 7.79L9.53 7.28L9.43 6.76L9.43 6.28L9.6 5.9L9.93 5.65L10.39 5.54L10.93 5.53L11.45 5.54L11.9 5.51L12.23 5.37L12.45 5.08L12.58 4.65L12.68 4.13L12.81 3.61L13.02 3.18L13.34 2.91L13.74 2.84L14.21 2.94L14.7 3.16L15.16 3.4L15.58 3.57L15.94 3.58L16.26 3.41L16.57 3.08L16.88 2.66L17.22 2.25L17.6 1.96Z' fill='url(%23s)'/%3E%3C/g%3E%3Ccircle cx='18' cy='12.6' r='5.2' fill='url(%23g)'/%3E%3Cg clip-path='url(%23gc)'%3E%3Cellipse cx='18' cy='10.3' rx='4' ry='2.7' fill='url(%23l)' opacity='.75'/%3E%3Ccircle cx='18' cy='13.2' r='5.2' fill='none' stroke='%23b86d00' stroke-opacity='.35' stroke-width='1.4'/%3E%3C/g%3E%3Ccircle cx='18' cy='12.6' r='5.2' fill='none' stroke='%23ffe7a0' stroke-width='.55'/%3E%3Ccircle cx='15.9' cy='10' r='.55' fill='%23fff' opacity='.9'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  filter: drop-shadow(0 0 4px rgb(255 200 44 / 0.35));
+}
+
+/* ---------- Find in page bar (Ctrl+F on store and community pages, its own small window) ---------- */
+.FindBar {
+  background: var(--vf-menu) !important; border: 1px solid var(--vf-border); border-radius: 12px;
+  box-sizing: border-box; padding: 7px !important; gap: 5px;
+}
+.FindBar input.DialogInput {
+  background: rgb(from var(--vf-deep) r g b / .6) !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text) !important; height: 32px; padding: 0 12px !important; box-sizing: border-box; box-shadow: none !important; caret-color: var(--vf-accent);
+}
+.FindBar input.DialogInput:focus { border-color: color-mix(in srgb, var(--vf-accent) 55%, transparent) !important; }
+.FindBar .SearchResults { color: var(--vf-dim) !important; }
+.FindBar { padding-right: 10px !important; position: relative; top: 4px; width: calc(100% - 2px) !important; border-top-right-radius: 0 !important; }
+html:has(.FindBar), html:has(.FindBar) body { overflow: hidden !important; }
+.FindBar .DialogInput_Wrapper { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
+.FindBar .DialogInput_Wrapper input.DialogInput { width: 100% !important; min-width: 0 !important; }
+.FindBar .SearchResults { flex: 0 0 auto !important; }
+.FindBar button.DialogButton {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important;
+}
+.FindBar button.DialogButton:hover, .FindBar button.DialogButton:focus { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+
+/* ---------- Hover tooltips (every window: main window, find bar, dialogs) ---------- */
+.TextToolTip {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border);
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  color: var(--vf-text) !important;
+  padding: 6px 12px;
+}
+.TextToolTip * { color: var(--vf-text) !important; }
+
+/* Steam's hover/focus shadow layer on dialog buttons is square; give it the button's own rounding (all windows) */
+.DialogButton::before, .DialogButton::after { border-radius: inherit !important; }
+
+/* ---------- Report content dialog (Report on a chat message, and elsewhere) ---------- */
+.ContentReportDialog.DialogContent {
+  background: color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .97)) !important; background-image: none !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; box-shadow: 0 18px 50px rgb(0 0 0 / .55) !important; color: var(--vf-text) !important;
+}
+.ContentReportDialog .DialogHeader { color: var(--vf-highlight) !important; }
+.ContentReportDialog .AccountSafetyCtn { background: color-mix(in srgb, var(--vf-accent) 10%, rgb(from var(--vf-deep) r g b / .6)) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.ContentReportDialog .AccountSafetyCtn .Icon, .ContentReportDialog .ExplanationHeader { color: var(--vf-highlight) !important; }
+.ContentReportDialog .ExplanationBody { color: var(--vf-text) !important; }
+.ContentReportDialog .ExplanationMoreInfo { color: var(--vf-accent) !important; }
+.ContentReportDialog .BlockListItem {
+  background: rgb(from var(--vf-deep) r g b / .5) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border); transition: background .15s;
+}
+.ContentReportDialog .BlockListItem:hover, .ContentReportDialog .BlockListItem.gpfocus { background: rgb(from var(--vf-mist) r g b / .12) !important; }
+.ContentReportDialog .BlockListReason { color: var(--vf-text) !important; }
+.ContentReportDialog .BlockListDesc { color: var(--vf-dim) !important; }
+.ContentReportDialog .BottomButtons button {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; border: 0 !important;
+}
+.ContentReportDialog .BottomButtons button:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+
+/* highlighted names in dialog text, and chosen-friend chips in friend pickers (Invite friends, Create a chat) */
+.DialogHighlight { color: var(--vf-highlight) !important; }
+.FriendPicker_ChosenFriend {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: none !important;
+}
+.FriendPicker_ChosenFriend svg, .FriendPicker_ChosenFriend path { color: #1a1209 !important; fill: #1a1209 !important; }
+.FriendPicker_ChosenFriend * { color: #1a1209 !important; text-shadow: none !important; }
+.FriendPicker_ChosenFriend svg line { stroke: #1a1209 !important; } .FriendPicker_ChosenFriend svg { opacity: .8; } .FriendPicker_ChosenFriend:hover svg { opacity: 1; }
+
+/* ---------- Move Content dialog (moving a game to another drive) ----------
+   Steam only puts hashed class names on it (MoveAppsDialog / MoveAppsIndicator / MoveAppsBar in its code), so both are listed. */
+.MoveAppsDialog, ._2hDt3lmEv2KHRNotcuqvBM { background: color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .97)) !important; }
+.MoveAppsIndicator, ._2IEorvaTnkOBZw3PEDXZoB {
+  background: rgb(from var(--vf-deep) r g b / .7) !important; background-image: none !important; border: 1px solid var(--vf-border) !important;
+  border-radius: 999px !important; height: 10px !important; overflow: hidden; box-shadow: none !important; margin-top: 10px;
+}
+.MoveAppsBar, ._1f7qD1HD8b01m7JUphBILr { background: var(--vf-accent-fill) !important; background-image: var(--vf-accent-fill) !important; border-radius: 999px !important; height: 100% !important; transition: width .3s; }
+.MoveAppsDialog .DialogBodyText, ._2hDt3lmEv2KHRNotcuqvBM .DialogBodyText, ._2hDt3lmEv2KHRNotcuqvBM .DialogBody { color: var(--vf-text) !important; }
+
+/* ---------- New-style switches (role=switch > .Track + .Handle, e.g. "Pin Achievements") ----------
+   Steam slides a --color-accent-8 (blue) layer into the track when on; make that gold and the off track dark glass. */
+[role="switch"] > .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+[role="switch"] > .Track::before { background: var(--vf-accent-fill) !important; }
+[role="switch"] > .Handle { background: var(--vf-cream, #e8dcc0) !important; }
+
+/* ---------- New-style dropdown lists (role=listbox, e.g. "All / Unlocked / Locked Achievements") ---------- */
+[role="listbox"].Background {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 16%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+[role="listbox"] [role="option"] { border-radius: 9px !important; color: var(--vf-text) !important; border-color: var(--vf-border) !important; transition: background-color .12s; }
+[role="listbox"] [role="option"]:hover, [role="listbox"] [role="option"]:focus, [role="listbox"] [role="option"][data-selected="true"]:hover { background-color: rgb(from var(--vf-mist) r g b / .14) !important; color: #fff !important; }
+[role="listbox"] [role="option"][data-selected="true"] { background: var(--vf-accent-soft) !important; color: var(--vf-highlight) !important; }
+[role="listbox"].Background { width: max-content !important; }
+[role="listbox"] [role="option"] { white-space: nowrap !important; }
+/* listbox divider: the theme's faded menu divider, with space above and below */
+[role="listbox"] [role="separator"] {
+  border: 0 !important; box-shadow: none !important; width: 56% !important; height: 1px !important; margin: 6px auto !important; align-self: center;
+  background: var(--vf-divider) !important;
+}
+/* the button that opens a listbox: theme glass pill with a clear hover */
+[role="combobox"].Cursor { background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; transition: background .15s, color .15s; }
+[role="combobox"].Cursor:hover, [role="combobox"].Cursor[aria-expanded="true"] { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+[role="combobox"].Cursor:hover svg { color: var(--vf-highlight) !important; }
+[role="combobox"].Cursor:hover, [role="combobox"].Cursor[aria-expanded="true"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08)), rgb(from var(--vf-mist) r g b / 0.22) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 55%, transparent), 0 0 10px color-mix(in srgb, var(--vf-accent) 18%, transparent) !important;
+}
+
+/* ---------- Readable grey text (see grey-lift.js) ----------
+   Text in Steam's flat greys is tagged by tier (1 darkest .. 3 lightest) and lifted to theme colors that stay readable on dark
+   backgrounds while keeping the order: tier 1 stays the dimmest. The :not(#vf-x) adds weight so Steam's per-page rules don't win;
+   links still brighten on hover. */
+html body [data-vf-grey="1"]:not(#vf-x) { color: color-mix(in srgb, var(--vf-dim) 88%, var(--vf-text)); }
+html body [data-vf-grey="2"]:not(#vf-x) { color: color-mix(in srgb, var(--vf-dim) 55%, var(--vf-text)); }
+html body [data-vf-grey="3"]:not(#vf-x) { color: color-mix(in srgb, var(--vf-dim) 22%, var(--vf-text)); }
+html body a:hover[data-vf-grey]:not(#vf-x), html body a:hover [data-vf-grey]:not(#vf-x), html body button:hover [data-vf-grey]:not(#vf-x) { color: #fff; }
+
+/* Dropdown lists (the shelf picker and others): Steam starts a new group with a grey top border on the item itself
+   (class OptionsRule, hashed), which bends round the item's rounded corners. It becomes the theme's short faded
+   divider instead, sitting in the gap above the item like the right-click and tray menu dividers. */
+._2U_Y7A-0lddoJdrJBvf8JE, .DialogDropDownMenu_Item.OptionsRule {
+  border-top: 0 !important; margin-top: 13px !important; position: relative; overflow: visible !important;
+}
+._2U_Y7A-0lddoJdrJBvf8JE::before, .DialogDropDownMenu_Item.OptionsRule::before {
+  content: ""; position: absolute; left: 22%; width: 56%; top: -7px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vf-highlight) 32%, transparent), transparent);
+}
+
+/* Right-click menu on store/community pages (its own window, "useBrowserViewContextMenu").
+   Same look as menus.css, scoped here because widgets.css reaches that window without a restart. */
+html.useBrowserViewContextMenu, html.useBrowserViewContextMenu .ContextMenuPopupBody { background: transparent !important; }
+html.useBrowserViewContextMenu .ContextMenuPopupBody .contextMenuContents {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 16%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(18px);
+  color: var(--vf-text) !important;
+  overflow: hidden;
+}
+html.useBrowserViewContextMenu .contextMenu { position: relative; border-radius: 14px !important; overflow: hidden; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; text-shadow: var(--vf-glow); }
+html.useBrowserViewContextMenu .contextMenu::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--vf-grain);
+  opacity: calc(var(--vf-grain-pct, 50) / 50);
+}
+html.useBrowserViewContextMenu .contextMenuItem {
+  border-radius: 9px !important;
+  margin: 1px 0;
+  color: var(--vf-text) !important;
+  text-shadow: var(--vf-glow);
+  transition: background .12s, color .12s;
+  border-top: 0 !important;
+}
+html.useBrowserViewContextMenu .contextMenuItem:hover, html.useBrowserViewContextMenu .contextMenuItem.Focused, html.useBrowserViewContextMenu .contextMenuItem.active, html.useBrowserViewContextMenu .contextMenuItem:focus {
+  background: var(--vf-accent-soft) !important;
+  color: var(--vf-highlight) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+html.useBrowserViewContextMenu .contextMenuItem.disabled { opacity: .4; color: var(--vf-dim) !important; text-shadow: none; }
+html.useBrowserViewContextMenu .contextMenuItem.disabled:hover { background: transparent !important; box-shadow: none; }
+html.useBrowserViewContextMenu .ContextMenuSeparator {
+  border: 0 !important; box-shadow: none !important; width: 56% !important; height: 1px !important; margin: 6px auto !important;
+  background: var(--vf-divider) !important;
+}
+
+/* online/in-game frame around avatars: rounded to follow the rounded picture (friends list, chat, library) */
+.avatarHolder .avatarStatus:not(.right):not(.bottom) { border-radius: 10px !important; }
+.avatarHolder .avatarStatus.right, .avatarHolder .avatarStatus.bottom { border-radius: 999px !important; }
+
+/* Destructive actions in every window: the confirm button in dialogs Steam marks Destructive, or that grey-lift.js tags
+   .vf-destructive (Block, Remove, Delete, Uninstall...), is a soft red button instead of gold */
+html body :is(.ModalPosition.Destructive, .ModalPosition.vf-destructive, .DialogContent.vf-destructive) .DialogButton.Primary,
+html body .DialogButton.Destructive {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important;
+  color: #fde4e4 !important; text-shadow: none !important; filter: none !important; transition: box-shadow .15s ease, color .15s ease;
+}
+html body :is(.ModalPosition.Destructive, .ModalPosition.vf-destructive, .DialogContent.vf-destructive) .DialogButton.Primary:is(:hover, .gpfocus),
+html body .DialogButton.Destructive:is(:hover, .gpfocus) {
+  box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important;
+}
+
+/* Move Content: the track's own border made it 2px wider than the dialog body, which then grew a sideways scrollbar (that was the "second bar") */
+.MoveAppsIndicator, ._2IEorvaTnkOBZw3PEDXZoB { box-sizing: border-box !important; }
+.MoveAppsDialog .DialogBody, ._2hDt3lmEv2KHRNotcuqvBM .DialogBody { overflow-x: hidden !important; }
+/* Move Content, nicer: fog-glass panel, gold heading, a deep groove for the track and a glowing gold fill */
+.MoveAppsDialog, ._2hDt3lmEv2KHRNotcuqvBM {
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 12%, transparent), transparent 70%),
+    color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .97)) !important;
+}
+.MoveAppsDialog .DialogHeader, ._2hDt3lmEv2KHRNotcuqvBM .DialogHeader { color: var(--vf-highlight) !important; }
+.MoveAppsDialog .DialogBodyText, ._2hDt3lmEv2KHRNotcuqvBM .DialogBodyText { color: var(--vf-dim) !important; }
+.MoveAppsIndicator, ._2IEorvaTnkOBZw3PEDXZoB {
+  height: 14px !important; margin: 14px 0 6px !important; padding: 2px; border-radius: 999px !important;
+  background: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(from var(--vf-deep) r g b / .75)) !important;
+  border: 1px solid var(--vf-border) !important;
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .05) !important;
+}
+.MoveAppsBar, ._1f7qD1HD8b01m7JUphBILr {
+  min-width: 10px; border-radius: 999px !important; height: 100% !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--vf-accent) 55%, transparent), inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -1px 0 rgb(0 0 0 / .25) !important;
+}
+
+/* settings pages (Millennium, Steam Settings): Steam fades the top 25px of the scrolling area into the background, which read as a fog over the top; content now stays solid up to the edge */
+.SettingsDialogBodyFade { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* ---------- Install dialog: drive picker ---------- */
+.Oo5JPcEk_erKEYAzYp2nY {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important;
+  border-radius: 12px !important; color: var(--vf-text) !important; transition: background .15s, box-shadow .15s;
+}
+.Oo5JPcEk_erKEYAzYp2nY:hover, .Oo5JPcEk_erKEYAzYp2nY._2-svusNL8L22pzjYeV4GMS { background: var(--vf-glass-ctl-hover) !important; }
+.Oo5JPcEk_erKEYAzYp2nY.gkgG-dWgjpwS_aqlcMNTM {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 55%, transparent), 0 4px 14px rgba(0,0,0,.35) !important;
+}
+.Oo5JPcEk_erKEYAzYp2nY.gkgG-dWgjpwS_aqlcMNTM :is(._2vs_5hKYSMZTn7dKHTim5D, ._3a3KjxO7NqnVAjxtVypiCk, svg) { color: #1a1209 !important; fill: currentColor; text-shadow: none; }
+.Oo5JPcEk_erKEYAzYp2nY._1p727K-lt5u7dR3PbUTcNZ, ._1p727K-lt5u7dR3PbUTcNZ { color: var(--vf-highlight); }
+._2pnPQKKjSPKgzPwlaXMqu_ { background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; transition: background .15s; }
+._2pnPQKKjSPKgzPwlaXMqu_:hover { background: var(--vf-glass-ctl-hover) !important; }
+.InstallRequestModal.DialogContent, ._3wtPUBfilFITcl1s4u6A7T {
+  background: color-mix(in srgb, var(--vf-mist) 6%, rgb(from var(--vf-deep) r g b / .97)) !important; background-image: none !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; box-shadow: 0 18px 50px rgb(0 0 0 / .55) !important; color: var(--vf-text) !important;
+}
+.InstallRequestModal .DialogHeader, ._3wtPUBfilFITcl1s4u6A7T .DialogHeader { color: var(--vf-highlight) !important; }
+
+/* checkbox ticks: Steam draws them with a blue gradient stroke */
+.SVGIcon_DialogCheck linearGradient stop:first-child { stop-color: var(--vf-highlight) !important; }
+.SVGIcon_DialogCheck linearGradient stop:last-child { stop-color: var(--vf-accent) !important; }
+
+/* dialog slider knob (Steam's is a blue gradient disc) */
+.DialogSlider_Grabber { background: var(--vf-cream, #e8dcc0) !important; box-shadow: 0 0 0 2px var(--vf-accent), 0 2px 8px rgba(0, 0, 0, 0.5) !important; transition: box-shadow .15s; }
+.DialogSlider_Container:hover .DialogSlider_Grabber { box-shadow: 0 0 0 2px var(--vf-accent), 0 0 12px color-mix(in srgb, var(--vf-accent) 60%, transparent), 0 2px 8px rgba(0, 0, 0, 0.5) !important; }
+.DialogSlider_Container._DialogInputContainer {
+  background: rgb(from var(--vf-deep) r g b / .45) !important; border-radius: 14px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important;
+}
+
+/* ---------- Checkboxes: one look and behaviour everywhere (same block in Core/widgets.css and webkit.css) ----------
+   Unchecked: dark rounded box with a soft edge. Hover: gold edge and glow. Checked: gold fill with a dark tick that pops in.
+   Covers Steam's own DialogCheckbox (client and web), plain web checkboxes, store search filters and Augmented Steam's. */
+@keyframes vf-tick-pop { 0% { transform: translate(-50%, -50%) rotate(45deg) scale(.3); opacity: 0; } 70% { transform: translate(-50%, -50%) rotate(45deg) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); } }
+html body .DialogCheckbox, html body .tab_filter_control_checkbox,
+html body input[type="checkbox"]:not(.vf-cb-skip) {
+  appearance: none; -webkit-appearance: none; position: relative; box-sizing: border-box; cursor: pointer;
+  background: rgb(from var(--vf-deep) r g b / .6) !important; background-image: none !important;
+  border: 1px solid color-mix(in srgb, var(--vf-highlight) 22%, transparent) !important; border-radius: 6px !important;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .35) !important;
+  transition: background .15s, border-color .15s, box-shadow .15s !important;
+}
+html body input[type="checkbox"]:not(.vf-cb-skip) { width: 16px; height: 16px; margin: 0 4px 0 0; vertical-align: middle; flex: none; }
+/* a long label in a narrow menu (library "Games and Software" filter) squeezed the box to a 2px sliver */
+html body .DialogCheckbox { flex-shrink: 0 !important; min-width: 16px; min-height: 16px; }
+html body :is(.DialogCheckbox_Container, .tab_filter_control, label):hover :is(.DialogCheckbox, .tab_filter_control_checkbox),
+html body :is(.DialogCheckbox, .tab_filter_control_checkbox, input[type="checkbox"]:not(.vf-cb-skip)):hover,
+html body input[type="checkbox"]:not(.vf-cb-skip):focus-visible, html body .DialogCheckbox_Container:focus-visible .DialogCheckbox {
+  border-color: color-mix(in srgb, var(--vf-accent) 70%, transparent) !important;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .35), 0 0 8px color-mix(in srgb, var(--vf-accent) 35%, transparent) !important;
+}
+html body .DialogCheckbox.Active, html body .checked .tab_filter_control_checkbox, html body input[type="checkbox"]:not(.vf-cb-skip):checked {
+  background: var(--vf-accent-fill) !important; background-origin: border-box !important; background-repeat: no-repeat !important;
+  border-color: transparent !important; box-shadow: 0 0 8px color-mix(in srgb, var(--vf-accent) 30%, transparent) !important;
+}
+/* Steam's own tick pictures are hidden; one drawn tick replaces them */
+html body .DialogCheckbox svg.SVGIcon_DialogCheck { display: none !important; }
+html body .DialogCheckbox_Indicator { background: transparent !important; }
+html body .DialogCheckbox::after, html body .tab_filter_control_checkbox::after, html body input[type="checkbox"]:not(.vf-cb-skip)::after { content: none; }
+html body .DialogCheckbox.Active::after, html body .checked .tab_filter_control_checkbox::after, html body input[type="checkbox"]:not(.vf-cb-skip):checked::after {
+  content: "" !important; position: absolute; left: 50%; top: 45%; width: 28%; height: 52%; max-width: 6px; max-height: 11px;
+  border: solid #1a1209; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg);
+  animation: vf-tick-pop .22s cubic-bezier(.3, .7, .3, 1.4) both;
+}
+
+/* Steam's newer design-system checkbox (role="checkbox" > .Checkbox, e.g. the friend picker on achievement pages): same look */
+html body [role="checkbox"] > .Checkbox {
+  position: relative; box-sizing: border-box; cursor: pointer;
+  background: rgb(from var(--vf-deep) r g b / .6) !important; border: 1px solid color-mix(in srgb, var(--vf-highlight) 22%, transparent) !important;
+  border-radius: 6px !important; box-shadow: inset 0 1px 3px rgb(0 0 0 / .35) !important; transition: background .15s, border-color .15s, box-shadow .15s !important;
+}
+html body [role="checkbox"]:hover > .Checkbox, html body [role="option"]:hover [role="checkbox"] > .Checkbox, html body [role="checkbox"]:focus-visible > .Checkbox {
+  border-color: color-mix(in srgb, var(--vf-accent) 70%, transparent) !important;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .35), 0 0 8px color-mix(in srgb, var(--vf-accent) 35%, transparent) !important;
+}
+html body [role="checkbox"]:is([aria-checked="true"], [data-state="checked"]) > .Checkbox {
+  background: var(--vf-accent-fill) !important; border-color: transparent !important; box-shadow: 0 0 8px color-mix(in srgb, var(--vf-accent) 30%, transparent) !important;
+}
+html body [role="checkbox"] > .Checkbox > svg { display: none !important; }
+html body [role="checkbox"]:is([aria-checked="true"], [data-state="checked"]) > .Checkbox::after {
+  content: ""; position: absolute; left: 50%; top: 45%; width: 28%; height: 52%; max-width: 6px; max-height: 11px;
+  border: solid #1a1209; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg);
+  animation: vf-tick-pop .22s cubic-bezier(.3, .7, .3, 1.4) both;
+}
+
+/* ---------- Decline buttons, in every window and on the web pages ----------
+   Any button whose label starts with "Decline" is tagged data-vf-decline (grey-lift.js in the client, webkit.js on web pages)
+   and gets the same red as the destructive confirm buttons above. The attribute is repeated to outrank the per-page button rules. */
+html body [data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline] {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  border: 0 !important; box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important;
+  color: #fde4e4 !important; text-shadow: none !important; filter: none !important;
+  border-radius: var(--vf-btn-radius, 8px) !important; transition: box-shadow .15s ease, color .15s ease;
+}
+html body [data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline]:is(:hover, :focus-visible, .gpfocus) {
+  box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important;
+}
+html body [data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline][data-vf-decline] > span { background: none !important; color: inherit !important; text-shadow: none !important; }
+
+/* ---------- "Friend is playing" and "friend is online" notifications ----------
+   Steam colors the friend's name, the game and the thin bar beside the picture in its status greens and blue. Those become the theme's
+   colors in both toast kinds (the desktop card and the controller-style card). Steam names these parts with generated classes, one
+   set per copy of its stylesheet, so each copy is listed. */
+html :is(.DesktopToastPopup, .GamepadToastPopup) :is(._3WbCas6ow2iE71FEm2v_TD, ._3uSbhtY3vHtdj-3tpua_Pb, .rN6p14MiFEoCZvdjnfpgQ, .uoMiFtc9c1Qj-4N-yFmVY, .HNn_kcUSxmt1eVY3_CLzB, ._1HmXUbyHRzGqMtpIXrI9-T, ._35uWYHT2zJoSv9PE_euqxo, ._3bqD-bBMgrGwLsBY2L1gSL) { color: var(--vf-highlight) !important; font-weight: 600 !important; }
+html :is(.DesktopToastPopup, .GamepadToastPopup) :is(._10165iFPxrqzt0kfV00tbu, ._2XSwzNWGiJvW0zTgqT0DUI, ._3uw_GTY6HwY9Tq23mBDutA, ._3xh1N-yvA3u7rLrq-DYZ1U) { color: var(--vf-accent) !important; }
+html :is(.DesktopToastPopup, .GamepadToastPopup) :is(._1d4A6Fu8SM56Ofli_SOVHl, ._1iutOH026zK2dbpsMFDmMm, ._1mMC7Hv71CzO0jfm_66W4K, ._2wKwJWdgy12ZO1tSjI9lXY, ._3pbKzT087jaL2EeQO1qsaR) { border-radius: 3px; box-shadow: none !important; }
+html :is(.DesktopToastPopup, .GamepadToastPopup) :is(._1d4A6Fu8SM56Ofli_SOVHl, ._1iutOH026zK2dbpsMFDmMm, ._1mMC7Hv71CzO0jfm_66W4K, ._2wKwJWdgy12ZO1tSjI9lXY, ._3pbKzT087jaL2EeQO1qsaR).ingame { background-color: var(--vf-accent) !important; }
+html :is(.DesktopToastPopup, .GamepadToastPopup) :is(._1d4A6Fu8SM56Ofli_SOVHl, ._1iutOH026zK2dbpsMFDmMm, ._1mMC7Hv71CzO0jfm_66W4K, ._2wKwJWdgy12ZO1tSjI9lXY, ._3pbKzT087jaL2EeQO1qsaR).online { background-color: var(--vf-mist) !important; }
+/* group chat notifications: sender in cream, message dim, like the friend ones */
+html :is(.DesktopToastPopup, .GamepadToastPopup) .GroupMessageUserName { color: var(--vf-cream, #e8dcc0) !important; font-weight: 600 !important; }
+html :is(.DesktopToastPopup, .GamepadToastPopup) .GroupMessageBody { color: var(--vf-dim) !important; }
+
+/* news / event pop-up in the library (and any other client window): the close button and the previous / next / game buttons beside it,
+   the same fog-glass as the ones on the store page's news */
+html body .ControlSectionRightSide :is(.CloseButton, .ScrollButton) {
+  background: var(--vf-glass-ctl), rgb(from var(--vf-deep) r g b / .7) !important; box-shadow: var(--vf-glass-ctl-edge) !important;
+  backdrop-filter: blur(10px); color: var(--vf-highlight) !important; transition: background .15s, box-shadow .15s;
+}
+html body .ControlSectionRightSide .ScrollButton { border-radius: 10px !important; overflow: hidden; }
+html body .ControlSectionRightSide :is(.CloseButton, .ScrollButton):hover { background: var(--vf-glass-ctl-hover), rgb(from var(--vf-deep) r g b / .7) !important; }
+html body .ControlSectionRightSide :is(.CloseButton, .ScrollButton) :is(svg, line, polygon, path) { fill: currentColor; }
+html body .ControlSectionRightSide .CloseButton svg line { stroke: currentColor !important; }
+html body .ControlSectionRightSide .ScrollButton img { border-radius: 7px !important; }
+/* the buttons sit just outside the article's top right corner, not over its edge (the same place as on the store page's news) */
+html body .ControlSectionRightSide { transform: translate(36px, -50px); }
+
+/* ---------- News articles opened in the library (game page → news): the same look as the store page's news pop-up ---------- */
+/* darker backdrop behind the articles */
+html body .AppDetailsOverlayTransitionGroup > div { backdrop-filter: blur(6px) brightness(.3) saturate(.55) !important; background-color: rgb(from var(--vf-deep) r g b / .3) !important; }
+/* each article: a glass card */
+html body .AppPartnerEventsContainer .PartnerEvent {
+  background: var(--vf-menu) !important; background-image: var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 14px !important; box-shadow: 0 14px 40px rgb(0 0 0 / .5) !important; overflow: hidden;
+}
+html body .AppPartnerEventsContainer .PartnerEvent .EventCoverImageBackground { background: none !important; outline: none !important; box-shadow: none !important; border-radius: 0 !important; }
+html body .AppPartnerEventsContainer .PartnerEvent :is(.EventDetailTitleContainer, .Container.Panel) { background: none !important; background-image: none !important; }
+/* the rate / discuss / share groups and their buttons */
+html body .AppPartnerEventsContainer .PartnerEvent :is(.VoteContainer, .DiscussContainer, .ShareContainer) {
+  background: rgb(from var(--vf-deep) r g b / .55) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+html body .AppPartnerEventsContainer .PartnerEvent :is(.VoteContainer, .DiscussContainer, .ShareContainer) .Button {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border: 0 !important;
+  border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; transition: background .15s;
+}
+html body .AppPartnerEventsContainer .PartnerEvent :is(.VoteContainer, .DiscussContainer, .ShareContainer) .Button:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+
+/* ---------- Extendium (Augmented Steam and other browser extensions on the store tab) ----------
+   Two popups share the right-click window: the puzzle button's "Extensions" list and an extension's right-click menu. */
+html.useBrowserViewContextMenu .extension-context-menu hr {
+  border: 0 !important; width: 56%; height: 1px !important; margin: 5px auto !important;
+  background: var(--vf-divider) !important;
+}
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .DialogHeader {
+  color: var(--vf-highlight) !important; padding: 4px 8px 6px !important; text-shadow: var(--vf-glow);
+}
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .Field {
+  background: rgb(from var(--vf-deep) r g b / .55) !important; border: 0 !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important; margin: 0 0 6px !important; color: var(--vf-text) !important; transition: background .15s, box-shadow .15s;
+}
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .Field::after, html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .Field::before { display: none !important; }
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .Field:hover { background: rgb(from var(--vf-mist) r g b / .18) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 40%, transparent) !important; }
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .FieldLabel { color: var(--vf-text) !important; }
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .FieldChildrenInner { gap: 4px; }
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .DialogButton {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border: 0 !important;
+  border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; transition: background .15s, box-shadow .15s;
+}
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .DialogButton:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+html.useBrowserViewContextMenu .extendium-toolbar-manager-context-menu .DialogButton svg { color: currentColor; }
+
+/* ---------- Confirm dialogs over a settings page (Uninstall, ...) ----------
+   Inside the Settings window every dialog body got a 40% see-through fill (dialogs.css), so a confirm dialog let the page show through
+   its text. It gets the same solid fog card as the confirm dialogs in the friends window (friends.custom.css). */
+html body .ModalPosition .ModalPosition_Content { border-radius: 16px !important; overflow: hidden; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6) !important; }
+html body .ModalPosition .ModalPosition_Content > .ModalPosition_TopBar { display: none !important; }
+html body .ModalPosition .GenericConfirmDialog.GenericConfirmDialog {
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%), var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; backdrop-filter: blur(18px);
+}
+html body .ModalPosition .GenericConfirmDialog .DialogHeader { color: var(--vf-highlight) !important; text-shadow: var(--vf-glow); }
+html body .ModalPosition .GenericConfirmDialog .DialogBodyText, html body .ModalPosition .GenericConfirmDialog .DialogBodyText * { color: var(--vf-text) !important; }
+html body .ModalPosition .ModalPosition_Dismiss { top: 12px !important; right: 12px !important; }
+html body .ModalPosition .ModalPosition_Dismiss .closeButton {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--vf-btn-radius, 8px);
+  background: var(--vf-glass-ctl); box-shadow: var(--vf-glass-ctl-edge); transition: background .15s ease;
+}
+html body .ModalPosition .ModalPosition_Dismiss .closeButton:hover { background: var(--vf-glass-ctl-hover); }
+html body .ModalPosition .ModalPosition_Dismiss .closeButton svg { width: 12px; height: 12px; }
+html body .ModalPosition .ModalPosition_Dismiss .closeButton svg * { fill: var(--vf-highlight) !important; stroke: var(--vf-highlight) !important; }
+
+/* ---------- Button colours by meaning (grey-lift.js sets data-vf-tone) ----------
+   danger = red (Uninstall, Delete, Remove, Block), good = green (OK, Yes, Confirm, Apply...). The class is repeated so these outrank the
+   per-window button rules. Gold stays for everything else that is a main button. */
+html body .DialogButton.DialogButton.DialogButton.DialogButton[data-vf-tone="danger"] {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important;
+  color: #fde4e4 !important; text-shadow: none !important; filter: none !important;
+}
+html body .DialogButton.DialogButton.DialogButton.DialogButton[data-vf-tone="danger"]:is(:hover, .gpfocus) {
+  box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important;
+}
+html body .DialogButton.DialogButton.DialogButton.DialogButton[data-vf-tone="good"] {
+  background: linear-gradient(180deg, rgb(150 235 170 / 0.22), rgb(72 190 110 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #3fb868) !important;
+  box-shadow: inset 0 0 0 1px rgb(125 220 150 / 0.6), 0 0 14px rgb(63 184 104 / 0.28) !important;
+  color: #e4fbe9 !important; text-shadow: none !important; filter: none !important;
+}
+html body .DialogButton.DialogButton.DialogButton.DialogButton[data-vf-tone="good"]:is(:hover, .gpfocus) {
+  box-shadow: inset 0 0 0 1px rgb(165 240 185 / 0.9), 0 0 20px rgb(63 184 104 / 0.45) !important; color: #fff !important;
+}
+
+/* ---------- Status text by meaning (grey-lift.js sets data-vf-state) ---------- */
+html body [data-vf-state="ok"] { color: #7fd69a !important; }
+html body [data-vf-state="warn"] { color: #e6b450 !important; }
+html body [data-vf-state="bad"] { color: #ff8a8f !important; }
+
+/* Notes editor (Library > game > Notes): fog glass field instead of a flat black box. */
+html body .NoteEditorArea .EditorInput {
+  background: color-mix(in srgb, var(--vf-deep, #0a1822) 55%, transparent) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text, #e8dcc0) !important;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.25) !important;
+}
+html body .NoteEditorArea .EditorInput:focus-within { border-color: color-mix(in srgb, var(--vf-highlight, #c9a66b) 55%, transparent) !important; }
+html body .NoteEditorArea .ProseMirror, html body .NoteEditorArea .ProseMirror p { color: var(--vf-text, #e8dcc0) !important; caret-color: var(--vf-highlight, #c9a66b); }
+html body .NoteEditorArea .ProseMirror { padding-bottom: 56px; }
+html body .NoteEditorArea .ProseMirror ::selection { background: color-mix(in srgb, var(--vf-highlight, #c9a66b) 35%, transparent); }
+html body .NoteEditorArea .ProseMirror code { background: rgba(0,0,0,.35); border-radius: 4px; padding: 0 4px; color: var(--vf-highlight, #c9a66b); }
+
+/* ===== In-game overlay (Shift+Tab): backdrop, top bar, bottom toolbar, overlay windows, web browser frame ===== */
+/* backdrop over the game: fog-tinted vignette instead of neutral black */
+html:not(.MillenniumWindow_MainSteamWindow) body ._3b_pllMxcr_an1aQ5goWvB.Wrapper {
+  background: radial-gradient(ellipse at 50% 40%, rgb(8 20 30 / .62), rgb(3 9 14 / .93)) !important;
+}
+html body .TimeStats .CurrentTime, html body .BackToGame .GameName { color: var(--vf-text) !important; text-shadow: 0 0 14px rgb(232 220 192 / .25); }
+html body .TimeStats .CurrentDate, html body .TimeStats .PlaytimeCurrentSession, html body .BackToGame .KBShortcut { color: var(--vf-dim) !important; }
+/* every overlay button: rounded glass square */
+html body .ExitGameBtn.DialogButton, html body .BackToGameBtn.DialogButton, html body .ToolbarButton {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text) !important; transition: background .15s, color .15s, transform .15s;
+}
+html body .ExitGameBtn.DialogButton:hover, html body .BackToGameBtn.DialogButton:hover, html body .ToolbarButton:hover,
+html body .ExitGameBtn.DialogButton.gpfocus, html body .BackToGameBtn.DialogButton.gpfocus, html body .ToolbarButton.gpfocus {
+  background: var(--vf-glass-ctl-hover) !important; color: var(--vf-highlight) !important;
+}
+/* open windows (the toolbar's blue "active" buttons) are gold */
+html body .ToolbarButton.Toggled.Toggled {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important;
+  border-color: color-mix(in srgb, var(--vf-accent-light) 60%, transparent) !important;
+}
+html body .ToolbarButton.Toggled.Toggled:hover { filter: brightness(1.08); color: #1a1209 !important; }
+html body .ToolbarButton.Toggled.Toggled svg { color: #1a1209 !important; fill: currentColor; }
+html body .ExitGameBtn.DialogButton { color: #ff8a8f !important; border-color: rgb(255 138 143 / .3) !important; }
+html body .ExitGameBtn.DialogButton:hover { color: #ffb0b3 !important; background: linear-gradient(180deg, rgb(255 90 100 / .24), rgb(255 90 100 / .1)) !important; }
+/* overlay windows (notes, achievements, clock, overview, web browser): let the theme's fog show instead of Steam's slate panel */
+html body .PopupFullWindow.OverlayPopup { background: transparent !important; }
+html body .OverlayPopup .title-area-highlight { background: none !important; }
+html body .OverlayPopup .title-area-children { color: var(--vf-text) !important; }
+/* web browser: address bar + nav icons */
+html body .OverlayPopup ._26Gmfe09NRsnF7eprTZYdY {
+  background: color-mix(in srgb, var(--vf-deep) 70%, transparent) !important; border-bottom: 1px solid transparent !important; border-image: var(--vf-divider) 1 !important;
+}
+html body .OverlayPopup .URLBarText { background: color-mix(in srgb, var(--vf-deep) 80%, transparent) !important; border: 1px solid var(--vf-border); border-radius: var(--vf-btn-radius, 8px) !important; }
+html body .OverlayPopup .URL { color: var(--vf-text) !important; }
+html body .OverlayPopup .NavigationButton { color: var(--vf-dim) !important; }
+html body .OverlayPopup .NavigationButton:hover { color: var(--vf-highlight) !important; }
+html body .OverlayPopup .extensions-bar { border-radius: var(--vf-btn-radius, 8px) !important; }
+html body .OverlayPopup .extension-button { border-radius: calc(var(--vf-btn-radius, 8px) * .75) !important; }
+/* overlay window contents: Steam's slate panels become fog glass */
+html body .OverlayPopup ._3SAnkvn0B-LMdMFaduuu-r { background: color-mix(in srgb, var(--vf-deep) 30%, transparent) !important; }
+html body .OverlayPopup ._3SAnkvn0B-LMdMFaduuu-r ._3SAnkvn0B-LMdMFaduuu-r, html body .OverlayPopup ._3SAnkvn0B-LMdMFaduuu-r .Columns { background: transparent !important; }
+html body .OverlayPopup ._3AocqvUfA7f6sPEQVWiDCC._1GQDAOi2OOMjJ6Nj-opqk8:not([style*="gradient"]) { background-color: color-mix(in srgb, var(--vf-deep) 60%, transparent) !important; border-radius: var(--vf-btn-radius, 8px); }
+html body .OverlayPopup div.GameOverview { background: transparent !important; }
+html body .GameOverviewSection, html body .GuideListItem { background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; }
+html body .GameOverviewSection { border-radius: var(--vf-btn-radius, 8px); overflow: hidden; }
+html body .GameOverviewSectionHeader { background: color-mix(in srgb, var(--vf-mist, #8fb3be) 14%, transparent) !important; color: var(--vf-highlight) !important; }
+html body .HidePageListButton { background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge); border-radius: var(--vf-btn-radius-sm, 5px) !important; color: var(--vf-text) !important; }
+html body .BrowserViewHost { background: color-mix(in srgb, var(--vf-deep) 60%, transparent) !important; }
+/* overlay windows: the fog gradient needs the grain layer to dither it, or it shows visible bands. Follows the Grain amount slider like the menus do. */
+html body .PopupFullWindow.OverlayPopup { position: relative; }
+html body .PopupFullWindow.OverlayPopup::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: var(--vf-grain);
+  opacity: calc(var(--vf-grain-pct, 50) / 50);
+}
+/* title bar extras (pin window, etc.): glass rounded hover instead of Steam's grey square */
+html body .title-bar-actions.extra-actions .title-area-icon, html body .title-bar-actions.extra-actions .title-area-icon > div { background: transparent !important; box-shadow: none !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-dim) !important; transition: background .15s, color .15s; }
+html body .title-bar-actions.extra-actions .title-area-icon:hover, html body .title-bar-actions.extra-actions .title-area-icon:hover > div { background: color-mix(in srgb, var(--vf-highlight) 14%, transparent) !important; color: var(--vf-highlight) !important; }
+html body .title-bar-actions.extra-actions .title-area-icon:active, html body .title-bar-actions.extra-actions .title-area-icon:active > div { background: color-mix(in srgb, var(--vf-highlight) 22%, transparent) !important; }
+html body .title-bar-actions.extra-actions .title-area-icon svg, html body .title-bar-actions.extra-actions .title-area-icon svg * { fill: currentColor !important; }
+/* pinned window: gold icon on a soft gold plate so it reads as "on" */
+html body .title-bar-actions.extra-actions .title-area-icon.Pinned, html body .title-bar-actions.extra-actions .title-area-icon.Pinned > div {
+  color: var(--vf-accent) !important; background: color-mix(in srgb, var(--vf-accent) 22%, transparent) !important;
+}
+html body .title-bar-actions.extra-actions .title-area-icon.Pinned { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 45%, transparent) !important; }
+html body .title-bar-actions.extra-actions .title-area-icon.Pinned:hover, html body .title-bar-actions.extra-actions .title-area-icon.Pinned:hover > div { color: var(--vf-accent-light) !important; background: color-mix(in srgb, var(--vf-accent) 30%, transparent) !important; }
+/* the Notes window's trash button (also tagged by grey-lift.js once Steam restarts, for trash icons everywhere) */
+html body .NoteActions .tool-tip-source:first-child .DialogButton {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important; color: #fde4e4 !important;
+}
+html body .NoteActions .tool-tip-source:first-child .DialogButton:hover { box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important; }
+/* overlay search box: one rounded field (the outer wrapper), not a pill inside a panel */
+html body .OverlayPopup ._3AocqvUfA7f6sPEQVWiDCC._1GQDAOi2OOMjJ6Nj-opqk8 { border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; }
+html body .OverlayPopup ._3AocqvUfA7f6sPEQVWiDCC._1GQDAOi2OOMjJ6Nj-opqk8 input.TextEntry { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; }
+html body .OverlayPopup ._3AocqvUfA7f6sPEQVWiDCC._1GQDAOi2OOMjJ6Nj-opqk8:focus-within { border-color: color-mix(in srgb, var(--vf-highlight) 55%, transparent) !important; }
+/* overlay clock: the Clock/Timer switch and the Text size slider ran into the window's right edge; same 6px margin as the left */
+html body .OverlayClock .Tabs .Group { margin-left: 6px !important; margin-right: 6px !important; width: calc(100% - 12px) !important; box-sizing: border-box; }
+html body .OverlayClock .ResizeTextContainer { padding-left: 6px !important; padding-right: 6px !important; box-sizing: border-box; }
+/* game overview > guides: the hovered row turned its text dark on dark; keep it light on a soft glass highlight */
+html body .GuideListItem { transition: background .15s; }
+html body .GuideListItem:hover, html body .GuideListItem.gpfocus, html body .GuideListItem:focus-within {
+  background: color-mix(in srgb, var(--vf-highlight) 14%, transparent) !important; color: var(--vf-text) !important;
+}
+html body .GuideListItem:hover *, html body .GuideListItem.gpfocus *, html body .GuideListItem:focus-within * { color: var(--vf-highlight) !important; }
+/* overlay web browser: tab strip + address field */
+html body .OverlayPopup .BrowserTabs { background: transparent !important; padding: 0 6px; box-sizing: border-box; gap: 3px; align-items: flex-end; }
+html body .OverlayPopup .BrowserTab { background: transparent !important; border-radius: var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0 0 !important; color: var(--vf-dim) !important; transition: background .15s, color .15s; box-shadow: none !important; }
+html body .OverlayPopup .BrowserTab:hover { background: color-mix(in srgb, var(--vf-highlight) 10%, transparent) !important; color: var(--vf-highlight) !important; }
+html body .OverlayPopup .BrowserTab.Active { background: linear-gradient(180deg, color-mix(in srgb, var(--vf-accent) 26%, transparent), color-mix(in srgb, var(--vf-deep) 70%, transparent)) !important; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vf-accent) 55%, transparent) !important; }
+html body .OverlayPopup .BrowserTab .TabTitle { color: var(--vf-text) !important; }
+html body .OverlayPopup .BrowserTab:not(.Active) .TabTitle { color: var(--vf-dim) !important; }
+html body .OverlayPopup .CloseTabButton, html body .OverlayPopup .AddTabButton { color: var(--vf-dim) !important; border-radius: 5px; }
+html body .OverlayPopup .CloseTabButton:hover, html body .OverlayPopup .AddTabButton:hover { color: var(--vf-highlight) !important; background: color-mix(in srgb, var(--vf-highlight) 14%, transparent); }
+html body .OverlayPopup .URLBarText input.DialogInput { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; color: var(--vf-text) !important; }
+html body .OverlayPopup .URLBarText:focus-within { border-color: color-mix(in srgb, var(--vf-highlight) 55%, transparent) !important; }
+html body .OverlayPopup .URLBarText input.DialogInput::selection { background: color-mix(in srgb, var(--vf-accent) 40%, transparent); color: var(--vf-text); }
+/* overlay windows: grain lowered to match the overlay's store pages (the overlay shows everything as a scaled picture, so the same grain reads stronger) */
+html body .PopupFullWindow.OverlayPopup::before { opacity: calc(var(--vf-grain-pct, 50) / 110) !important; }
+html:not(.MillenniumWindow_MainSteamWindow) body ._3b_pllMxcr_an1aQ5goWvB.Wrapper::before { opacity: calc(var(--vf-grain-pct, 50) / 110); }
+
+/* ===== Remote Play Together overlay window ===== */
+html body .OverlayPopup .SectionTitle { color: var(--vf-accent) !important; letter-spacing: 1px; }
+html body .OverlayPopup .StreamPausedNote { color: var(--vf-accent-light) !important; }
+html body .OverlayPopup .MediaBox, html body .OverlayPopup .GameSettingsBox {
+  background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; border: 1px solid var(--vf-border); border-radius: calc(var(--vf-btn-radius, 8px) + 2px) !important;
+}
+html body .OverlayPopup .MediaButton, html body .OverlayPopup .ControllerDropSlots, html body .OverlayPopup .SliderIconContainer, html body .OverlayPopup .SliderContainer, html body .OverlayPopup .BoxButton.Dark {
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge); border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important;
+}
+html body .OverlayPopup .BoxButton.Dark { color: var(--vf-dim) !important; border: 1px solid var(--vf-border); }
+html body .OverlayPopup .MediaButton:hover { background: var(--vf-glass-ctl-hover) !important; }
+html body .OverlayPopup .ControllerDropSlot { background: color-mix(in srgb, var(--vf-deep) 55%, transparent) !important; border-radius: calc(var(--vf-btn-radius, 8px) * .75) !important; }
+/* "Add" tiles: gold like the theme's main buttons, not Steam blue */
+html body .OverlayPopup .MediaButton .ButtonContent { background: var(--vf-accent-fill) !important; border-radius: calc(var(--vf-btn-radius, 8px) * .75) !important; color: #1a1209 !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+html body .OverlayPopup .MediaButton .ButtonContent * { color: #1a1209 !important; fill: #1a1209 !important; }
+/* controller numbers and the ? hint: rounded squares, not circles */
+html body .OverlayPopup .DropSlotNumber, html body .OverlayPopup .HowToHint { border-radius: calc(var(--vf-btn-radius, 8px) * .6) !important; }
+html body .OverlayPopup .HowToHint { background: var(--vf-glass-ctl) !important; color: var(--vf-text) !important; }
+/* Remote Play volume: same look as before, with the slider pulled in from the box's left wall so the grabber doesn't touch it */
+html body .OverlayPopup .SliderContainer { padding-left: 14px !important; padding-right: 8px !important; box-sizing: border-box; }
+/* friend picker (Invite a Friend): Steam fades the bottom 20px of the list, which ate into the last friend; no fade, scrolling shows the end */
+html body .FriendPickerScrollPanel.ScrollFade, html body .FriendPickerScrollPanel { -webkit-mask-image: none !important; mask-image: none !important; }
+/* sliders: the grabber's centre runs the full width of the track's inside, so at 0 and 100% half of it hung outside the groove; thicker end caps keep it inside */
+html body .DialogSlider_Slider { border-left-width: 9px !important; border-right-width: 9px !important; }
+/* small dialog windows (Authorize Device and similar): the card's rounded corners sat inside a square window and left odd corners; the card fills the window, square */
+html body .PopupFullWindow > .ModalPosition .ModalPosition_Content, html body .PopupFullWindow > .ModalPosition .DialogContent.GenericDialogBase { border-radius: 0 !important; }
+/* the code entry: no grey plate behind the four boxes */
+html body .SegmentedCharacterInput { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* ---------- Change Preferred Copy (Steam Family) and other plain modal dialogs ----------
+   Written from a screenshot (no live window to inspect): generic Steam modal classes only, so it also covers similar dialogs. */
+html body .ModalPosition .DialogContent:not(.GenericConfirmDialog) {
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 12%, transparent), transparent 70%), var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 16px !important; overflow: hidden;
+}
+html body .ModalPosition .DialogContent .DialogHeader, html body .ModalPosition .DialogContent .DialogTitle { color: var(--vf-highlight) !important; text-shadow: var(--vf-glow); }
+html body .ModalPosition .DialogContent .DialogBodyText, html body .ModalPosition .DialogContent .DialogLabel { color: var(--vf-text) !important; }
+
+/* Change Preferred Copy (Steam Family): real class names from the dialog */
+html body .ChoosePreferredLenderDialog .PreferredCopyDisc { color: var(--vf-text) !important; }
+html body .ChoosePreferredLenderDialog .AvailableLenderList { display: flex; flex-direction: column; gap: 10px; }
+html body .ChoosePreferredLenderDialog .AvailableLenderRow {
+  background: color-mix(in srgb, var(--vf-mist) 12%, transparent) !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border); padding: 10px 12px !important; transition: background .15s, box-shadow .15s; cursor: pointer;
+}
+html body .ChoosePreferredLenderDialog .AvailableLenderRow:hover { background: color-mix(in srgb, var(--vf-mist) 20%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 40%, transparent); }
+html body .ChoosePreferredLenderDialog .AvailableLenderRow:has(.PreferredCopy svg) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 55%, transparent); }
+html body .ChoosePreferredLenderDialog .PreferredCopy { color: var(--vf-accent-light, var(--vf-accent)) !important; background: none !important; border: 0 !important; }
+html body .ChoosePreferredLenderDialog .PreferredCopy:not(:has(svg)) { display: none; }
+html body .ChoosePreferredLenderDialog .AvailableLenderDLCRow .Name { color: var(--vf-text) !important; }
+html body .ChoosePreferredLenderDialog .DLCArt, html body .ChoosePreferredLenderDialog .DLCArt * { border-radius: 6px !important; }
+html body .ChoosePreferredLenderDialog .InCommon { color: var(--vf-dim) !important; }
+
+/* ---------- Settings window: sidebar tabs ----------
+   Steam's own hover is a pale grey block that swallowed the light tab text. Hover is now a soft gold-tinted glass, the open tab a stronger one. */
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem { border-radius: 8px !important; transition: background .15s ease, box-shadow .15s ease; }
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:hover:not(.Active) {
+  background: color-mix(in srgb, var(--vf-highlight) 11%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 22%, transparent);
+}
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:hover:not(.Active) :is(.PageListItem_Title, .PageListItem_Title *) { color: var(--vf-highlight) !important; }
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem:hover:not(.Active) svg { color: var(--vf-highlight) !important; fill: currentColor; }
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.Active {
+  background: color-mix(in srgb, var(--vf-accent) 20%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 45%, transparent);
+}
+html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.Active :is(.PageListItem_Title, .PageListItem_Title *) { color: var(--vf-highlight) !important; }

@@ -1,0 +1,118 @@
+/* Single-row top bar with rounded pill buttons */
+.TopBar {
+  flex-direction: row !important;
+  align-items: center !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  box-sizing: border-box !important;
+  width: 100%;
+  padding-left: 12px;
+  gap: 6px;
+  overflow: visible;
+  /* lets the back/forward position options know this layout is active (they check it with a style query) */
+  --vf-pills: on;
+}
+/* flatten the title bar so its children join the row */
+.TopBar > .TitleBar { display: contents !important; }
+.TopBar .RootMenuBar { order: 1; height: auto !important; align-items: center; gap: 2px; flex: 0 0 auto; position: relative; top: -1px; }
+.TopBar .SuperNavBar { order: 2; height: auto !important; flex: 0 0 auto; padding: 0 !important; }
+.TopBar .DragArea { order: 5; flex: 1 1 auto; height: 100% !important; min-width: 20px; }
+.TopBar .TitleBarControls { order: 6; flex: 0 0 auto; height: auto !important; align-items: center; gap: 8px; position: relative; top: -2.5px; }
+.TopBar .WindowControls { order: 9; flex: 0 0 auto; width: 99px; height: 32px; }
+
+/* Steam / View / Friends / Games / Help */
+.RootMenuButton { border-radius: var(--vf-btn-radius, 8px) !important; height: 30px !important; padding: 0 10px; transition: background .15s; }
+.RootMenuButton:hover { background: color-mix(in srgb, var(--vf-highlight) 14%, transparent) !important; }
+
+/* Store / Library / Community */
+.SuperNav { align-items: center !important; gap: 6px; padding-left: 0; }
+.SuperNavMenu { height: auto !important; border: 0 !important; }
+.SuperNavMenu .MenuButton {
+  display: flex !important;
+  align-items: center;
+  padding: 7px 15px !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border) !important;
+  font-weight: 600;
+  letter-spacing: .04em;
+  transition: background .15s, box-shadow .15s;
+}
+.SuperNavMenu .MenuButton::before, .SuperNavMenu .MenuButton::after { display: none !important; }
+.SuperNavMenu:hover .MenuButton { background: color-mix(in srgb, var(--vf-highlight) 16%, transparent) !important; }
+.SuperNavMenu.Selected .MenuButton {
+  background: var(--vf-accent-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border), 0 0 14px color-mix(in srgb, var(--vf-accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--vf-highlight) 30%, transparent) !important;
+  color: #fff !important;
+}
+
+/* action buttons and account on the right */
+.TitleBarControls .Button, .TitleBarControls .MenuWrapper { border-radius: var(--vf-btn-radius, 8px) !important; }
+.TitleBarControls .Button {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border) !important;
+  height: 30px !important;
+  min-width: 36px;
+  display: flex; align-items: center; justify-content: center;
+}
+.TitleBarControls .Button:hover { background: color-mix(in srgb, var(--vf-highlight) 16%, transparent) !important; }
+.TitleBarControls .GamepadUIToggle { width: 38px !important; padding: 0 !important; overflow: hidden; }
+.TitleBarControls .GamepadUIToggle svg { width: 16px !important; height: 16px !important; position: static !important; margin: 0 !important; }
+.AccountMenu {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  padding: 0 14px 0 4px;
+}
+
+/* all four right-side buttons (news, notifications, account, Big Picture) share one height, fill, border and icon color */
+.TopBar .TitleBarControls .Button, .TopBar .TitleBarControls .AccountMenu {
+  box-sizing: border-box !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  background: rgb(from var(--vf-mist) r g b / 0.14) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.TopBar .TitleBarControls .MenuWrapper { margin: 0 !important; }
+.TopBar .TitleBarControls .Button { width: 42px !important; min-width: 42px !important; padding: 0 !important; }
+.TopBar .TitleBarControls .AccountMenu { padding: 0 14px 0 4px !important; }
+.TopBar .TitleBarControls .Button:hover, .TopBar .TitleBarControls .AccountMenu:hover { background: rgb(from var(--vf-mist) r g b / 0.26) !important; }
+.TopBar .TitleBarControls .Button svg, .TopBar .TitleBarControls .Button svg * { color: var(--vf-highlight) !important; opacity: 1; }
+.TopBar .TitleBarControls .Button .AnnouncementWaveSVG { opacity: 0; }
+
+/* ---------- Narrow windows ----------
+   The single row needs about 1570px at full size and Steam windows go down to 1010px. Instead of the right end
+   (account, notifications, window buttons) sliding off the window, the row gives up width in steps.
+   "html" in front lifts these above the big Steam/Millennium button setting, which loads after this file. */
+/* last resort at any width: tabs can shrink and cut their label with "…", the buttons on the right never shrink */
+html .TopBar .SuperNav > .MenuWrapper { min-width: 0; flex-shrink: 1; }
+html .TopBar .SuperNavMenu .MenuButton { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .TopBar .DragArea { min-width: 6px; }
+@media (max-width: 1600px) {
+  html .TopBar .SuperNavMenu .MenuButton { font-size: 16px !important; padding: 6px 13px !important; }
+  /* each tab sits in a wrapper with 10px either side; most of that spacing goes */
+  html .TopBar .SuperNavMenu { padding: 0 4px !important; }
+}
+/* Steam and Millennium keep only their logos */
+@media (max-width: 1440px) {
+  html .TopBar .RootMenuBar .SteamButton { font-size: 0 !important; letter-spacing: 0 !important; gap: 0 !important; }
+  html .TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton) { padding: 0 8px !important; }
+}
+/* the account button keeps only the picture */
+@media (max-width: 1260px) {
+  html .TopBar .AccountMenu > div:not(.avatarHolder), html .TopBar .AccountMenu .WalletBalance { display: none !important; }
+  html .TopBar .TitleBarControls .AccountMenu { padding: 0 10px 0 4px !important; gap: 4px; }
+  html .TopBar .SuperNavMenu .MenuButton { font-size: 14px !important; padding: 6px 11px !important; }
+  html .TopBar .SuperNav { gap: 4px !important; }
+  html .TopBar .SuperNavMenu { padding: 0 1px !important; }
+}
+@media (max-width: 1120px) {
+  html .TopBar .SuperNavMenu .MenuButton { font-size: 13px !important; padding: 5px 9px !important; letter-spacing: .02em !important; }
+  html .TopBar { gap: 4px !important; }
+  html .TopBar .TitleBarControls { gap: 6px !important; }
+}

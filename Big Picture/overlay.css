@@ -1,0 +1,40 @@
+/* Vintage Fog - Big Picture in-game overlay window (the page behind the Steam menu while a game runs) */
+html, body { background: transparent !important; }
+/* dim the game behind with a teal wash instead of flat black */
+.BackgroundGlass, .DrawBackground {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 0%, color-mix(in srgb, var(--vf-highlight) 10%, transparent), transparent 70%),
+    linear-gradient(165deg, rgb(from var(--vf-panel-c) r g b / 0.78), rgb(from var(--vf-deep) r g b / 0.86)) !important;
+}
+.Header.HeaderOpaque, .BasicFooter.Opaque {
+  background: var(--vf-glass) !important;
+  backdrop-filter: blur(12px);
+  text-shadow: var(--vf-glow);
+}
+
+/* ---------- Dialogs in the overlay (e.g. Choose Friend to Invite) ---------- */
+/* Steam's top bar draws a straight gold line across the top of the rounded dialog */
+.ModalPosition_Content > .ModalPosition_TopBar { display: none !important; }
+/* the search box: rounded glass field like the rest of the theme */
+.ModalPosition .DialogInput {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .3) !important;
+  color: var(--vf-text) !important;
+  transition: border-color .15s ease !important;
+}
+.ModalPosition .DialogInput:focus { border-color: color-mix(in srgb, var(--vf-highlight) 45%, transparent) !important; }
+/* friend rows: Steam's hover is a flat grey square; this is a rounded glass highlight */
+/* Steam spaces the rows with a 10px top margin on the avatar and name, which left them low in the highlight;
+   the same 10px goes into even padding so the row keeps its height and its content is centred */
+.FriendsList .FriendSelector { border-radius: 10px; padding: 5px 8px; align-items: center; box-sizing: border-box; transition: background-color .15s ease, filter .15s ease; }
+.FriendsList .FriendSelector > .FriendAvatar, .FriendsList .FriendSelector > .FullWidthPersona { margin-top: 0 !important; }
+.FriendsList .FriendSelector:hover, .FriendsList .FriendSelector.gpfocus {
+  background: var(--vf-glass-ctl-hover) !important;
+  box-shadow: var(--vf-glass-ctl-edge);
+}
+/* the "–" (collapse) in front of "Online Friends": Steam only shows it on hover; it stays visible, brightening on hover */
+.CollapsableFriendGroupRow { cursor: pointer; } /* it opens and closes the group, so it gets the hand like the friend rows */
+.CollapsableFriendGroupRow .ExpandCollapseIndicator { opacity: 1 !important; stroke: color-mix(in srgb, var(--vf-highlight) 55%, transparent); transition: stroke .15s ease; }
+.CollapsableFriendGroupRow:hover .ExpandCollapseIndicator { stroke: var(--vf-highlight); }

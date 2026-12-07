@@ -1,0 +1,54 @@
+/* Vintage Fog - Big Picture intro (optional: "Big Picture intro" setting) */
+#vf-intro {
+  position: fixed; inset: 0; z-index: 2147483647;
+  background: #04090d;
+  color: #dfe6e3;
+  font-family: "Motiva Sans", sans-serif;
+  transition: opacity .9s ease;
+  cursor: none;
+  overflow: hidden;
+}
+#vf-intro.leaving { opacity: 0; pointer-events: none; }
+#vf-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#vf-intro .fog { opacity: 0; transition: opacity 3s ease; filter: blur(2px); }
+#vf-intro.scene .fog { opacity: 1; }
+#vf-intro .dust { opacity: 0; transition: opacity 3s ease; }
+#vf-intro.scene .dust { opacity: 1; }
+#vf-intro::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 110% 90% at 50% 45%, transparent 45%, rgba(2, 6, 9, .75) 100%);
+}
+
+#vf-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+/* title */
+#vf-intro .logo {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none;
+  font-weight: 600; font-size: clamp(28px, 5vw, 66px); line-height: 1;
+  text-transform: uppercase; color: var(--vf-highlight, #e8dcc0);
+  letter-spacing: .9em; text-indent: .9em;
+  filter: blur(14px); opacity: 0;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--vf-accent, #c9a66b) 65%, transparent);
+}
+#vf-intro.logo-in .logo {
+  letter-spacing: .5em; text-indent: .5em; filter: blur(0); opacity: 1;
+  transition: letter-spacing 3.2s cubic-bezier(.2, .7, .2, 1), text-indent 3.2s cubic-bezier(.2, .7, .2, 1), filter 2s ease, opacity 1.6s ease;
+}
+#vf-intro.logo-out .logo { opacity: 0; filter: blur(8px); transition: opacity 1.2s ease, filter 1.2s ease; }
+
+/* button prompts */
+#vf-intro .hint {
+  position: absolute; right: 3.5vw; bottom: 4vh; z-index: 3;
+  display: flex; align-items: center; gap: 18px;
+  font-weight: 600; font-size: 18px; letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+#vf-intro .hint span { display: flex; align-items: center; gap: 10px; }
+#vf-intro.prompt .hint { opacity: 1; }
+#vf-intro.prompt .hint { animation: vf-pulse 2.6s ease-in-out infinite; }
+#vf-intro .hint img { width: 40px; height: 40px; filter: drop-shadow(0 0 6px rgba(255, 255, 255, .25)); }
+#vf-intro .hint kbd {
+  display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 12px; box-sizing: border-box;
+  border: 2px solid currentColor; border-radius: 10px; font: inherit; font-size: 15px; letter-spacing: .04em;
+}
+@keyframes vf-pulse { 50% { opacity: .45; } }

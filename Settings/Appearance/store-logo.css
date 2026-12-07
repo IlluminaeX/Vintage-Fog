@@ -1,0 +1,2 @@
+/* "Store page logo" = yes: libraryroot.custom.js reads this before answering a store page that asks for its game's logo (see webkit.js). */
+:root { --vf-store-logo: 1; }

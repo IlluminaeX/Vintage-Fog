@@ -1,0 +1,72 @@
+/* Always on. Store / Library / Community and plugin tabs styled like the Steam and Millennium buttons:
+   no pill, a large icon, spaced uppercase label, the same 40px height, and thin vertical dividers between every button.
+   "html body" lifts these above the pill top bar and its narrow-window steps. */
+html body .TopBar .SuperNav { gap: 0 !important; align-items: center !important; }
+/* .SuperNav and its bar are display: contents, so the tabs sit straight in the top bar and its gap (--vf-topbar-gap) is between them;
+   each tab adds --vf-tab-pad on its left only, and its divider goes in the middle of gap + pad */
+html body .TopBar { --vf-topbar-gap: 6px; --vf-tab-pad: 6px; }
+html body .TopBar .SuperNavMenu { position: relative; padding: 0 0 0 var(--vf-tab-pad) !important; height: 40px !important; display: flex; align-items: center; }
+html body .TopBar .SuperNavMenu .MenuButton {
+  box-sizing: border-box; height: 40px !important; padding: 0 calc(14px - var(--vf-tab-ls)) 0 12px !important;
+  /* letter-spacing adds space after the last letter and the icons have a little room at their edges,
+     so the paddings are uneven to make the visible gaps on both sides match */
+  --vf-tab-ls: 2.5px; gap: 9px; align-items: center;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  font-size: 14px !important; font-weight: 700 !important; letter-spacing: var(--vf-tab-ls) !important; text-transform: uppercase; color: #cfe0e0 !important; text-shadow: var(--vf-glow) !important;
+  transition: background .15s, color .15s;
+}
+html body .TopBar .SuperNavMenu:hover .MenuButton { background: color-mix(in srgb, var(--vf-highlight) 14%, transparent) !important; color: var(--vf-highlight) !important; }
+html body .TopBar .SuperNavMenu.Selected .MenuButton { background: color-mix(in srgb, var(--vf-accent) 16%, transparent) !important; color: #fff !important; }
+html body .TopBar .SuperNavMenu.Selected .MenuButton::before { background-color: var(--vf-accent); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vf-accent) 60%, transparent)); }
+
+/* the icon, drawn in the label's color */
+html body .TopBar .SuperNavMenu .MenuButton::before {
+  content: "" !important; display: block !important; position: static !important; flex: 0 0 auto;
+  width: 24px; height: 24px; margin: 0 !important; border: 0 !important; opacity: 1 !important;
+  background: currentColor; -webkit-mask: var(--vf-tab-icon) center / contain no-repeat;
+}
+/* the first two children are the back and forward arrows */
+html body .TopBar .SuperNav > .SuperNavMenu:nth-child(3) { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8h16.4l-1.3 12.2H5.1z'/%3E%3Cpath d='M9 10V6.5a3 3 0 0 1 6 0V10'/%3E%3C/svg%3E"); }
+html body .TopBar .SuperNav > .SuperNavMenu:nth-child(4) { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='4.5' height='16' rx='1'/%3E%3Crect x='9.5' y='4' width='4.5' height='16' rx='1'/%3E%3Cpath d='m16 5.6 3.4-.9 3.3 13.8-3.4.9z'/%3E%3C/svg%3E"); }
+html body .TopBar .SuperNav > .SuperNavMenu:nth-child(5) { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20a6.5 6.5 0 0 1 13 0'/%3E%3Ccircle cx='17' cy='8.5' r='2.6'/%3E%3Cpath d='M16.5 13.6A5 5 0 0 1 22 19'/%3E%3C/svg%3E"); }
+html body .TopBar .SuperNav > .SuperNavMenu#playtime-nav-button { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"); }
+/* your profile tab (its label is your name) */
+html body .TopBar .SuperNav > .SuperNavMenu:has(> .MenuButton > span) { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E"); }
+/* any other tab a plugin adds gets a generic grid */
+html body .TopBar .SuperNavMenu { --vf-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3C/svg%3E"); }
+
+/* dividers: a thin vertical line on the left of every tab and of the Millennium button, centered in the gap */
+html body .TopBar .RootMenuBar { gap: 12px !important; }
+html body .TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton) + .RootMenuButton:has(.SteamButton) { position: relative; overflow: visible; }
+html body .TopBar .SuperNavMenu::before,
+html body .TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton) + .RootMenuButton:has(.SteamButton)::before {
+  content: "" !important; display: block !important; position: absolute; top: 50%; left: calc((var(--vf-tab-pad) - var(--vf-topbar-gap)) / 2 - 0.5px); width: 1px; height: 24px; transform: translateY(-50%);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--vf-highlight) 35%, transparent), transparent);
+  pointer-events: none;
+}
+html body .TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton) + .RootMenuButton:has(.SteamButton)::before { left: -6.5px; }
+/* the 6px left of the Millennium divider is the root bar gap above */
+html body .TopBar .SuperNavMenu::after { display: none !important; }
+
+/* narrow windows: the labels tighten in steps, then go before anything gets cut, leaving icon buttons */
+@media (max-width: 1720px) {
+  html body .TopBar .SuperNavMenu .MenuButton { --vf-tab-ls: 1.5px; padding: 0 calc(11px - var(--vf-tab-ls)) 0 9px !important; }
+}
+@media (max-width: 1600px) {
+  html body .TopBar { --vf-tab-pad: 2px; }
+  html body .TopBar .SuperNavMenu .MenuButton { font-size: 13px !important; --vf-tab-ls: 1px; padding: 0 calc(9px - var(--vf-tab-ls)) 0 7px !important; gap: 7px; }
+  html body .TopBar .SuperNavMenu .MenuButton::before { width: 21px; height: 21px; }
+}
+@media (max-width: 1500px) {
+  html body .TopBar { --vf-tab-pad: 6px; }
+  html body .TopBar .SuperNavMenu .MenuButton { font-size: 0 !important; --vf-tab-ls: 0px; gap: 0; padding: 0 10px !important; }
+  html body .TopBar .SuperNavMenu .MenuButton::before { width: 24px; height: 24px; }
+}
+/* the pill top bar narrows its gap here */
+@media (max-width: 1120px) {
+  html body .TopBar { --vf-topbar-gap: 4px; }
+}
+
+/* Steam's root menu bar (the Steam and Millennium buttons) clips to its own 40px box, so the hover lift
+   (translate -2px + shadow, in animations.css) lost its top edge. The tabs aren't inside it, so they never clipped. */
+html body .TopBar .RootMenuBar { overflow: visible !important; }

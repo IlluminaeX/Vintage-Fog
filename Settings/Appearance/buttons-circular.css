@@ -1,0 +1,3 @@
+/* "Button shape" = Circular: every button, search box and tag goes back to fully round ends. They all read --vf-btn-radius
+   (Core/tokens.css). Web pages don't get this file, so libraryroot.custom.js reads --vf-btn-circular and tells them (webkit.js). */
+html:root { --vf-btn-radius: 999px; --vf-btn-radius-sm: 999px; --vf-btn-circular: 1; }

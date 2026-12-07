@@ -1,0 +1,227 @@
+/* Vintage Fog - motion.
+   Imported at the top of libraryroot.custom.css, webkit.css and menus.css (menus.css also reaches the Friends window and dialogs).
+   To turn all of it off, remove those three @import lines.
+   Rules:
+   - nothing scales: a scaled layer is drawn as a stretched snapshot while it animates, which looks blurry;
+   - movement uses the separate `translate` property, which adds to any transform Steam already sets instead of replacing it;
+   - hover fades use :where() (zero weight), so any transition Steam defines itself still wins;
+   - layout properties (width, height, top, left) are never animated, so resizing panels and scrolling lists stay instant;
+   - everything is switched off when Windows' "show animations" setting is off. */
+
+@keyframes vf-pop-in { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes vf-rise-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes vf-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vf-slide-in-right { from { opacity: 0; translate: 14px 0; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- hover and focus: colors, glows and borders ease in and out ---------- */
+  :where(a, button, [role="button"], [role="tab"], [role="option"], [role="menuitem"], [role="switch"], [role="combobox"],
+         .DialogButton, .Focusable, .contextMenuItem, .DialogDropDown, .DialogInput, input, select, textarea,
+         .btn_medium, .btnv6_blue_hoverfade, .btn_green_steamui, .store_capsule, .tab_item, .search_result_row,
+         .friend, .ChatRoomListGroupItem, .chatTabSetContainer, .LibraryItemBox, .gamelistentry, .home_tab_button) {
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .22s ease,
+                opacity .18s ease, text-shadow .18s ease, filter .22s ease, translate .12s ease;
+  }
+
+  /* buttons sink 1px while pressed */
+  :where(.DialogButton, button, [role="button"], .btn_medium, .btnv6_blue_hoverfade, .home_tab_button):active { translate: 0 1px; }
+
+  /* ---------- menus and popups slide down into place ---------- */
+  .contextMenu, .ContextMenuPopupBody .contextMenuContents, .DialogMenuPosition, [role="listbox"].Background,
+  .NotificationsMenuEntriesContainer, .steam-share-picker, .popup_block_new, .popup_body.popup_menu {
+    animation: vf-pop-in .16s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  /* Steam reuses hidden menu windows and toggles .visible; dropping the animation while hidden makes it replay on every open */
+  .contextMenu:not(.visible) { animation: none; }
+  /* submenus come in from the side */
+  .contextMenu .contextMenu { animation-name: vf-slide-in-right; }
+
+  /* ---------- dialogs and modals fade up ---------- */
+  .ModalPosition_Content, .newmodal, .ContentReportDialog, .MoveAppsDialog, ._2hDt3lmEv2KHRNotcuqvBM {
+    animation: vf-rise-in .22s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  .newmodal::backdrop, .ModalOverlayBackground { animation: vf-fade-in .22s ease both; }
+
+  /* ---------- content fades in as it appears ---------- */
+  /* library: game tiles, the game page header, and shelves */
+  .LibraryItemBox img.Image, .AppDetailsOverviewPanel, .ShowcaseHeader { animation: vf-fade-in .3s ease both; }
+  /* store and community pages */
+  body.v6 .page_content_ctn, body.v6 #search_resultsRows > .search_result_row, .store_capsule img, .tab_item_cap img,
+  .profile_page .profile_content, .apphub_Card { animation: vf-fade-in .3s ease both; }
+  /* chat: new messages rise in */
+  .ChatMessageBlock { animation: vf-rise-in .2s ease both; }
+  /* notification toasts slide in from the side */
+  .notificationtoasts .ToastContainer, [class*="toast"] > .StandardTemplateDesktop { animation: vf-slide-in-right .25s cubic-bezier(.2, .8, .3, 1) both; }
+}
+
+/* ---------- Extra swagger ----------
+   Same rules as above: no scaling (only translate, glows and color), Steam's own transitions keep priority, off with reduced motion. */
+@keyframes vf-badge-shimmer {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent) brightness(1); }
+  50%      { filter: drop-shadow(0 0 4px rgb(255 214 90 / .7)) brightness(1.12); }
+}
+@keyframes vf-item-in { from { opacity: 0; translate: -8px 0; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* top nav: Store, Library, Community, profile name — lift and glow gold on hover */
+  .SuperNavMenu, .RootMenuButton, .supernav, .menuitem.supernav, #global_header .menuitem {
+    transition: color .2s ease, text-shadow .25s ease, translate .2s cubic-bezier(.2, .8, .3, 1) !important;
+  }
+  .SuperNavMenu:hover, .RootMenuButton:hover, .supernav:hover, .menuitem.supernav:hover, #global_header .menuitem:hover {
+    translate: 0 -2px; color: var(--vf-highlight) !important;
+  }
+
+  /* right-click and dropdown menus: items cascade in one after another, the hovered item slides right */
+  .contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"] {
+    animation: vf-item-in .22s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(2) { animation-delay: .02s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(3) { animation-delay: .04s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(4) { animation-delay: .06s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(5) { animation-delay: .08s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(6) { animation-delay: .1s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(7) { animation-delay: .12s; }
+  :is(.contextMenu.visible .contextMenuItem, .DialogMenuPosition .DialogDropDownMenu_Item, [role="listbox"] [role="option"]):nth-child(n+8) { animation-delay: .14s; }
+  .contextMenuItem, .DialogDropDownMenu_Item, [role="listbox"] [role="option"] { transition: translate .15s cubic-bezier(.2, .8, .3, 1), background-color .15s ease, color .15s ease !important; }
+  .contextMenuItem:hover, .DialogDropDownMenu_Item:hover, [role="listbox"] [role="option"]:hover { translate: 3px 0; }
+
+  /* rows in lists slide right a touch on hover */
+  :is(.friend, .ChatRoomListGroupItem, .search_result_row, .tab_item, .gamelistentry, .AppsGrid .AppBody, .NotificationsMenuEntriesContainer .StandardTemplateDesktop) {
+    transition: translate .18s cubic-bezier(.2, .8, .3, 1), background-color .18s ease, box-shadow .2s ease !important;
+  }
+  :is(.friend, .ChatRoomListGroupItem, .search_result_row, .tab_item, .gamelistentry, .AppsGrid .AppBody, .NotificationsMenuEntriesContainer .StandardTemplateDesktop):hover { translate: 4px 0; }
+
+  /* tabs and pills lift when hovered */
+  :is([role="tab"], .home_tab_button, .ShowcaseHeader .DialogDropDown, .searchtag, .app_tag):hover { translate: 0 -1px; }
+
+  /* the 100% achievement badge shimmers */
+  svg:has(> circle[fill="#FFC82C"]) { animation: vf-badge-shimmer 2.8s ease-in-out infinite; }
+
+  /* section headers and the game page title glide in */
+  .ShowcaseHeader, .AppDetailsOverviewPanel, .page_title_area, .apphub_AppName { animation: vf-item-in .35s cubic-bezier(.2, .8, .3, 1) both; }
+}
+
+
+/* ---------- More motion ---------- */
+@keyframes vf-sheen { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+@keyframes vf-tick-in { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* progress bars (downloads in dialogs, Move Content, Steam's dialog bars): a light sheen sweeps across the gold fill */
+  .DialogProgressBar_Value, .MoveAppsBar, ._1f7qD1HD8b01m7JUphBILr {
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .32) 50%, transparent 65%), var(--vf-accent-fill) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    animation: vf-sheen 1.8s linear infinite;
+  }
+
+  /* pictures brighten a touch on hover: store capsules, search results, library tiles, community cards */
+  :is(.store_capsule, .tab_item, .search_result_row, .apphub_Card, .LibraryItemBox, .dq_item, .home_area_spotlight) img { transition: filter .25s ease; }
+  :is(.store_capsule, .tab_item, .search_result_row, .apphub_Card, .LibraryItemBox, .dq_item, .home_area_spotlight):hover img { filter: brightness(1.1) saturate(1.08); }
+
+  /* close buttons on dialogs and popups only fade their colour on hover (they used to turn a quarter turn) */
+  :is(.newmodal_close, .closeButton, .OneOnOneVoiceClose, .steam-share-picker-close) { transition: opacity .2s ease, color .2s ease, background-color .2s ease !important; }
+
+  /* dropdown arrows flip while their menu is open */
+  :is(.DialogDropDown_Arrow, [role="combobox"] svg) { transition: rotate .22s cubic-bezier(.2, .8, .3, 1); }
+  :is([aria-expanded="true"] .DialogDropDown_Arrow, [role="combobox"][aria-expanded="true"] svg, .DialogDropDown.Active .DialogDropDown_Arrow) { rotate: 180deg; }
+
+  /* toggle switches: the knob springs across with a little overshoot */
+  [role="switch"] > .Handle, .ToggleSwitch, .Toggle .ToggleSwitch { transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), translate .32s cubic-bezier(.34, 1.56, .64, 1), left .32s cubic-bezier(.34, 1.56, .64, 1), background-color .2s ease !important; }
+  [role="switch"] > .Track::before { transition: transform .32s cubic-bezier(.34, 1.3, .64, 1) !important; }
+
+  /* checkboxes: the box eases its color, the tick pops in */
+  :is(.DialogCheckbox, .tab_filter_control_checkbox, .es_dlc_label input[type="checkbox"]) { transition: background-color .18s ease, box-shadow .2s ease, border-color .18s ease; }
+  .DialogCheckbox.Active::after, .tab_filter_control_include.checked .tab_filter_control_checkbox::after { animation: vf-tick-in .2s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+  /* text boxes: a soft gold ring fades in when focused */
+  :where(input[type="text"], input[type="search"], input:not([type]), textarea, .DialogInput, ._DialogInputContainer input):focus {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--vf-accent) 45%, transparent);
+    transition: box-shadow .2s ease, background-color .2s ease;
+  }
+
+  /* store carousel arrows nudge in their direction on hover */
+  :is(.carousel_container .arrow.left, .carousel_container .arrow.left > div) { transition: translate .2s cubic-bezier(.2, .8, .3, 1); }
+  :is(.carousel_container .arrow.right, .carousel_container .arrow.right > div) { transition: translate .2s cubic-bezier(.2, .8, .3, 1); }
+  .carousel_container .arrow.left:hover > div { translate: -3px 0; }
+  .carousel_container .arrow.right:hover > div { translate: 3px 0; }
+
+  /* tooltips and hover cards fade up */
+  :is(.GenericHoverTooltip, .community_tooltip, .tooltip_content, .store_hover, #global_hover_content, .es_hover, ._3vg1vYU7iTWqONciv9cuJN) { animation: vf-rise-in .16s ease both; }
+
+  /* store and community section headings glide in */
+  :is(.home_page_content h2, .home_section_title, .page_content > h2, .profile_header_centered_persona, .game_title_area) { animation: vf-item-in .35s cubic-bezier(.2, .8, .3, 1) both; }
+
+  /* friends list: avatars ease their glow, group headers and the friends tab buttons lift */
+  :is(.avatarHolder, .playerAvatar, .avatar) { transition: box-shadow .22s ease, filter .22s ease; }
+  :is(.friend, .ChatRoomListGroupItem):hover :is(.avatarHolder, .playerAvatar) { filter: brightness(1.12); }
+  .friendsTabButtonsContainer > * { transition: translate .18s cubic-bezier(.2, .8, .3, 1), background-color .18s ease !important; }
+  .friendsTabButtonsContainer > *:hover { translate: 0 -1px; }
+}
+
+/* ---------- Showstoppers ----------
+   Bigger moves, same safety rules: no scaling (blur), Steam's own transitions win, layout never animates, off with reduced motion. */
+@keyframes vf-cascade { from { opacity: 0; translate: 0 18px; filter: blur(4px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes vf-drop { 0% { opacity: 0; translate: 0 -14px; } 70% { opacity: 1; translate: 0 2px; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes vf-swing-in { from { opacity: 0; translate: -20px 0; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* library shelves and game tiles cascade up out of a soft blur, one after another */
+  .LibraryItemBox { animation: vf-cascade .5s cubic-bezier(.2, .8, .3, 1) both; }
+  .ReactVirtualized__Grid__innerScrollContainer > :nth-child(2) .LibraryItemBox, .LibraryItemBox:nth-child(2) { animation-delay: .04s; }
+  .ReactVirtualized__Grid__innerScrollContainer > :nth-child(3) .LibraryItemBox, .LibraryItemBox:nth-child(3) { animation-delay: .08s; }
+  .ReactVirtualized__Grid__innerScrollContainer > :nth-child(4) .LibraryItemBox, .LibraryItemBox:nth-child(4) { animation-delay: .12s; }
+  .ReactVirtualized__Grid__innerScrollContainer > :nth-child(5) .LibraryItemBox, .LibraryItemBox:nth-child(5) { animation-delay: .16s; }
+  .ReactVirtualized__Grid__innerScrollContainer > :nth-child(n+6) .LibraryItemBox, .LibraryItemBox:nth-child(n+6) { animation-delay: .2s; }
+
+  /* top nav: a gold underline draws in under the hovered section */
+  .SuperNavMenu, .RootMenuButton { transition: color .2s ease, translate .2s cubic-bezier(.2, .8, .3, 1), box-shadow .25s cubic-bezier(.2, .8, .3, 1) !important; }
+
+  /* menus drop in with a little bounce; dialogs and popups too */
+  .contextMenu.visible, .ContextMenuPopupBody .contextMenuContents, .DialogMenuPosition, [role=listbox].Background { animation: vf-drop .26s cubic-bezier(.2, .8, .3, 1) both; }
+  .ModalPosition_Content, .newmodal, .MoveAppsDialog, ._2hDt3lmEv2KHRNotcuqvBM, .ContentReportDialog { animation: vf-cascade .32s cubic-bezier(.2, .8, .3, 1) both; }
+
+  /* game page: the details panel and the store page title swing in out of a blur */
+  .AppDetailsOverviewPanel, .game_title_area, .apphub_AppName, .page_title_area { animation: vf-swing-in .45s cubic-bezier(.2, .8, .3, 1) both; }
+
+  /* store: rows and capsules cascade up as they load */
+  #search_resultsRows > .search_result_row, .tab_item, .store_capsule, .apphub_Card, .dq_item { animation: vf-cascade .45s cubic-bezier(.2, .8, .3, 1) both; }
+  #search_resultsRows > .search_result_row:nth-child(-n+12) { animation-delay: calc(var(--vf-i, 0) * 1s); }
+
+  /* friends and chats cascade in as the list opens */
+  .friend, .ChatRoomListGroupItem { animation: vf-cascade .35s cubic-bezier(.2, .8, .3, 1) both; }
+
+  /* buttons lift with a soft shadow on hover */
+  :is(.DialogButton, .btn_medium, .btnv6_blue_hoverfade, .home_tab_button):hover:not(:active) { translate: 0 -1px; box-shadow: 0 6px 14px rgb(0 0 0 / .35); }
+}
+
+/* top bar: the Steam / Millennium icons sat ~1px low; Store/Library/Community lift exactly like the Steam and Millennium buttons */
+.RootMenuButton svg.Logo { translate: 0 -1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .TopBar .SuperNavMenu .MenuButton, .RootMenuButton { transition: background-color .2s ease, color .2s ease, box-shadow .25s ease, translate .2s cubic-bezier(.2, .8, .3, 1) !important; }
+  .TopBar .SuperNavMenu:hover { translate: none; }
+  .TopBar .SuperNavMenu:hover .MenuButton, .RootMenuButton:hover { translate: 0 -2px; box-shadow: inset 0 -2px 0 var(--vf-accent), inset 0 0 0 1px var(--vf-border), 0 6px 14px rgb(0 0 0 / .35) !important; }
+}
+
+/* dropdown windows (Steam, Millennium, Store, Community, account...): Steam sizes these little windows to the menu and keeps
+   them hidden between uses, so a menu that slides vertically could be left shifted and get its top cut off. The box stays put
+   there; its items still cascade in sideways (menu-replay.js restarts that on every open). */
+html.ContextMenuPopup .contextMenu, html.ContextMenuPopup .contextMenuContents, html.MillenniumWindow_ContextMenu .contextMenu { animation: none !important; translate: none !important; }
+/* while a menu window is hidden, its items wait at the start of their cascade (menu-replay.js sets the class), so the first
+   frame shown when it opens again is the start of the animation, not the finished menu */
+@media (prefers-reduced-motion: no-preference) {
+  html.vf-menu-primed .contextMenuItem { animation: none !important; opacity: 0; }
+}
+
+/* Back-to-top button at the bottom of the game list. Steam shows and hides it by opening and closing its slot, which wiped
+   the arrow in from one side and snapped shut. The slot now opens and closes on one smooth curve, and the round button stays
+   centred in it while fading in step, so it opens out from the middle. Pressing it scrolls the list up quickly instead of
+   jumping (libraryroot.custom.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .LeftListSizableContainer .ScrollToTop {
+    display: flex; justify-content: center;
+    transition: min-width .28s cubic-bezier(.4, 0, .2, 1), margin .28s cubic-bezier(.4, 0, .2, 1) !important;
+  }
+  .LeftListSizableContainer .ScrollToTop svg { flex: none; transition: opacity .28s cubic-bezier(.4, 0, .2, 1), background-color .2s ease-in-out !important; }
+  .LeftListSizableContainer .ScrollToTop:not(.Visible) svg { opacity: 0; }
+}

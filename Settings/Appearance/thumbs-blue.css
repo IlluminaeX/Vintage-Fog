@@ -1,0 +1,5 @@
+/* "Thumbs up colour" = Steam blue: the thumbs up go back to Steam's blue. Web pages don't get this file, so libraryroot.custom.js
+   reads --vf-blue-thumbs and tells them (webkit.js sets --vf-up-hi/lo/base there). The library's own review icon is set below. */
+html:root { --vf-blue-thumbs: 1; }
+.ReviewMetadata .ReviewIconThumbsUp { background: linear-gradient(135deg, #66c0f4, #1a7cc0) !important; }
+.ReviewMetadata .ReviewIconThumbsUp path { fill: #e6f4ff !important; }

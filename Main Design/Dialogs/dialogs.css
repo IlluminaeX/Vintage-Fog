@@ -1,0 +1,305 @@
+@import url("../Menus/menus.css");
+/* Vintage Fog - settings, properties and other dialog windows */
+html.ModalDialogPopup {
+  background-color: var(--vf-ink) !important;
+  background-image: var(--vf-bg) !important;
+  background-attachment: fixed !important;
+}
+.ModalDialogBody { background: transparent !important; color: var(--vf-text); text-shadow: var(--vf-glow); }
+
+.PageListColumn, .ModalDialogBody .DialogContent {
+  background-color: rgb(from var(--vf-deep2) r g b / 0.4) !important;
+  background-image: none !important;
+}
+.SettingsModal, .SettingsModal > .Panel { background: transparent !important; }
+.PageListColumn { backdrop-filter: blur(12px); border-right: 1px solid var(--vf-border); }
+.PageListColumn [class*="Active"] {
+  background: var(--vf-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--vf-accent);
+  border-radius: 8px;
+  color: #fff !important;
+}
+
+/* title and username default to Steam blue */
+.PageListColumn > div:first-child, .playerName { color: var(--vf-accent) !important; }
+
+/* Settings fields and buttons */
+.ModalDialogBody .Field, .ModalDialogBody .FatButton {
+  background: var(--vf-panel) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+.ModalDialogBody .DialogButton {
+  background: var(--vf-panel-hi) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text) !important;
+}
+.ModalDialogBody .DialogButton:hover { background: color-mix(in srgb, var(--vf-accent) 28%, transparent) !important; }
+/* primary buttons */
+.ModalDialogBody .DialogButton.Primary, .ModalDialogBody .DialogButton.Green { background: var(--vf-accent-fill) !important; color: #1a1209 !important; text-shadow: none; }
+.ModalDialogBody .DialogInput, .ModalDialogBody .DialogDropDown, .ModalDialogBody input[type="text"] {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 10px !important;
+  color: var(--vf-text) !important;
+}
+
+.ModalDialogBody a { color: var(--vf-accent); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--vf-highlight) 22%, transparent); border-radius: 8px; }
+
+/* ---------- Millennium Quick CSS editor (CodeMirror) ---------- */
+.cm-editor {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border);
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--vf-text) !important;
+}
+.cm-editor .cm-scroller { font-family: Consolas, "Cascadia Code", monospace; }
+.cm-editor .cm-gutters { background: transparent !important; color: var(--vf-dim) !important; border-right: 1px solid var(--vf-border) !important; }
+.cm-editor .cm-activeLine { background: color-mix(in srgb, var(--vf-highlight) 7%, transparent) !important; }
+.cm-editor .cm-activeLineGutter { background: color-mix(in srgb, var(--vf-accent) 18%, transparent) !important; color: var(--vf-highlight) !important; }
+.cm-editor .cm-cursor, .cm-editor .cm-dropCursor { border-left-color: var(--vf-accent) !important; }
+.cm-editor .cm-selectionBackground, .cm-editor.cm-focused .cm-selectionBackground { background: color-mix(in srgb, var(--vf-accent) 30%, transparent) !important; }
+.cm-editor.cm-focused { outline: none !important; box-shadow: 0 0 0 1px var(--vf-accent); }
+.cm-editor .cm-tooltip { background: var(--vf-glass) !important; border: 1px solid var(--vf-border) !important; border-radius: 10px; color: var(--vf-text) !important; backdrop-filter: blur(12px); }
+.cm-editor .cm-tooltip-autocomplete ul li[aria-selected] { background: var(--vf-accent-soft) !important; color: var(--vf-highlight) !important; }
+
+/* ---------- Settings controls Steam still paints blue or grey ---------- */
+/* toggles: the "on" fill is the rail's ::before */
+.ToggleRail { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.ToggleRail::before { background: var(--vf-accent-fill) !important; }
+.ToggleSwitch { background: var(--vf-highlight) !important; }
+/* dropdown arrows */
+.SVGIcon_DownArrowContextMenu, .SVGIcon_DownArrowContextMenu * { fill: var(--vf-highlight) !important; }
+/* checkboxes: Steam draws the tick with a blue gradient stroke */
+.DialogCheckbox { background: rgb(from var(--vf-deep) r g b / 0.6) !important; border-radius: 5px !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.DialogCheckbox.Active { background: color-mix(in srgb, var(--vf-accent) 22%, rgb(from var(--vf-deep) r g b / 0.6)) !important; }
+.SVGIcon_DialogCheck path { stroke: var(--vf-accent) !important; }
+/* segmented choices (Library display size, chat font size, voice mode, toast timing): one glass pill, the chosen part in the accent */
+.Shared_Radio_Group { background: var(--vf-glass-ctl) !important; border: 1px solid var(--vf-border); border-radius: var(--vf-btn-radius, 8px) !important; padding: 3px; box-shadow: var(--vf-glass-ctl-edge); overflow: hidden; }
+.Shared_Radio_Group .RadioButton { background: transparent !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; text-shadow: none; }
+.Shared_Radio_Group .RadioButton:hover { background: color-mix(in srgb, var(--vf-highlight) 10%, transparent) !important; }
+.Shared_Radio_Group .RadioButton[aria-checked="true"] { background: var(--vf-accent-fill) !important; color: #1a1209 !important; }
+/* the dividers Steam draws between segments */
+.Shared_Radio_Group .RadioButton::before, .Shared_Radio_Group .RadioButton::after { background: transparent !important; border-color: transparent !important; }
+/* notification category filter */
+.CategoryBtn { background: transparent !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; }
+.CategoryBtn.Selected { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-color: transparent !important; }
+/* Game Recording mode cards */
+.RecordingModeOption { background: var(--vf-panel) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.RecordingModeOption:hover { background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-panel)) !important; }
+.RecordingModeOption[aria-checked="true"] { background: color-mix(in srgb, var(--vf-accent) 14%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 45%, transparent); }
+.RecordingModeOption .Pip { background: rgb(from var(--vf-deep) r g b / 0.8) !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.RecordingModeOption .Pip.ActivePip { background: var(--vf-accent) !important; border-color: var(--vf-highlight) !important; }
+/* Family members, the "Game update timing" box and other grey blocks */
+.FamilyMemberRow, .FakeContainer { background: var(--vf-panel) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+.MeBadge { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: calc(var(--vf-btn-radius, 8px) * .6) !important; }
+/* Storage page: games share the accent, the menu button is a glass circle */
+.DriveUsageBar, .DriveUsageIndicator { border-radius: 999px; }
+.DriveUsageIndicator { overflow: hidden; background-image: none !important; background-color: rgb(from var(--vf-deep) r g b / 0.7) !important; }
+.DriveUsageBar._22KCiI1IJ7Op5fP8OZtqa-, .DriveUsageDot._22KCiI1IJ7Op5fP8OZtqa- { background: var(--vf-accent) !important; }
+.DriveSettingsButton { background: var(--vf-glass-ctl) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: var(--vf-glass-ctl-edge); }
+/* voice level meter */
+.VolumeBar { background: rgb(from var(--vf-deep) r g b / 0.7) !important; }
+.VolumeBar .Percent { background: var(--vf-accent-fill) !important; }
+
+/* ---------- Launch option picker (games with more than one way to start) ---------- */
+.LaunchOptionDialog {
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 12%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border); border-radius: 16px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  color: var(--vf-text);
+}
+.LaunchOptionDialog .AppNameHeader { color: var(--vf-highlight) !important; }
+.LaunchOptionDialog .ListHeader { color: var(--vf-dim) !important; letter-spacing: .08em; }
+.LaunchOptionDialog .ListContainer { background: rgb(from var(--vf-deep) r g b / 0.45) !important; border: 1px solid var(--vf-border) !important; border-radius: 12px !important; }
+.LaunchOptionDialog .ListItem { background: var(--vf-glass-ctl) !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1px var(--vf-border); transition: background .15s; }
+.LaunchOptionDialog .ListItem:hover { background: var(--vf-glass-ctl-hover) !important; }
+.LaunchOptionDialog .ListItem:has(input:checked) { background: var(--vf-accent-soft) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 45%, transparent); }
+.LaunchOptionDialog input[type="radio"] { accent-color: var(--vf-accent); }
+.LaunchOptionDialog .SeeProperties { color: var(--vf-dim) !important; }
+.LaunchOptionDialog .PlayButton { border-radius: var(--vf-btn-radius, 8px) !important; }
+.LaunchOptionDialog .CancelButton { background: var(--vf-glass-ctl) !important; border: 1px solid var(--vf-border); border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; box-shadow: var(--vf-glass-ctl-edge); }
+.LaunchOptionDialog .CancelButton:hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+
+/* game Properties: the blue size figures (cloud space, size on disk) */
+.BlueHighlight { color: var(--vf-accent) !important; }
+
+/* Properties and other paged dialogs: the column behind the page content had its own flat grey fill, so the right side looked grey next to the fog on the left */
+.DialogContentTransition, .PagedSettingDialog_ContentColumn, [class*="PagedSettingDialog_ContentColumn"] { background: transparent !important; }
+
+/* Add Non-Steam Game: the program list is one rounded glass panel with its column header on top, and rows highlight like the rest of the theme */
+.AddNonSteamGameDialog .Header {
+  background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-deep)) !important; border: 1px solid var(--vf-border) !important; border-bottom: 0 !important;
+  border-radius: 12px 12px 0 0 !important; color: var(--vf-dim) !important; text-transform: uppercase; letter-spacing: .06em; font-size: 12px;
+}
+.AddNonSteamGameDialog .Header .AppName, .AddNonSteamGameDialog .Header .ExePath { color: var(--vf-highlight) !important; }
+.AddNonSteamGameDialog .GameList {
+  background: rgb(from var(--vf-deep) r g b / 0.55) !important; border: 1px solid var(--vf-border) !important; border-radius: 0 0 12px 12px !important;
+}
+.AddNonSteamGameDialog .GameRow { border-radius: 8px; margin: 0 4px; transition: background .12s; }
+.AddNonSteamGameDialog .GameRow:hover { background: color-mix(in srgb, var(--vf-mist) 12%, transparent) !important; }
+.AddNonSteamGameDialog .GameRow:has(.DialogCheckbox.Active), .AddNonSteamGameDialog .GameRow:has(input:checked) { background: var(--vf-accent-soft) !important; }
+.AddNonSteamGameDialog .GameRow .AppName { color: var(--vf-text) !important; }
+.AddNonSteamGameDialog .GameRow .ExePath { color: var(--vf-dim) !important; }
+.AddNonSteamGameDialog .GameRow img { border-radius: 6px; }
+.AddNonSteamGameDialog .DialogCheckbox { box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+
+/* Create a new chat (friends "+"): the invite box is one themed field, not a grey bar with a box inside */
+.DialogListBuilderInput ._DialogInputContainer.DialogTextInputBase {
+  background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 10px !important; color: var(--vf-text) !important;
+}
+.DialogListBuilderInput ._DialogInputContainer:focus-within { border-color: color-mix(in srgb, var(--vf-highlight) 45%, transparent) !important; }
+html .ModalDialogBody .DialogListBuilderInput input.DialogListBuilderInput_Input { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--vf-text) !important; }
+.DialogListBuilderInput_List > div:not(.DialogListBuilderInput_Input) { background: var(--vf-accent-soft) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; }
+/* the friend rows: no grey bar on the searched or focused friend */
+.FriendPicker_SuggestedFriend { border-radius: 10px; }
+.FriendPicker_SuggestedFriend:hover { background: color-mix(in srgb, var(--vf-mist) 10%, transparent) !important; }
+.FriendPicker_SuggestedFriend.Focus, .FriendPicker_SuggestedFriend.Focus:hover { background: var(--vf-accent-soft) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 40%, transparent); }
+.FriendPickerFriendList .insetShadow { display: none !important; }
+
+/* ---------- Properties > DLC ---------- */
+/* Steam paints the list flat charcoal with a grey header row; it becomes a glass panel with a soft header */
+.DlcGrid {
+  background: rgb(from var(--vf-deep) r g b / 0.4) !important;
+  border: 1px solid var(--vf-border) !important; border-radius: 14px !important; box-shadow: none !important; overflow: hidden auto;
+}
+.DlcGrid .DlcHeader {
+  background: color-mix(in srgb, var(--vf-mist) 12%, rgb(from var(--vf-deep) r g b / 0.5)) !important;
+  color: var(--vf-dim) !important; box-shadow: inset 0 -1px 0 var(--vf-border);
+}
+.DlcGrid .DlcHeader:hover { color: var(--vf-highlight) !important; }
+.DlcGrid .DlcHeader svg, .DlcGrid .DlcHeader svg * { fill: var(--vf-accent) !important; }
+
+/* ---------- Properties > Game Versions & Betas ---------- */
+/* the "Selected Game Version" box is a Field that holds only text, so its words sat on the border */
+.ModalDialogBody .Field:not(:has(.FieldChildren)) > .FieldLeftColumn { padding: 10px 14px !important; box-sizing: border-box; }
+/* version list: glass panel, soft header, and the accent in place of Steam's blue marker */
+.BetasTable {
+  background: rgb(from var(--vf-deep) r g b / 0.4) !important; border: 1px solid var(--vf-border) !important; box-shadow: none !important;
+  border-radius: 0 0 14px 14px !important; overflow: hidden;
+}
+.BetaHeaderRow {
+  background: color-mix(in srgb, var(--vf-mist) 12%, rgb(from var(--vf-deep) r g b / 0.5)) !important;
+  color: var(--vf-dim) !important; border-radius: 14px 14px 0 0 !important; box-shadow: inset 0 -1px 0 var(--vf-border);
+}
+.BetaHeaderRow * { color: var(--vf-dim) !important; }
+.BetaRow { background: transparent !important; color: var(--vf-text) !important; transition: background .15s; }
+.BetaRow:hover { background: color-mix(in srgb, var(--vf-mist) 10%, transparent) !important; }
+.BetaRow.Selected { background: var(--vf-accent-soft) !important; }
+.BetaRow.Selected .BetaRadioButton { border-left-color: var(--vf-accent) !important; }
+.BetaRow input[type="radio"], .BetaRadioButton input[type="radio"] { accent-color: var(--vf-accent); }
+
+/* Settings > Storage: round the game thumbnails in the item list */
+.LibraryItemBox.InLibraryManager { border-radius: 6px !important; overflow: hidden; }
+
+/* Storage page game rows: rounded fog hover instead of grey, selected rows tinted gold */
+.AppsGrid .AppBody { border-radius: 10px !important; transition: background-color .15s linear; }
+.AppsGrid .AppBody:hover { background-color: rgb(from var(--vf-mist) r g b / .1) !important; }
+.AppsGrid .AppBody:hover .DialogCheckbox:not(.Active) { background: rgb(from var(--vf-deep) r g b / 0.75) !important; box-shadow: inset 0 0 0 1px var(--vf-glass-ctl-edge, var(--vf-border)) !important; }
+.AppsGrid .AppBody:has(.DialogCheckbox.Active) { background-color: color-mix(in srgb, var(--vf-accent) 10%, transparent) !important; }
+/* Storage page sort button ("Size on Disk"): fog pill on hover instead of grey */
+.SortingDropDown .SortingDropDownControlButton { border-radius: var(--vf-btn-radius, 8px) !important; padding-left: 10px !important; padding-right: 10px !important; transition: background-color .15s linear; }
+.SortingDropDown .SortingDropDownControlButton:hover, .SortingDropDown .SortingDropDownControlButton:focus { background: rgb(from var(--vf-mist) r g b / .12) !important; box-shadow: none !important; color: var(--vf-text) !important; }
+
+/* ---------- What's New settings (Library > What's New > gear) ---------- */
+/* Steam paints its own flat panel here, which hid the theme's fog */
+.WhatsNewSettingsContainer { background: transparent !important; box-shadow: none !important; }
+.WhatsNewSettings ._DialogInputContainer {
+  background: var(--vf-panel) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important;
+}
+.WhatsNewSettings .WhatsNewPriorityContainer { background: var(--vf-glass) !important; }
+.WhatsNewSettings .DialogLabel:not(.WhatsNewHeaderText) { color: var(--vf-accent) !important; letter-spacing: .6px; }
+/* the remove (x) buttons: round pills that turn gold on hover */
+.WhatsNewSettingsUndoButton {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 20px !important; height: 20px !important; padding: 5px !important; margin-top: 0 !important;
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  background: var(--vf-panel-hi) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+  transition: background-color .15s ease, box-shadow .15s ease !important;
+}
+.WhatsNewSettingsUndoButton svg { width: 10px; height: 10px; }
+.WhatsNewSettingsUndoButton svg line { stroke: var(--vf-text); stroke-width: 36px; stroke-linecap: round; transition: stroke .15s ease; }
+.WhatsNewSettingsUndoButton:hover { background: var(--vf-accent-fill) !important; box-shadow: none; }
+.WhatsNewSettingsUndoButton:hover svg line { stroke: #1a1209; }
+.WhatsNewGameListRow { align-items: center; }
+
+/* ---------- Old-style toggles (e.g. What's New settings): drawn like the Steam Settings page toggles ---------- */
+/* Steam draws these as a thin rail with the knob hanging over it. The Settings page uses a different toggle
+   (role="checkbox", styled by the rules above); :not([role]) keeps these rules off it. */
+.Toggle:not([role]) { width: 38px !important; height: 22px !important; }
+.Toggle:not([role]) > .ToggleRail {
+  left: 0 !important; top: 0 !important; width: 38px !important; height: 22px !important;
+  border-radius: 999px !important;
+}
+.Toggle:not([role]) > .ToggleRail.Highlight {
+  width: 38px !important;
+  background: var(--vf-accent-fill) !important; box-shadow: none !important;
+  opacity: 0; transition: opacity .2s ease !important;
+}
+.Toggle:not([role]) > .ToggleRail.Highlight.On { opacity: 1; }
+.Toggle:not([role]) > .ToggleSwitch {
+  width: 22px !important; height: 22px !important; top: 0 !important; left: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: rgb(0 0 0 / .35) 0 0 5px !important;
+}
+.Toggle:not([role]) > .ToggleSwitch.On { transform: translateX(16px) !important; }
+
+/* ---------- Properties > Cartridge (steam-cartridges plugin) ---------- */
+/* The plugin paints each section with a flat grey inline style and puts Steam Fields inside, so every row showed as its own
+   card with square grey corners behind it. Each section becomes one fog-glass card with thin dividers between its rows. */
+[id$="/properties/cartridge_Content"] div[style*="rgb(35, 38, 46)"] {
+  background:
+    radial-gradient(ellipse 70% 120px at 100% 0%, color-mix(in srgb, var(--vf-highlight) 10%, transparent), transparent 100%),
+    rgb(from var(--vf-deep) r g b / 0.45) !important;
+  border: 1px solid color-mix(in srgb, var(--vf-highlight) 16%, transparent) !important;
+  border-radius: 14px !important;
+}
+[id$="/properties/cartridge_Content"] .PanelSectionRow .Field { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+[id$="/properties/cartridge_Content"] .PanelSectionRow { position: relative; }
+[id$="/properties/cartridge_Content"] .PanelSectionRow + .PanelSectionRow::before {
+  content: ""; position: absolute; z-index: 1; left: 14px; right: 14px; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vf-highlight) 14%, transparent) 12%, color-mix(in srgb, var(--vf-highlight) 14%, transparent) 88%, transparent);
+}
+/* the first row of a section is its heading */
+[id$="/properties/cartridge_Content"] div[style*="rgb(35, 38, 46)"] > .PanelSectionRow:first-child .FieldLabel,
+[id$="/properties/cartridge_Content"] div[style*="rgb(35, 38, 46)"] > .PanelSectionRow:first-child .FieldLabel * { color: var(--vf-accent) !important; }
+[id$="/properties/cartridge_Content"] .FieldLabel { color: var(--vf-text) !important; }
+[id$="/properties/cartridge_Content"] .FieldDescription { color: var(--vf-dim) !important; }
+[id$="/properties/cartridge_Content"] .Field.Disabled .FieldLabel,
+[id$="/properties/cartridge_Content"] .Field.Disabled .FieldDescription { opacity: .55; }
+/* buttons and toggles sit on the row's middle line */
+[id$="/properties/cartridge_Content"] .FieldRightColumn { margin-block: auto; }
+[id$="/properties/cartridge_Content"] .FieldChildrenInner { align-items: center; }
+/* unavailable buttons looked the same as working ones */
+[id$="/properties/cartridge_Content"] .DialogButton.Disabled,
+[id$="/properties/cartridge_Content"] .DialogButton:disabled { opacity: .45; }
+[id$="/properties/cartridge_Content"] .DialogButton.Disabled:hover,
+[id$="/properties/cartridge_Content"] .DialogButton:disabled:hover { background: var(--vf-panel-hi) !important; }
+/* the description box is a plain textarea */
+[id$="/properties/cartridge_Content"] textarea {
+  background: var(--vf-glass) !important; border: 1px solid var(--vf-border) !important; border-radius: 10px !important;
+  color: var(--vf-text) !important; font-family: inherit !important; outline: none;
+}
+[id$="/properties/cartridge_Content"] textarea:focus { border-color: color-mix(in srgb, var(--vf-accent) 60%, transparent) !important; }
+/* every row lines up on the same left and right edge */
+html .ModalDialogBody [id$="/properties/cartridge_Content"] .PanelSectionRow .Field { padding-left: 26px !important; padding-right: 26px !important; }
+html .ModalDialogBody [id$="/properties/cartridge_Content"] .PanelSectionRow .Field > .FieldLeftColumn { padding-left: 0 !important; padding-right: 0 !important; }
+/* the plugin pulls each field up with a negative margin, which put the next line against its edge */
+[id$="/properties/cartridge_Content"] .FieldChildrenInner > div[style*="margin-bottom: -"] { margin-bottom: 0 !important; }
+/* Delete metadata (always the last section, on its own) is red like the theme's other destructive buttons */
+html .ModalDialogBody [id$="/properties/cartridge_Content"] :last-child > div[style*="rgb(35, 38, 46)"] > .PanelSectionRow:only-child .DialogButton {
+  background: linear-gradient(180deg, rgb(255 150 150 / 0.22), rgb(229 72 77 / 0.10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important;
+  border-color: transparent !important; box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important; color: #fde4e4 !important; text-shadow: none !important;
+}
+html .ModalDialogBody [id$="/properties/cartridge_Content"] :last-child > div[style*="rgb(35, 38, 46)"] > .PanelSectionRow:only-child .DialogButton:hover { box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important; }

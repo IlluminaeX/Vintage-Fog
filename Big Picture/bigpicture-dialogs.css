@@ -1,0 +1,25 @@
+/* Vintage Fog - Big Picture confirmation dialogs ("Exit game?" and similar). Loaded in the Big Picture window and the in-game overlay. */
+.DialogContent.GenericDialogBase, .ModalPosition .DialogContent {
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--vf-menu-top), var(--vf-deep2)) !important;
+  border: 1px solid var(--vf-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: var(--vf-text);
+  text-shadow: var(--vf-glow);
+}
+.GenericDialogBase .DialogHeader { color: var(--vf-highlight); }
+.ModalPosition .DialogButton {
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  border: 1px solid var(--vf-border) !important;
+  background: var(--vf-glass) !important;
+  color: var(--vf-text) !important;
+  text-shadow: none;
+}
+.ModalPosition .DialogButton.Primary {
+  background: var(--vf-accent-fill) !important;
+  color: #1a1209 !important;
+  border-color: transparent !important;
+}
+.ModalPosition .DialogButton.gpfocus { box-shadow: 0 0 0 3px var(--vf-accent), 0 0 22px color-mix(in srgb, var(--vf-accent) 40%, transparent); }

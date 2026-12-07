@@ -1,0 +1,2 @@
+/* "Game logos" = Game Card: libraryroot.custom.js reads this to swap the name in a hovered game card for its logo. */
+:root { --vf-game-logos-card: 1; }

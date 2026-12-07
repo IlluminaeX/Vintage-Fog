@@ -1,0 +1,2 @@
+/* Removes the wallet balance from the account button in the top bar. The account menu and store pages still show it. */
+.AccountMenu .WalletBalance { display: none !important; }

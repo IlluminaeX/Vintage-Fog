@@ -1,0 +1,3 @@
+/* Hide the View, Friends, Games and Help menus. The Steam and Millennium buttons both contain a .SteamButton,
+   so they stay, whatever language Steam is in. */
+.TopBar .RootMenuBar > .RootMenuButton:not(:has(.SteamButton)) { display: none !important; }

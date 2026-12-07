@@ -1,0 +1,485 @@
+{
+  "name": "Vintage Fog",
+  "author": "Dani",
+  "description": "Foggy teal backdrop, film grain, glass panels and soft sepia highlights.",
+  "version": "0.8.0",
+  "github": {
+    "owner": "IlluminaeX",
+    "repo_name": "Vintage-Fog"
+  },
+  "tags": [
+    "dark",
+    "vintage",
+    "blue"
+  ],
+  "RootColors": "Core/colors.css",
+  "webkitCSS": "Main Design/Store and Community/webkit.css",
+  "webkitJS": "Main Design/Store and Community/webkit.js",
+  "Patches": [
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "Main Design/Top Bar/topbar-icons.css"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": "Core/tokens.css"
+    },
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": "Core/widgets.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "Main Design/Library/libraryroot.custom.css",
+      "TargetJs": "Main Design/Library/libraryroot.custom.js"
+    },
+    {
+      "MatchRegexString": "^Steam$|^Menu$|Root Menu$|^Account Menu$|^Notifications Menu$|ContextMenuPopup|^useBrowserViewContextMenu$|Supernav$",
+      "TargetCss": "Main Design/Menus/menus.css"
+    },
+    {
+      "MatchRegexString": "^Steam Root Menu$",
+      "TargetJs": "Main Design/Menus/steam-menu.js"
+    },
+    {
+      "MatchRegexString": "^Steam Big Picture Mode$|^QuickAccess_|^MainMenu_|BasicUI|GamepadUI",
+      "TargetCss": "Big Picture/bigpicture.custom.css",
+      "TargetJs": "Big Picture/bigpicture.custom.js"
+    },
+    {
+      "MatchRegexString": ".friendsui-container|^Friends List$|^Steam Chat",
+      "TargetCss": "Main Design/Friends and Chat/friends.custom.css"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "Main Design/Dialogs/dialogs.css"
+    },
+    {
+      "MatchRegexString": "^Steam$|.friendsui-container|^Friends List$|^Steam Chat|.ModalDialogPopup|^Steam Settings$",
+      "TargetJs": "Core/grey-lift.js"
+    },
+    {
+      "MatchRegexString": "^notificationtoasts_(.*_desktop|uid.*)$",
+      "TargetCss": "Main Design/Dialogs/toasts.css"
+    },
+    {
+      "MatchRegexString": "^Steam Big Picture Mode$",
+      "TargetCss": "Big Picture/bigpicture-popups.css"
+    },
+    {
+      "MatchRegexString": "^SP Overlay",
+      "TargetCss": "Big Picture/overlay.css",
+      "TargetJs": "Big Picture/bigpicture.custom.js"
+    },
+    {
+      "MatchRegexString": "^SP Overlay",
+      "TargetCss": "Big Picture/bigpicture-popups.css"
+    },
+    {
+      "MatchRegexString": "^Steam Big Picture Mode$|^SP Overlay",
+      "TargetCss": "Big Picture/bigpicture-dialogs.css"
+    },
+    {
+      "MatchRegexString": "^Steam Big Picture Mode$",
+      "TargetJs": "Big Picture/bigpicture-hover.js"
+    },
+    {
+      "MatchRegexString": "Supernav$|^Menu$|Root Menu$|^Account Menu$|^Notifications Menu$",
+      "TargetJs": "Main Design/Menus/menu-replay.js"
+    }
+  ],
+  "Conditions": {
+    "Grain amount": {
+      "description": "How strong the film grain is. 0 turns it off.",
+      "tab": "Appearance",
+      "default": "50",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "",
+        "cssVariable": "--vf-grain-pct"
+      }
+    },
+    "Fog amount": {
+      "description": "How bright the pale haze in the backdrop is.",
+      "tab": "Appearance",
+      "default": "50",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "",
+        "cssVariable": "--vf-fog-pct"
+      }
+    },
+    "Glow amount": {
+      "description": "Soft white glow around light text. 0 turns it off.",
+      "tab": "Appearance",
+      "default": "50",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "",
+        "cssVariable": "--vf-glow-pct"
+      }
+    },
+    "Panel opacity": {
+      "description": "How solid the glass panels and bars are.",
+      "tab": "Appearance",
+      "default": "38",
+      "slider": {
+        "min": 10,
+        "max": 80,
+        "step": 1,
+        "unit": "",
+        "cssVariable": "--vf-panel-pct"
+      }
+    },
+    "Corner roundness": {
+      "description": "Corner radius of cards, buttons and panels.",
+      "tab": "Appearance",
+      "default": "10",
+      "slider": {
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "cssVariable": "--vf-corner"
+      }
+    },
+    "Button shape": {
+      "description": "Shape of buttons, search boxes and tags. Rounded squares is the default; Circular gives them fully round ends.",
+      "tab": "Appearance",
+      "default": "Rounded squares",
+      "values": {
+        "Rounded squares": {},
+        "Circular": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Appearance/buttons-circular.css"
+          }
+        }
+      }
+    },
+    "Thumbs up colour": {
+      "description": "Green is the theme's look. Steam blue puts the thumbs up (store, reviews and library) back to Steam's own blue.",
+      "tab": "Appearance",
+      "default": "Green",
+      "values": {
+        "Green": {},
+        "Steam blue": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Appearance/thumbs-blue.css"
+          }
+        }
+      }
+    },
+    "Cover art tint": {
+      "description": "Tinted adds a faded sepia look to game covers. Natural shows them untouched.",
+      "tab": "Appearance",
+      "default": "Tinted",
+      "values": {
+        "Tinted": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Appearance/covers-tinted.css"
+          }
+        },
+        "Natural": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Appearance/covers-natural.css"
+          }
+        }
+      }
+    },
+    "Sepia Play button": {
+      "description": "Use the theme color for the Play button instead of Steam green.",
+      "tab": "Appearance",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Appearance/play-sepia.css"
+          }
+        }
+      }
+    },
+    "Game logos: Game Card": {
+      "description": "Show a game's logo instead of its name in the card that opens when you hover a game on the home shelves. Games without a logo keep their name. Custom logos you set are used.",
+      "tab": "Appearance",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Appearance/game-logos-card.css"
+          }
+        }
+      }
+    },
+    "Game logos: Store Page": {
+      "description": "Show a game's logo instead of its name as the title on its store page. Uses the same logo as the library, custom ones included.",
+      "tab": "Appearance",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Appearance/store-logo.css"
+          }
+        }
+      }
+    },
+    "Page footer": {
+      "description": "Shown keeps the Steam / Valve links section at the bottom of store, community and profile pages. Hidden removes it everywhere.",
+      "tab": "Layout",
+      "default": "Shown",
+      "values": {
+        "Shown": {},
+        "Hidden": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Layout/hide-footer.css"
+          }
+        }
+      }
+    },
+    "Rounded top bar": {
+      "description": "Single-row top bar with rounded buttons.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Layout/topbar-pills.css"
+          }
+        }
+      }
+    },
+    "Colored window dots": {
+      "description": "Replace minimize, maximize and close with three colored dots in every window. Turn off to use Steam's standard window buttons.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "Settings/Layout/window-dots.css"
+          }
+        }
+      }
+    },
+    "Big Picture intro": {
+      "description": "Show a title screen when Big Picture starts. Press X (or Enter, or click) to continue.",
+      "tab": "Big Picture",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam Big Picture Mode$"
+            ],
+            "src": "Big Picture/Intro/bigpicture-intro.css"
+          },
+          "TargetJs": {
+            "affects": [
+              "^Steam Big Picture Mode$"
+            ],
+            "src": "Big Picture/Intro/bigpicture-intro.js"
+          }
+        }
+      }
+    },
+    "Steam startup movie first": {
+      "description": "Play Steam's own Big Picture startup movie before the title screen. Needs the intro turned on.",
+      "tab": "Big Picture",
+      "default": "no",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetJs": {
+            "affects": [
+              "^Steam Big Picture Mode$"
+            ],
+            "src": "Big Picture/Intro/option-movie.js"
+          }
+        }
+      }
+    },
+    "Switch account button": {
+      "description": "On the title screen, press Y to switch Steam accounts through Steam's own account chooser. Needs the intro turned on.",
+      "tab": "Big Picture",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetJs": {
+            "affects": [
+              "^Steam Big Picture Mode$"
+            ],
+            "src": "Big Picture/Intro/option-accounts.js"
+          }
+        }
+      }
+    },
+    "Library tab first": {
+      "description": "Put the Library tab before the Store tab in the top bar.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/library-first.css"
+          }
+        }
+      }
+    },
+    "Large Steam and Millennium buttons": {
+      "description": "Make the Steam and Millennium buttons in the top bar bigger, with a large logo and spaced uppercase text like NEVKO-UI.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/big-menu.css"
+          }
+        }
+      }
+    },
+    "Filters at the bottom of the sidebar": {
+      "description": "Move the Games and Software dropdown, the sort buttons and the scroll-to-top button to the bottom of the library sidebar.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/filters-bottom.css"
+          }
+        }
+      }
+    },
+    "Icon-only bottom bar buttons": {
+      "description": "Show Add a Game and Friends & Chat as icons in the bottom left corner of the library. Turn off to bring back Steam's normal buttons. Manage Downloads stays centered either way.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/bottombar-icons.css"
+          }
+        }
+      }
+    },
+    "Hide account balance": {
+      "description": "Remove your wallet balance from the account button in the top bar. It still shows in the account menu and on store pages.",
+      "tab": "Layout",
+      "default": "no",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/hide-balance.css"
+          }
+        }
+      }
+    },
+    "Hide extra menus": {
+      "description": "Hide the View, Friends, Games and Help menus in the top bar. The Steam and Millennium menus stay. Turn off to bring them back.",
+      "tab": "Layout",
+      "default": "yes",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/hide-menus.css"
+          }
+        }
+      }
+    },
+    "Back and forward buttons": {
+      "description": "Where the page back and forward arrows go: left of the Steam menu, next to the Big Picture button, or before the tabs where Steam puts them. The first two need Rounded top bar turned on.",
+      "tab": "Layout",
+      "default": "Top left",
+      "values": {
+        "Top left": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/arrows-left.css"
+          }
+        },
+        "Next to Big Picture button": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/arrows-right.css"
+          }
+        },
+        "Before the tabs": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "Settings/Layout/arrows-default.css"
+          }
+        }
+      }
+    }
+  }
+}

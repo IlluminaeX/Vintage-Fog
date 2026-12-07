@@ -1,0 +1,3 @@
+/* "Page footer" = Hidden: the Steam/Valve footer at the bottom of store, community and profile pages is removed. Web pages don't get this file,
+   so libraryroot.custom.js reads --vf-hide-footer and tells them (webkit.js sets data-vf-no-footer on the page). */
+html:root { --vf-hide-footer: 1; }

@@ -1,0 +1,5 @@
+/* The "Games and Software" dropdown, sort buttons and scroll-to-top move to the bottom of the library sidebar */
+.LeftListSizableContainer > .Container { display: flex !important; flex-direction: column; }
+/* with a little room between the row and the bottom bar */
+.LeftListSizableContainer > .Container > .Bar { order: 9; flex: 0 0 auto; margin-bottom: 8px !important; }
+.LeftListSizableContainer > .Container > :last-child:not(.Bar) { order: 5; flex: 1 1 auto; min-height: 0; }

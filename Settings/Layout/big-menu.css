@@ -1,0 +1,5 @@
+/* Bigger Steam and Millennium buttons in the top bar, like NEVKO-UI: large logo, spaced uppercase label */
+.TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton) { height: 40px !important; padding: 0 11.5px 0 14px !important; }
+.TopBar .RootMenuBar .SteamButton { gap: 9px !important; align-items: center; font-weight: 700; font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; }
+.TopBar .RootMenuBar .SteamButton svg.Logo { width: 28px !important; height: 28px !important; flex: 0 0 auto; }
+.TopBar .RootMenuBar > .RootMenuButton:has(.SteamButton):hover .SteamButton { color: var(--vf-highlight); }

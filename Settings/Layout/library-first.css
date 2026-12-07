@@ -1,0 +1,5 @@
+/* Library tab before Store tab. The back and forward arrows stay first. */
+.SuperNav > :nth-child(1), .SuperNav > :nth-child(2) { order: 0; }
+.SuperNav > :nth-child(3) { order: 3; }
+.SuperNav > :nth-child(4) { order: 2; }
+.SuperNav > :nth-child(n+5) { order: 4; }

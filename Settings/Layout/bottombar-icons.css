@@ -1,0 +1,27 @@
+/* Add a Game and Friends & Chat become icons in the bottom left, with a small wordmark in the right corner */
+.BottomBar { align-items: center; }
+.BottomBar .AddGameButton, .BottomBar .FriendsButton {
+  flex: 0 0 auto; width: 34px; height: 34px; padding: 0 !important; margin: 0 0 0 8px; flex-direction: row;
+  display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  transition: background .15s;
+}
+.BottomBar .AddGameButton { order: 0; }
+.BottomBar .FriendsButton { order: 1; }
+.BottomBar .AddGameButton .Text, .BottomBar .FriendsButton .Text { display: none !important; }
+.BottomBar .AddGameButton .Icon, .BottomBar .FriendsButton .Icon { width: 22px; height: 22px; margin: 0 !important; }
+.BottomBar .AddGameButton .Icon svg, .BottomBar .FriendsButton .Icon svg { width: 22px; height: 22px; }
+.BottomBar .AddGameButton:hover, .BottomBar .FriendsButton:hover { background: color-mix(in srgb, var(--vf-highlight) 12%, transparent); }
+.BottomBar::after {
+  content: "Vintage Fog"; position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--vf-sepia); opacity: .55; pointer-events: none;
+}
+.BottomBar .AddGameButton svg, .BottomBar .FriendsButton svg, .BottomBar .AddGameButton svg *, .BottomBar .FriendsButton svg * { fill: var(--vf-dim) !important; }
+.BottomBar .AddGameButton:hover svg *, .BottomBar .FriendsButton:hover svg * { fill: var(--vf-highlight) !important; }
+/* Manage Downloads gets the same look as the two icon buttons: same icon size and color, same rounded hover tile */
+.BottomBar .DownloadStatusContent { box-sizing: border-box; height: 34px; padding: 0 12px 0 6px !important; gap: 8px; border-radius: 10px; align-items: center; transition: background .15s; }
+.BottomBar .DownloadStatusContent:hover { background: color-mix(in srgb, var(--vf-highlight) 12%, transparent); }
+.BottomBar .DownloadStatusContent > .Icon, .BottomBar .DownloadStatusContent > .Icon svg { width: 22px; height: 22px; margin: 0 !important; }
+.BottomBar .DownloadStatusContent > .Icon svg path, .BottomBar .DownloadStatusContent > .Icon svg rect { fill: var(--vf-dim) !important; }
+.BottomBar .DownloadStatusContent:hover > .Icon svg path, .BottomBar .DownloadStatusContent:hover > .Icon svg rect { fill: var(--vf-highlight) !important; }
+.BottomBar .DownloadStatusContent .Queue { color: var(--vf-dim) !important; font-size: 13px; }
+.BottomBar .DownloadStatusContent:hover .Queue { color: var(--vf-highlight) !important; }

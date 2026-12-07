@@ -1,0 +1,10 @@
+/* Back and forward buttons between the account button and the Big Picture button.
+   The tab row and the right-hand buttons are made transparent to layout so the arrows can sit between them.
+   Only applies with the Rounded top bar, which sets --vf-pills. */
+@container style(--vf-pills: on) {
+  .TopBar > .SuperNavBar, .TopBar > .SuperNavBar > .SuperNav, .TopBar .TitleBarControls { display: contents !important; }
+  :where(.TopBar .SuperNav) > .SuperNavMenu { order: 4; }
+  .TopBar .TitleBarControls > * { order: 6; position: relative; top: -2.5px; margin-left: 2px; }
+  .TopBar .TitleBarControls > :has(> .GamepadUIToggle) { order: 8; }
+  .TopBar .SuperNav > svg.Arrow { order: 7 !important; position: relative; top: -2.5px; padding-bottom: 0; }
+}

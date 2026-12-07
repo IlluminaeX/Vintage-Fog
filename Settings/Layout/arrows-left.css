@@ -1,0 +1,8 @@
+/* Back and forward buttons at the far left, before the Steam menu.
+   The tabs and the arrows share one row with the other buttons by making their wrappers transparent to layout.
+   Only applies with the Rounded top bar, which sets --vf-pills. */
+@container style(--vf-pills: on) {
+  .TopBar > .SuperNavBar, .TopBar > .SuperNavBar > .SuperNav { display: contents !important; }
+  :where(.TopBar .SuperNav) > .SuperNavMenu { order: 4; }
+  .TopBar .SuperNav > svg.Arrow { order: 0 !important; position: relative; top: -1px; padding-bottom: 0; }
+}

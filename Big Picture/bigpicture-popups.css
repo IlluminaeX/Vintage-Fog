@@ -1,0 +1,53 @@
+/* Vintage Fog - Big Picture side menu and Quick Access panel (separate browser views) */
+/* side menu (the Steam button) */
+.Menu.Open {
+  background:
+    radial-gradient(ellipse 120% 40% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--vf-menu-top), var(--vf-deep2)) !important;
+  border-right: 1px solid var(--vf-border);
+  color: var(--vf-text);
+  text-shadow: var(--vf-glow);
+}
+.Menu .Item { border-radius: 0 var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0; color: var(--vf-text); transition: background .15s; }
+.Menu .Item.Active, .Menu .Item.gpfocus {
+  background: var(--vf-accent-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+  color: #fff;
+}
+.Menu .ActiveDot { background: var(--vf-accent) !important; box-shadow: 0 0 10px color-mix(in srgb, var(--vf-accent) 60%, transparent); }
+.Menu .ItemIcon { color: var(--vf-accent); }
+.Menu .RunnningAppSeparator, .Menu [class*="Separator"] { background: var(--vf-border) !important; }
+
+/* Quick Access panel */
+.QuickAccessMenu {
+  background:
+    radial-gradient(ellipse 90% 40% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--vf-menu-top), var(--vf-deep2)) !important;
+  color: var(--vf-text);
+  text-shadow: var(--vf-glow);
+}
+.QuickAccessMenu .Title { background: transparent !important; box-shadow: none !important; color: var(--vf-highlight); }
+.QuickAccessMenu .PanelSectionTitle { color: var(--vf-accent); letter-spacing: .08em; }
+.QuickAccessMenu .TabList, .QuickAccessMenu .HeaderContainer { background: transparent !important; box-shadow: none !important; border-right: 1px solid var(--vf-border); }
+.QuickAccessMenu .Tab { color: var(--vf-dim); border-radius: 12px; }
+.QuickAccessMenu .Tab.Selected, .QuickAccessMenu .Tab.gpfocus {
+  background: var(--vf-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--vf-accent), inset 0 0 0 1px var(--vf-border);
+  color: #fff;
+}
+.QuickAccessMenu .Field { border-radius: 12px; }
+.QuickAccessMenu .Field.gpfocus, .QuickAccessMenu .Field.gpfocuswithin { background: color-mix(in srgb, var(--vf-highlight) 10%, transparent) !important; }
+.QuickAccessMenu .Toggle.On.On .ToggleRail.ToggleRail, .Toggle.On.On .ToggleRail.ToggleRail { background: var(--vf-accent) !important; background-image: none !important; }
+
+/* in-game overlay: the same menu, laid out with a game column beside it */
+.ScrollMask { background: transparent !important; }
+.NavigationColumn { background-image: none !important; }
+.AppColumn { background: color-mix(in srgb, var(--vf-glass) 70%, transparent) !important; border-left: 1px solid var(--vf-border); }
+.ConfigButton {
+  background: var(--vf-glass) !important;
+  border: 1px solid var(--vf-border);
+  border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-text);
+}
+.ConfigButton.gpfocus, .ConfigButton:hover { background: var(--vf-accent-soft) !important; color: #fff; }
+.AppColumn [class*="Option"].gpfocus, .AppColumn .gpfocus { background: var(--vf-accent-soft) !important; border-radius: 10px; }

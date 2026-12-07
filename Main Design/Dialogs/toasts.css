@@ -1,0 +1,46 @@
+/* Vintage Fog - desktop notification toasts (Steam and Millennium) */
+html, body { background: transparent !important; }
+.DesktopToastPopup {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--vf-text);
+  /* no glow here: it blurs the small timestamp */
+  overflow: hidden;
+}
+/* a card from the Achievement Styles plugin brings its own frame (themed in widgets.css) */
+.DesktopToastPopup:has(.trophy-styles-popup-card) { background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible; }
+.DesktopToastPopup svg { color: var(--vf-accent); fill: var(--vf-accent); }
+.DesktopToastPopup * { color: var(--vf-text); }
+.DesktopToastPopup [class*="Time"], .DesktopToastPopup [class*="time"] { color: var(--vf-dim) !important; }
+
+/* Desktop notifications restyled by the Achievement Styles plugin into its PS5 card (its own style tag,
+   added at runtime). Its layout, size and fonts stay; the colours match the theme, as in Big Picture.
+   "html" and the doubled class make these more specific than the plugin's rules, which load later. */
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%),
+    var(--vf-menu) !important;
+  border: 1px solid var(--vf-border) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) .Content { color: var(--vf-dim) !important; }
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) .Content .Header,
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) .Content .Header *,
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) [class*=Title],
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) [class*=Title] *,
+/* Millennium's own notifications only carry Steam's scrambled names for the title and text */
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) ._18PwvOcpWfW3M8j2-bEPPJ { color: var(--vf-highlight) !important; }
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) ._2jpxEWvo06efD6-NR1cplA,
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) ._3fUrGm-WHq3qxIpSqRZDgc { color: var(--vf-dim) !important; }
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) .Content .Header .Icon svg,
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) .Content .Header .Icon svg * { color: var(--vf-accent) !important; fill: var(--vf-accent) !important; }
+html .DesktopToastPopup.DesktopToastPopup:not(:has(.trophy-styles-card)) [class*=LogoDimensions] { border-radius: 10px !important; overflow: hidden; }
+
+/* avatar and the status bar beside it join into one piece: square on the sides that touch */
+html .DesktopToastPopup .DesktopToastTemplate > [class*="LogoDimensions"]:has(+ [class*="AvatarStatus"]),
+html .DesktopToastPopup .DesktopToastTemplate > [class*="LogoDimensions"]:has(+ [class*="AvatarStatus"]) img { border-radius: 10px 0 0 10px !important; }
+html .DesktopToastPopup .DesktopToastTemplate > [class*="AvatarStatus"] { border-radius: 0 3px 3px 0 !important; }

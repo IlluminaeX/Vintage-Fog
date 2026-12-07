@@ -1,0 +1,52 @@
+/* Minimize, maximize and close as three colored dots. Keyed on .window-controls, which the main window and every popout share. */
+.TopBar .WindowControls { margin-right: 12px !important; }
+.window-controls .title-area-icon, .window-controls .title-area-icon > div,
+.window-controls .title-area-icon:hover, .window-controls .title-area-icon:hover > div,
+.window-controls .title-area-icon:active, .window-controls .title-area-icon:active > div {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.window-controls .title-area-icon { position: relative; }
+.window-controls .title-area-icon::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--vf-dot);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 9px var(--vf-dot-glow);
+  transition: transform .15s, filter .15s;
+}
+.window-controls .title-area-icon:hover::before { transform: scale(1.18); filter: brightness(1.1); }
+.window-controls .minimizeButton { --vf-dot: var(--vf-accent-light); --vf-dot-glow: color-mix(in srgb, var(--vf-accent-light) 45%, transparent); }
+.window-controls .maximizeButton, .window-controls .restoreButton { --vf-dot: #3fb8a0; --vf-dot-glow: rgba(63, 184, 160, 0.45); }
+.window-controls .closeButton { --vf-dot: #e0708f; --vf-dot-glow: rgba(224, 112, 143, 0.45); }
+
+/* glyph that appears on hover: the close icon is Steam's, the other two are drawn here */
+.window-controls .closeButton svg {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(0.62);
+  opacity: 0; transition: opacity .15s;
+}
+.window-controls .closeButton svg, .window-controls .closeButton svg * { fill: #1a1209 !important; stroke: #1a1209 !important; }
+.window-controls .closeButton:hover svg { opacity: 0.85; }
+.window-controls .minimizeButton svg, .window-controls .maximizeButton svg, .window-controls .restoreButton svg { display: none !important; }
+.window-controls .minimizeButton::after, .window-controls .maximizeButton::after, .window-controls .restoreButton::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  box-sizing: border-box;
+  opacity: 0; transition: opacity .15s;
+  pointer-events: none;
+}
+.window-controls .minimizeButton::after { width: 7px; height: 1.6px; margin: -0.8px 0 0 -3.5px; background: #1a1209; border-radius: 1px; }
+.window-controls .maximizeButton::after { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.6px solid #1a1209; border-radius: 1.5px; }
+/* when the window is maximized Steam swaps the button to .restoreButton: two nested squares */
+.window-controls .restoreButton::after { width: 4px; height: 4px; margin: -2px 0 0 -2px; border: 1.4px solid #1a1209; border-radius: 1px; outline: 1.2px solid #1a1209; outline-offset: 1.6px; }
+.window-controls .minimizeButton:hover::after, .window-controls .maximizeButton:hover::after, .window-controls .restoreButton:hover::after { opacity: 0.85; }
+
+/* the close X doesn't animate on hover. Steam centres it with translate(-50%,-50%) and this file shrinks it to .62
+   (scoped to .window-controls, so the plain X shows at full size when the dots are off) */
+html .window-controls .title-area-icon.closeButton.windowControlButton svg {
+  rotate: none !important; transform: translate(-50%, -50%) scale(.62);
+  transition: opacity .15s !important;
+}

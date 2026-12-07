@@ -1,0 +1,71 @@
+/* Vintage Fog - Big Picture */
+:root {
+  --gpColor-Blue: var(--vf-accent);
+  --gpColor-BlueHi: var(--vf-highlight);
+  --gpSystemDarkGrey: var(--vf-panel-c);
+  --gpSystemLightGrey: var(--vf-dim);
+}
+
+/* Fog backdrop */
+html {
+  background-color: var(--vf-ink) !important;
+  background-image: var(--vf-bg) !important;
+  background-attachment: fixed !important;
+}
+body.GamepadUIPopup, body { background: transparent !important; color: var(--vf-text); text-shadow: var(--vf-glow); }
+.BasicUiRoot, .BlackBackground, .BackgroundGlass, .DrawBackground, .OpaqueBackground,
+.BasicHome, .BasicHome > div, .GamepadPage, .GamepadLibrary, .ContentWrapper, .AppDetailsMain {
+  background: transparent !important;
+  background-image: none !important;
+}
+.BackgroundGlass, .DrawBackground, .Blur { backdrop-filter: none !important; }
+
+/* grain and vignette sit behind the content so art stays clean */
+html body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--vf-grain-pct, 50) * 0.002);
+  background-image: radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(4,10,16,.5) 100%), var(--vf-grain);
+}
+
+/* Header + footer */
+.Header, .BasicFooter, .BottomBar {
+  background: var(--vf-glass) !important;
+  backdrop-filter: blur(12px);
+}
+.SearchBox, .HeaderItem { border-radius: var(--vf-btn-radius, 8px) !important; }
+.HeaderItem { border-radius: var(--vf-btn-radius, 8px) !important; }
+
+/* Tabs: pill style */
+.Tab { border-radius: var(--vf-btn-radius, 8px) !important; transition: background .15s; }
+.Tab.Selected {
+  background: var(--vf-accent-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border), 0 0 14px color-mix(in srgb, var(--vf-accent) 20%, transparent);
+  color: #fff !important;
+}
+
+/* Cards: the art is clipped to the same radius as the border */
+.LibraryItemBox, .GameCapsule, .Capsule, .EventImageWrapper, .FeaturedCapsule {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 0 0 1px var(--vf-border);
+}
+.LibraryItemBox img, .EventImage { filter: sepia(.22) saturate(.85); }
+.LibraryItemBox.ShowAsHovered, .LibraryItemBox:focus-within, .Focusable:focus > .LibraryItemBox {
+  box-shadow: 0 12px 30px rgba(0,0,0,.55), 0 0 0 3px var(--vf-accent), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent);
+}
+.LibraryItemBox.ShowAsHovered img { filter: none; }
+
+/* Blue accents -> sepia */
+.AppPortraitBanner, .DemoBanner, .NewItem {
+  background: var(--vf-accent-fill) !important;
+  color: #1a1209 !important; text-shadow: none !important;
+}
+.EventInfo { background: rgb(from var(--vf-deep2) r g b / .55) !important; backdrop-filter: blur(10px); }
+/* focused news cards show the post text over a dimmed copy of the image: keep the image visible behind it */
+.EventSummary { background: transparent !important; backdrop-filter: none !important; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
+.EventImageWrapper .Darkener { background: rgb(from var(--vf-deep) r g b / 0.34) !important; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--vf-highlight) 22%, transparent); border-radius: 8px; }
+
+.LibraryItemBox *, .GreyBackground { border-radius: inherit; }
+.GreyBackground { background: var(--vf-glass) !important; }

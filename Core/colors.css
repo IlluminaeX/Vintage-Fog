@@ -1,0 +1,22 @@
+:root {
+	/*
+	 * @name Background color
+	 * @description Base color of the fog backdrop. Panels, menus and bars are shaded from it. Darker colors work best.
+	 */
+	--vf-base: #173a49;
+	/*
+	 * @name Accent color
+	 * @description Buttons, selected items, badges and highlights
+	 */
+	--vf-sepia: #c9a66b;
+	/*
+	 * @name Highlight text color
+	 * @description Headings, active menu text and soft borders
+	 */
+	--vf-cream: #e8dcc0;
+	/*
+	 * @name Fog color
+	 * @description Color of the haze drifting over the backdrop. Pale colors look most like fog. Use the Fog amount slider to make it lighter or heavier.
+	 */
+	--vf-fog: #f4ecd6;
+}

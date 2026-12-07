@@ -1,0 +1,70 @@
+// Big Picture's side menu, Quick Access panel and toasts (and the same views inside the in-game overlay) are
+// browser views that Millennium never injects into. They can still be reached from this window by name,
+// so copy the theme's stylesheets, and the color and slider variables the settings page sets, into every one that exists.
+(function () {
+  const PREFIXES = ["MainMenu_uid", "QuickAccess_uid", "notificationtoasts_uid"];
+  const SHARED = /\/(tokens|widgets|bigpicture-popups)\.css|\/settings\//;
+  const MAX_UID = 600;
+  const RESCAN_EVERY = 5; // ticks between full scans for new windows
+  let ticks = 0;
+  const known = new Set(); // window names found so far
+
+  function themeLinks() {
+    return [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.includes("millennium") && SHARED.test(l.href));
+  }
+
+  // the accent colors and sliders are <style> blocks Millennium adds to the window it injects
+  function variableStyles() {
+    return [...document.querySelectorAll("style")].filter((s) => s.id === "RootColors" || s.id.startsWith("millennium-slider-"));
+  }
+
+  function scan() {
+    for (const prefix of PREFIXES) {
+      for (let uid = 0; uid <= MAX_UID; uid++) {
+        const name = prefix + uid;
+        if (!known.has(name) && window.open("", name)) known.add(name); // null when no such window exists
+      }
+    }
+  }
+
+  function inject(win) {
+    const head = win.document?.head;
+    if (!head) return;
+    const have = new Set([...head.querySelectorAll("link[data-vf]")].map((l) => l.href));
+    for (const link of themeLinks()) {
+      if (have.has(link.href)) continue;
+      const copy = win.document.createElement("link");
+      copy.rel = "stylesheet";
+      copy.href = link.href;
+      copy.dataset.vf = "1";
+      head.appendChild(copy);
+    }
+    // these change when the user edits a setting, so existing copies are refreshed too
+    for (const style of variableStyles()) {
+      const id = "vf-copy-" + style.id;
+      let copy = win.document.getElementById(id);
+      if (!copy) {
+        copy = win.document.createElement("style");
+        copy.id = id;
+        head.appendChild(copy);
+      }
+      if (copy.textContent !== style.textContent) copy.textContent = style.textContent;
+    }
+  }
+
+  function tick() {
+    if (ticks++ % RESCAN_EVERY === 0) scan();
+    for (const name of [...known]) {
+      try {
+        const win = window.open("", name);
+        if (win) inject(win);
+        else known.delete(name);
+      } catch (e) {
+        known.delete(name);
+      }
+    }
+  }
+
+  setInterval(tick, 2000);
+  tick();
+})();

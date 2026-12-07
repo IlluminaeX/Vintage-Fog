@@ -1,0 +1,24 @@
+/* Play / Install button in the theme accent instead of Steam green */
+.PlayButton, [class*="PlayButton"].Focusable {
+  background-image: var(--vf-accent-fill) !important;
+  background-color: var(--vf-accent-dark) !important;
+  border-radius: calc(var(--vf-btn-radius, 8px) * 1.4) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 244, 214, 0.35);
+}
+.PlayButton, .PlayButton * { color: #1a1209 !important; fill: #1a1209; text-shadow: none !important; }
+.PlayButton:hover { filter: brightness(1.08); }
+
+/* the small arrow next to Install / Play (remote play and install options): part of the same button, split off by a faint line, with a quieter arrow */
+.PlayButton + .StreamingSelector, .StreamingSelector {
+  background-image: var(--vf-accent-fill) !important;
+  background-color: var(--vf-accent-dark) !important;
+  border-radius: 0 calc(var(--vf-btn-radius, 8px) * 1.4) calc(var(--vf-btn-radius, 8px) * 1.4) 0 !important;
+  margin-left: 0 !important; padding: 0 3px 0 2px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 244, 214, 0.35), inset 0 -1px 0 rgba(255, 244, 214, 0.2), inset -1px 0 0 rgba(255, 244, 214, 0.35), inset 1px 0 0 rgba(26, 18, 9, 0.22);
+}
+.StreamingSelector, .StreamingSelector * { color: #1a1209 !important; fill: #1a1209; }
+.StreamingSelector svg { opacity: .55; transform: scale(.8); }
+.StreamingSelector:hover svg { opacity: .9; }
+.StreamingSelector:hover { filter: brightness(1.08); }
+/* with the selector present, the main button squares its right side to join it */
+.ShowingStreaming .PlayButton { border-radius: calc(var(--vf-btn-radius, 8px) * 1.4) 0 0 calc(var(--vf-btn-radius, 8px) * 1.4) !important; }

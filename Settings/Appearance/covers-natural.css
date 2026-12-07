@@ -1,0 +1,2 @@
+.LibraryItemBox img, .EventImage { filter: none !important; }
+.LibraryItemBox::after { display: none !important; }
