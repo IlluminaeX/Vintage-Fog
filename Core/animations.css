@@ -109,7 +109,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* progress bars (downloads in dialogs, Move Content, Steam's dialog bars): a light sheen sweeps across the gold fill */
-  .DialogProgressBar_Value, .MoveAppsBar, ._1f7qD1HD8b01m7JUphBILr {
+  .MoveAppsBar, ._1f7qD1HD8b01m7JUphBILr {
     background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .32) 50%, transparent 65%), var(--vf-accent-fill) !important;
     background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
     animation: vf-sheen 1.8s linear infinite;

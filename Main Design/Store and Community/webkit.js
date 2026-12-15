@@ -23,7 +23,7 @@
 
 // Achievements pages: Steam has a "Show Global Stats" switch (how many players have each achievement), off by default.
 // It becomes a "Hide Global Stats" switch, drawn mirrored by the CSS: Steam's "off" (its default, stats hidden)
-// looks on, and Steam's "on" (stats shown) looks off. Steam's own setting is left alone, so "Hide" is on by default.
+// looks on, and Steam's "on" (stats shown) looks off. Steam's own setting is left alone, and it is switched on once when the page opens, so global stats are shown by default (the Hide switch starts off).
 (function () {
   if (location.hostname !== "steamcommunity.com" || !/\/achievements(\/|$)/.test(location.pathname)) return;
 
@@ -39,6 +39,8 @@
     // a data attribute, because React rewrites the class list
     if (!sw.hasAttribute("data-vf-hide-switch")) sw.setAttribute("data-vf-hide-switch", "");
     if (label.textContent !== "Hide Global Stats") label.textContent = "Hide Global Stats";
+    // the switch starts "off" (global stats shown): Steam's own switch is "on" for that, so it is turned on once when it appears
+    if (!sw.__vfDefaulted) { sw.__vfDefaulted = true; if (sw.getAttribute("aria-checked") === "false") sw.click(); }
   }
 
   function start() {
@@ -193,7 +195,7 @@
   const label = (el) => (el.tagName === "INPUT" ? el.value : el.textContent).trim();
   const check = (el) => {
     const text = el.textContent.length > 60 ? "" : label(el); // a long text is a container, not a button label
-    const on = /^decline\b/i.test(text) && !el.querySelector(SEL);
+    const on = /^(decline\b|yes,?\s+block\b)/i.test(text) && !el.querySelector(SEL);
     if (on !== el.hasAttribute("data-vf-decline")) el.toggleAttribute("data-vf-decline", on);
   };
   const scan = (root) => {
@@ -334,15 +336,17 @@
 
 // The thumb on "You reviewed this game" is a plain picture (a blue PNG) that the theme could only tint. It is swapped for the same
 // 3D thumb the review buttons use (class H2acnhvyOf8-, styled in webkit.css, with the bob on hover), drawn from the same outline.
+// The :steamthumbsup: / :steamthumbsdown: emoticons (comment emoji picker and posted comments) get the same thumb, small.
 (function () {
   try {
     const D = "M126.16,44c-0.18-1.38-0.8-3.93-2.71-4.15c0,0-16.02-1.85-18.59,12.29c0,0-5.13,18.82,9.41,46.21l-15.08,0.64H68.51c-10.2,0-18.45,10.81-18.51,24.16h44.89c1.87,0,3.38,1.51,3.38,3.38c0,1.86-1.51,3.38-3.38,3.38H51.86l5.43,19.22h43.68c1.86,0,3.38,1.51,3.38,3.38c0,1.86-1.52,3.37-3.38,3.37H59.2l5.43,19.23h33.45c1.86,0,3.38,1.51,3.38,3.37c0,1.86-1.51,3.38-3.38,3.38H67.09c5.27,11.59,13.82,20.4,23.03,20.4h68.13l21.34-62.23C174.13,134.96,132.53,92.42,126.16,44z M208.44,154.04c-1.8-3.64-4.9-6.36-8.74-7.67l-7.55-2.57L170.86,206l7.56,2.59c3.84,1.32,7.99,1.05,11.64-0.74c3.65-1.79,6.36-4.89,7.67-8.73l11.45-33.45C210.49,161.82,210.23,157.69,208.44,154.04z";
     const swap = (root) => {
-      const imgs = root.querySelectorAll ? root.querySelectorAll('.recommendation_area .thumb img[src*="thumbsUp"], .recommendation_area .thumb img[src*="thumbsDown"], .review_box .vote_header .thumb img[src*="thumbsUp"], .review_box .vote_header .thumb img[src*="thumbsDown"]') : [];
+      const imgs = root.querySelectorAll ? root.querySelectorAll('.recommendation_area .thumb img[src*="thumbsUp"], .recommendation_area .thumb img[src*="thumbsDown"], .review_box .vote_header .thumb img[src*="thumbsUp"], .review_box .vote_header .thumb img[src*="thumbsDown"], img.emoticon[src*="steamthumbsup"], img.emoticon[src*="steamthumbsdown"]') : [];
       for (const img of imgs) {
-        const down = img.src.indexOf("thumbsDown") >= 0;
+        const down = /thumbsdown/i.test(img.src);
         const box = document.createElement("div");
-        box.className = "H2acnhvyOf8-" + (down ? " Q-ri1pkIYZs-" : "");
+        box.className = "H2acnhvyOf8-" + (down ? " Q-ri1pkIYZs-" : "") + (img.classList.contains("emoticon") ? " vf-emo-thumb" : "");
+        if (img.alt || img.title) box.setAttribute("title", img.title || img.alt);
         box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><path ' + (down ? 'transform="rotate(180 128 128)" ' : "") + 'd="' + D + '"/></svg>';
         img.replaceWith(box);
       }
@@ -354,4 +358,24 @@
     };
     start();
   } catch (e) { /* the picture stays */ }
+})();
+
+// Site Map shortcut: a square parchment button with a folded-map icon, fixed at the top right of every store page (under Extendium's
+// extension icons, right of Wishlist). Steam only links the map from the footer. Styled in webkit.css (#vf-sitemap-btn).
+(function () {
+  try {
+    if (location.hostname !== "store.steampowered.com") return;
+    const add = () => {
+      if (!document.body) return setTimeout(add, 200);
+      if (document.getElementById("vf-sitemap-btn")) return;
+      const a = document.createElement("a");
+      a.id = "vf-sitemap-btn";
+      a.href = "https://store.steampowered.com/sitemap";
+      a.title = "Site Map";
+      a.setAttribute("aria-label", "Store Site Map");
+      a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/><path class="vf-x" d="M10.8 9.6l2.4 2.4M13.2 9.6l-2.4 2.4" stroke="#b3261e" stroke-width="2"/></svg>';
+      document.body.appendChild(a);
+    };
+    add();
+  } catch (e) { /* no shortcut */ }
 })();

@@ -69,3 +69,212 @@ html body::after {
 
 .LibraryItemBox *, .GreyBackground { border-radius: inherit; }
 .GreyBackground { background: var(--vf-glass) !important; }
+
+/* cards that have a date/subscript box underneath: round only the top of the art, round only the bottom of the box (same 12px), so they line up */
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript),
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) > :not(.LibraryItemBoxSubscript),
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) > .Container img,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) :is(.LibraryItemOverlayOuterArea, .LibraryItemOverlayInnerArea) { border-radius: 12px 12px 0 0 !important; }
+html body .LibraryItemBox > .LibraryItemBoxSubscript { border-radius: 0 0 12px 12px !important; }
+
+/* Play button: its container paints a light grey square (2px radius) behind the rounded button; make it follow the button */
+html body .AppActionButton, html body .PlayButtonContainer { background: transparent !important; border-radius: 12px !important; outline: 0 !important; }
+html body .PlayButton { transition: transform .12s, box-shadow .12s, filter .12s; }
+/* Play button focus/hover: clearly lit (bright ring, glow, lifted) so it is easy to tell you are on it */
+html body .PlayButton.gpfocus, html body .PlayButton.gpfocuswithin, html body .PlayButton:hover, html body .gpfocus .PlayButton {
+  filter: brightness(1.18) saturate(1.1);
+  transform: scale(1.04);
+  box-shadow: 0 0 0 3px var(--vf-highlight), 0 0 0 6px color-mix(in srgb, var(--vf-accent) 45%, transparent), 0 10px 30px rgba(0,0,0,.5), 0 0 34px color-mix(in srgb, var(--vf-accent) 55%, transparent) !important;
+}
+
+/* game page tab strip: Steam's ::before is a 50% black bar with a 100px blur and shadow that can swallow the Play row; keep it a slim glass strip */
+html body .TabHeaderRowWrapper::before {
+  background: rgb(from var(--vf-deep) r g b / .62) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.28) !important;
+  inset: 0 !important; max-height: 64px;
+}
+html body .TabHeaderRowWrapper { max-height: 64px; }
+
+/* focus ring on cards with a date box: the ring was drawn on the art only; draw it on a pseudo-element that spans art + date box (24px) so the box is inside the outline */
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).ShowAsHovered,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript):focus-within,
+html body .Focusable:focus > .LibraryItemBox:has(> .LibraryItemBoxSubscript) { box-shadow: none !important; overflow: visible !important; }
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).ShowAsHovered::after,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript):focus-within::after,
+html body .Focusable:focus > .LibraryItemBox:has(> .LibraryItemBoxSubscript)::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -24px; pointer-events: none; z-index: 5;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent);
+}
+
+/* the card element itself is the focus target in the grid (:focus, not :focus-within), so the full-height ring needs those states too */
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript):focus,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).gpfocus,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).gpfocuswithin { box-shadow: none !important; overflow: visible !important; }
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript):focus::after,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).gpfocus::after,
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript).gpfocuswithin::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -24px; pointer-events: none; z-index: 5;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent);
+}
+
+/* card focus ring, final: Steam's own ::after on the card is a white shine sweep. Replace it with the theme ring (art + date box), faded in/out and gently pulsing like Steam's default */
+@keyframes vf-ring-pulse { 0% { opacity: 1; } 100% { opacity: .72; } }
+html body .LibraryItemBox::after {
+  content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important;
+  pointer-events: none; z-index: 5; border-radius: 12px !important;
+  background: none !important; background-image: none !important; animation: none !important;
+  box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent) !important;
+  opacity: 0; transition: opacity .28s cubic-bezier(.17,.45,.14,.83) !important;
+}
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript)::after { bottom: -24px !important; }
+html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within)::after,
+html body .Focusable:focus > .LibraryItemBox::after { animation: vf-ring-in .3s ease-out, vf-ring-pulse2 1.4s ease-in-out .3s infinite !important; }
+html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within),
+html body .Focusable:focus > .LibraryItemBox { box-shadow: none !important; overflow: visible !important; }
+
+/* kill Steam's own card hover motion (art/date-box transforms, filter/opacity fades on the art) so only the theme ring animates */
+html body .LibraryItemBox .Container, html body .LibraryItemBox .Container *, html body .LibraryItemBox > .LibraryItemBoxSubscript { transform: none !important; animation: none !important; transition: none !important; }
+html body .LibraryItemBox .LibraryItemOverlayOuterArea, html body .LibraryItemBox .LibraryItemOverlayInnerArea { background-image: none !important; animation: none !important; }
+
+/* remove the light-grey box that pulsed on focused cards: drop Steam's overlay blend + brightness filter and the pale 1px art outline; the gold ring carries the pulse */
+html body .LibraryItemBox::after { mix-blend-mode: normal !important; }
+html body .LibraryItemBox, html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within) { filter: none !important; }
+html body .LibraryItemBox .Container.GreyBackground { box-shadow: none !important; }
+html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within) > .LibraryItemBoxSubscript { box-shadow: none !important; }
+
+/* controller focus: Steam animates a white 'outline' on the card itself (keyframes _3wk3.. _1FLu.. _2tSb..) = the pulsing light-grey box. Kill it; the gold ring ::after carries the animation */
+html body .LibraryItemBox, html body .LibraryItemBox.gpfocus, html body .LibraryItemBox:focus, html body .Focusable:focus > .LibraryItemBox, html body .Focusable.gpfocus > .LibraryItemBox { outline: none !important; outline-width: 0 !important; animation: none !important; }
+
+/* ring pulse like Steam's focus pulse (clearly fades in/out); applies to every focus state incl. controller */
+@keyframes vf-ring-pulse2 { 0% { opacity: 1; } 50% { opacity: .3; } 100% { opacity: 1; } }
+html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within)::after,
+html body .Focusable.gpfocus > .LibraryItemBox::after, html body .Focusable:focus > .LibraryItemBox::after { animation: vf-ring-in .3s ease-out, vf-ring-pulse2 1.4s ease-in-out .3s infinite !important; }
+/* gap between art and date box on controller focus: pin art to full card height, no padding/inset shifts */
+html body .LibraryItemBox > .Container, html body .LibraryItemBox > .Container > :is(.Image, img, [class*="Image"]) { inset: 0 !important; margin: 0 !important; }
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) > .Container { height: 100% !important; background: transparent !important; box-shadow: none !important; }
+
+/* controller focus: Steam lifts the card with translateZ(15px) (1.05x scale) and nudges the date box down 4px = the gap. Pin both. */
+/* card lift restored (Steam translateZ); only the date-box gap is pinned below */
+html body .LibraryItemBox > .LibraryItemBoxSubscript { margin-top: 0 !important; margin-bottom: 0 !important; top: 0 !important; transform: none !important; }
+
+/* !important opacity beat the animation, so the ring never pulsed. Opacity is now left to the animations (base 0 above is not important). */
+@keyframes vf-ring-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* controller/keyboard badge inherited the card's 12px top radius from `.LibraryItemBox *` and got its corners clipped: small own radius, icon never clipped */
+html body .LibraryItemBox [class*="ControllerSupportIcon"] { border-radius: 8px 0 0 0 !important; overflow: visible !important; }
+html body .LibraryItemBox [class*="LibraryItemIcons"], html body .LibraryItemBox [class*="ControllerSupportIcon"] * { border-radius: 0 !important; overflow: visible !important; }
+
+/* badge flush in the card's bottom-right corner (Steam pads the bar 4px) */
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) [class*="LibraryItemIcons"] { padding: 0 !important; margin: 0 !important; }
+html body .LibraryItemBox:has(> .LibraryItemBoxSubscript) [class*="LibraryItemOverlayInnerArea"] > :last-child:not(.LibraryItemBoxSubscript) { padding: 0 !important; }
+
+/* top bar (search/clock header) + tab strip: Steam's 50% black + 100px blur turns it near-black when the page is scrolled/active. Use the same light fog glass as the rest of the theme */
+html body .Header::before, html body [class*="Header"][class*="GamepadMode"]::before { background: rgb(from var(--vf-deep) r g b / .34) !important; backdrop-filter: blur(14px) !important; }
+html body .TabHeaderRowWrapper::before { background: rgb(from var(--vf-deep) r g b / .34) !important; box-shadow: none !important; }
+
+/* my earlier 64px cap cut the glass off mid-tab-row (wrapper is 98px incl. the 40px header area): let it cover the whole header+tabs block */
+html body .TabHeaderRowWrapper, html body .TabHeaderRowWrapper::before { max-height: none !important; }
+html body .TabHeaderRowWrapper::before { top: 0 !important; bottom: 0 !important; height: auto !important; }
+
+/* one continuous blur: the 40px search header had its own blur layer + tint, leaving a seam above the tab strip. Header layers off, the full-height tab-strip glass does the blurring. */
+html body [class*="Header"][class*="GamepadMode"], html body [class*="Header"][class*="GamepadMode"]::before { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: transparent !important; }
+
+/* readable top bar: slightly darker glass + bright search placeholder/text over busy art */
+html body .TabHeaderRowWrapper::before { background: rgb(from var(--vf-deep) r g b / .52) !important; }
+html body [class*="SearchBox"]::placeholder, html body input[class*="SearchBox"]::placeholder { color: rgba(240,236,224,.82) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+html body [class*="SearchBox"], html body input[class*="SearchBox"] { color: var(--vf-text, #f0ece0) !important; mix-blend-mode: normal !important; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+
+/* Achievements page: the "Hide Global Stats" switch (see bigpicture.custom.js) drawn mirrored, like on the desktop: Steam's "on" (stats shown) looks off */
+[data-vf-hide-switch] { transform: scaleX(-1); }
+[data-vf-hide-switch] .Track::before, [data-vf-hide-switch] .Track::after { display: none !important; }
+[data-vf-hide-switch][aria-checked="true"] .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+[data-vf-hide-switch][aria-checked="false"] .Track { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
+
+/* overlay Controller Settings window: Steam fills the page with flat near-black panels; they become see-through so the fog shows */
+html body [class*="ControllerConfiguratorMain"], html body [class*="ControllerConfiguratorWrapper"] [class*="TopSection"], html body [class*="ControllerConfiguratorWrapper"] .Inner { background: transparent !important; }
+/* supported-controller checkmark: gold instead of lime green */
+html body [class*="ControllerSupportImage"] svg.Checkmark { color: var(--vf-accent) !important; filter: drop-shadow(0 0 4px rgb(from var(--vf-accent) r g b / .45)); }
+/* controller window: the Quick Settings block was a flat near-black square; it becomes a rounded fog-glass card */
+html body [class*="ControllerConfiguratorWrapper"] [class*="BottomSection"] {
+  background: color-mix(in srgb, var(--vf-mist) 7%, var(--vf-panel)) !important; border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important; box-sizing: border-box;
+}
+/* "YOUR CONTROLLER" tag: gold instead of Steam blue */
+html body .YourControllerLabel { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: 6px !important; }
+html body .YourControllerLabel::before, html body .YourControllerLabel::after { border-bottom-color: var(--vf-accent) !important; background-color: transparent; }
+/* the tag and its arrow share one flat gold so they read as a single shape */
+html body .YourControllerLabel { background: var(--vf-accent) !important; }
+
+/* controller window: Layout Options menu (context menu modal): glass rows instead of flat blue-grey, teal dim instead of black, cream heading */
+html body .BasicContextMenuModal .contextMenuItem:not(.Focused):not(.active):not(:focus):not(:hover):not(.gpfocus) {
+  background: color-mix(in srgb, var(--vf-mist) 8%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important;
+}
+html body .BasicContextMenuModal .contextMenuItem { border-radius: 10px !important; }
+html body .BasicContextMenuModal .BasicContextMenuHeader { color: var(--vf-highlight) !important; text-shadow: var(--vf-glow); }
+html body .ModalOverlayContent.ModalOverlayBackground { background: rgb(from var(--vf-deep) r g b / .82) !important; backdrop-filter: blur(6px); }
+
+/* controller window: layout cards (Load new Layout lists) are rounded fog glass, gold when focused */
+html body [class*="ConfigurationButton"] {
+  background: color-mix(in srgb, var(--vf-mist) 8%, var(--vf-panel)) !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; transition: background .15s ease, box-shadow .15s ease;
+}
+html body [class*="ConfigurationButton"]:is(.gpfocus, .Focused, :focus, :focus-within, :hover) {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .26), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-mist) 8%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .6) !important;
+}
+html body [class*="ConfigurationButton"] [class*="ConfigTitleRow"] { color: var(--vf-highlight); }
+/* layout cards: lighter fill, stronger edge and a drop shadow so each one stands apart, with a gap between them */
+html body [class*="ConfigurationButton"]:not(:is(.gpfocus, .Focused, :focus, :focus-within, :hover)) {
+  background: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .02)), color-mix(in srgb, var(--vf-mist) 16%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 28%, transparent), 0 6px 16px rgb(0 0 0 / .35) !important;
+}
+html body [class*="ConfigurationButton"] { margin-bottom: 14px !important; padding-top: 4px; padding-bottom: 4px; }
+
+/* controller window: Edit Layout (paged settings dialog): the solid near-black base goes see-through so the fog shows */
+html body [class*="PagedSettingsDialog"]:not([class*="PageList"]):not([class*="PageContent"]):not([class*="PageCon"]) { background: transparent !important; }
+html body [class*="PagedSettingsDialog_PageListColumn"], html body [class*="PagedSettingsDialog_PageContent"] { background: rgb(from var(--vf-deep) r g b / .2) !important; backdrop-filter: blur(10px); }
+/* Edit Layout: the active tab's blue focus stripe becomes gold; disabled gear buttons are muted glass, not a gold block */
+html body [class*="PagedSettingsDialog_PageListItem"][class*="Active"] { border-left-color: var(--vf-accent) !important; }
+html body .BindingOptionsButton.Disabled { background: color-mix(in srgb, var(--vf-deep) 70%, transparent) !important; background-image: none !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-dim) !important; opacity: .5 !important; }
+html body .BindingOptionsButton.Disabled svg, html body .BindingOptionsButton.Disabled svg * { color: var(--vf-dim) !important; fill: currentColor !important; }
+
+/* Edit Layout > binding picker: controller button chips are fog glass, the selected binding is gold (was Steam blue) */
+html body :is([class*="TriggerButton"], [class*="BumperButton"], [class*="SelectButton"], [class*="StartButton"], [class*="GuideButton"]):not([class*="Group"]) {
+  background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important;
+}
+html body :is([class*="TriggerButton"], [class*="BumperButton"], [class*="SelectButton"], [class*="StartButton"]):not([class*="Group"]):is(:hover, .gpfocus, .Focused, [class*="SelectedBinding"]) {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .28), rgb(from var(--vf-accent) r g b / .12)), color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .65) !important; color: var(--vf-highlight) !important;
+}
+html body [class*="CardinalButtonGroupButton"] { color: color-mix(in srgb, var(--vf-highlight) 45%, var(--vf-deep)) !important; }
+html body [class*="CardinalButtonGroupButton"] * { color: inherit !important; }
+html body [class*="SelectedBinding"], html body [class*="SelectedBinding"] * { color: var(--vf-accent) !important; }
+html body [class*="SelectedBinding"] svg { filter: drop-shadow(0 0 5px rgb(from var(--vf-accent) r g b / .5)); }
+html body :is([class*="TriggerButton"], [class*="BumperButton"], [class*="SelectButton"], [class*="StartButton"]):not([class*="Group"]) { border-color: transparent !important; border-radius: var(--vf-btn-radius, 8px) !important; }
+html body [class*="CardinalButtonGroupButton"] { color: var(--vf-dim) !important; }
+html body [class*="CardinalButtonGroupButton"] { color: color-mix(in srgb, var(--vf-mist) 60%, var(--vf-deep)) !important; }
+
+/* Edit Layout > binding picker: mouse/keyboard/numpad/system/camera keys were Steam grey; now the same fog glass chips, gold when focused/selected */
+html body :is([class*="MouseKey"], [class*="KeyboardKey"]:not([class*="KeyboardKeyLabel"]), [class*="ControllerActionKey"], [class*="CameraAngleKey"]) {
+  background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important;
+}
+html body :is([class*="MouseKey"], [class*="KeyboardKey"]:not([class*="KeyboardKeyLabel"]), [class*="ControllerActionKey"], [class*="CameraAngleKey"]):is(:hover, .gpfocus, .Focused, .gpfocuswithin) {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .28), rgb(from var(--vf-accent) r g b / .12)), color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .65) !important; color: var(--vf-highlight) !important;
+}
+html body [class*="ControllerActionKey"][class*="Disabled"] { opacity: .45 !important; }
+html body :is([class*="MouseKey"], [class*="KeyboardKey"]:not([class*="KeyboardKeyLabel"]), [class*="ControllerActionKey"], [class*="CameraAngleKey"]) { border-color: transparent !important; outline-color: transparent !important; }
+
+/* Binding picker: the dark band behind the GAMEPAD/MOUSE/... tabs was a near-black overlay; now clear so the fog shows through */
+html body [class*="TabHeaderRowWrapper"]::before { background: transparent !important; background-image: none !important; }
+
+/* Controller popup: the fog's light teal/gold glow made the top of the window too pale; a dark fade over the first ~230px (a bit lighter than before) keeps the very top slightly darker than the rest */
+html body .OverlayPopup:not(.PopupFullWindow)::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 230px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(from var(--vf-deep) r g b / .34) 0%, rgb(from var(--vf-deep) r g b / .16) 50%, transparent 100%); }
+
+/* Edit Layout page was too dark: Steam's own dark glass layers (dialog content .4, footer .5) are lightened so the fog shows more */
+html body [class*="GamepadDialogContent"][class*="PagedSettingsDialog"], html body [class*="GamepadDialogContent"][class*="GamepadPageDialog"] { background: rgb(from var(--vf-deep) r g b / .1) !important; }
+html body [class*="BasicFooter"] { background: rgb(from var(--vf-deep) r g b / .3) !important; }

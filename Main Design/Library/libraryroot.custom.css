@@ -584,7 +584,7 @@ body.DesktopUI::after {
    "on" (stats shown) looks off and its "off" (stats hidden) looks on, with the accent fill */
 [data-vf-hide-switch] { transform: scaleX(-1); }
 [data-vf-hide-switch] .Track::before, [data-vf-hide-switch] .Track::after { display: none !important; }
-[data-vf-hide-switch][aria-checked="true"] .Track { background: color-mix(in srgb, var(--vf-mist) 22%, transparent) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+[data-vf-hide-switch][aria-checked="true"] .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
 [data-vf-hide-switch][aria-checked="false"] .Track { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
 /* the overall progress bar was Steam blue */
 .Columns.Grid > .Unlocked { background: var(--vf-accent-fill) !important; }
@@ -901,7 +901,7 @@ html body .LeftListSizableContainer .GameListEntryContainer[data-vf-has] > span 
   color: var(--vf-dim) !important; opacity: 1 !important;
 }
 .SaveButton.DialogButton svg { vertical-align: middle; }
-.SaveButton.DialogButton svg polygon { fill: currentColor !important; opacity: 1 !important; }
+.SaveButton.DialogButton svg polygon { fill: currentColor !important; }
 .SaveButton.DialogButton svg polyline { fill: currentColor !important; opacity: .4 !important; }
 .SaveButton.DialogButton:not(.Disabled) { color: #1a1209 !important; }
 /* Steam fades the icon element itself to 10% when the button is disabled */
@@ -965,5 +965,47 @@ html body .LeftListSizableContainer .GameListEntryContainer[data-vf-has] > span 
 .PartnerEventRowCapsule_Container:hover .EventSummaryText { text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
 
 /* library list: status text beside names (DownloadProgress) was too dim on dark themes; lift it, and give the game name a soft glow so it reads as the main text */
-html body .LeftListSizableContainer .GameListEntryLabels .DownloadProgress { filter: brightness(1.45) saturate(1.1) !important; opacity: 1 !important; }
+html body .LeftListSizableContainer .GameListEntryLabels .DownloadProgress { filter: brightness(1.45) saturate(1.1) !important; }
 html body .LeftListSizableContainer .GameListEntryLabels .GameListEntryName { color: var(--vf-text) !important; text-shadow: 0 0 8px color-mix(in srgb, var(--vf-accent) 38%, transparent) !important; }
+
+/* downloads rows: Steam's own 2px radius won the cascade, so the hover highlight was a sharp rectangle around the rounded card. Round the row and its hover fill. */
+.DownloadsPage .SectionItem, .DownloadsPage .SectionItem:hover, .DownloadsPage .SectionItemWrapper { border-radius: var(--vf-radius, 10px) !important; }
+
+/* Downloads rows: the cover lifts on hover but the row clipped it (top of the image and its outline were cut off). The row's own text columns still clip themselves. */
+.DownloadsPage .SectionItem, .DownloadsPage .SectionItemContent, .DownloadsPage .AppPortrait { overflow: visible !important; }
+.DownloadsPage .SectionItem:hover .AppPortrait { position: relative; z-index: 3; }
+
+/* Downloads: the active item's button row is 36px tall with overflow hidden, but the buttons (red trash, play) are 38px, so their top and bottom edges were cut off */
+.DownloadsPage .SectionItemButtons, .DownloadsPage .SectionItemButtons .Bottom, .DownloadsPage ._1r3ouwFT2-tsTAcnXYZ6NU, .DownloadsPage .ActiveItemRightColumn .Buttons { overflow: visible !important; min-height: 40px; }
+
+/* Downloads graph: network bars blue and the disk line green, like Steam's own (they were mist and cream). The peak keeps the theme accent. */
+.DownloadGraph .gpPxCvNVctmdxo8yfyEAJ, .DownloadGraph .OS07NfYlp6v-Eh5oQ7dwn { color: rgb(70 170 245 / 0.6) !important; }
+.DownloadGraph .GraphLine { stroke: #52c97a !important; }
+.LegendBox.Network svg { color: #46aaf5 !important; }
+.LegendBox.Disk { background-color: #52c97a !important; }
+
+/* Achievements: the "Click to reveal spoilers" overlay that fades in over a hidden achievement was Steam's flat grey-blue square block; it becomes a glass rounded panel. */
+.AchievementsPageContainer .RevealInstructions { background: rgb(from var(--vf-deep) r g b / 0.82) !important; border-radius: var(--vf-radius, 10px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
+
+/* library list: the "- Launching" status text showed a blue text-selection box on hover; list rows are never meant to be selected as text. */
+html body .LeftListSizableContainer .GameListEntryContainer, html body .LeftListSizableContainer .GameListEntryContainer * { -webkit-user-select: none !important; user-select: none !important; }
+html body .LeftListSizableContainer .GameListEntryContainer ::selection { background: transparent !important; color: inherit !important; }
+
+/* "Click to reveal spoilers" cover: its background was 82% opaque, so the hidden achievement's text showed through underneath. It is now fully opaque glass, so only the reveal text shows. */
+.AchievementsPageContainer .RevealInstructions { background: color-mix(in srgb, var(--vf-mist) 10%, var(--vf-deep)) !important; }
+
+/* "Click to reveal spoilers" text sat right against the cover's left edge; it gets left padding. */
+.AchievementsPageContainer .RevealInstructions { padding-left: 6px !important; box-sizing: border-box; }
+
+/* "Would you recommend this game?" Yes / No: the thumbs become the same green / dusty-red rounded tiles as the thumb on a posted review */
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton { gap: 9px !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] {
+  width: 26px !important; height: 26px !important; margin: 0 0 0 -10px !important; padding: 3px; box-sizing: border-box; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--vf-border);
+}
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Up"] { background: linear-gradient(135deg, #4fae72, #2c7a4a) !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Up"] path { fill: #e4fbe9 !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Down"] { background: linear-gradient(135deg, #b0604f, #7a3a30) !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Down"] path { fill: #f6e6dc !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] { width: 24px !important; height: 24px !important; margin-left: -8px !important; }
+:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] + span { margin-left: -10px !important; } /* sibling selector, no :has() in the main window */

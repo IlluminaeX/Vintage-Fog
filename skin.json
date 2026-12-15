@@ -2,7 +2,7 @@
   "name": "Vintage Fog",
   "author": "Dani",
   "description": "Foggy teal backdrop, film grain, glass panels and soft sepia highlights.",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "github": {
     "owner": "IlluminaeX",
     "repo_name": "Vintage-Fog"
@@ -45,6 +45,15 @@
       "MatchRegexString": "^Steam Big Picture Mode$|^QuickAccess_|^MainMenu_|BasicUI|GamepadUI",
       "TargetCss": "Big Picture/bigpicture.custom.css",
       "TargetJs": "Big Picture/bigpicture.custom.js"
+    },
+    {
+      "MatchRegexString": "^ControllerConfiguratorPopup",
+      "TargetCss": "Big Picture/bigpicture.custom.css"
+    },
+    {
+      "MatchRegexString": "^about:blank\\?createflags=4114",
+      "TargetCss": "Main Design/Library/achievements-window.css",
+      "TargetJs": "Main Design/Library/achievements-window.js"
     },
     {
       "MatchRegexString": ".friendsui-container|^Friends List$|^Steam Chat",

@@ -68,3 +68,25 @@
   setInterval(tick, 2000);
   tick();
 })();
+
+
+// Achievements page in Big Picture: same as the desktop panel (see libraryroot.custom.js). Steam's "Show Global Stats" switch
+// becomes "Hide Global Stats", drawn mirrored by the CSS, and Steam's own switch is turned on once when it appears, so global
+// stats are shown by default and the Hide switch starts off.
+(function () {
+  function update() {
+    document.querySelectorAll('[role="switch"]').forEach((sw) => {
+      const label = sw.previousElementSibling;
+      if (!label || !/^(Show|Hide) Global Stats$/.test(label.textContent.trim())) return;
+      if (!sw.hasAttribute("data-vf-hide-switch")) sw.setAttribute("data-vf-hide-switch", "");
+      if (label.textContent !== "Hide Global Stats") label.textContent = "Hide Global Stats";
+      if (!sw.__vfDefaulted) { sw.__vfDefaulted = true; if (sw.getAttribute("aria-checked") === "false") sw.click(); }
+    });
+  }
+  function start() {
+    if (!document.body) return setTimeout(start, 300);
+    new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
+    update();
+  }
+  start();
+})();

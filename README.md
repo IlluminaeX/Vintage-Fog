@@ -42,4 +42,5 @@ Foggy teal backdrop, film grain, glass panels and soft sepia highlights for Stea
 
 ## Changelog
 
+- 0.8.2: restyled overlay windows (Achievements, Recordings & Screenshots, Controller Settings with the Edit Layout page and binding picker); Yes/No review thumbs now match review tiles; close-button X centred; Recordings toolbar hover and loading tiles.
 - 0.8.1: test release to check Millennium auto-update.

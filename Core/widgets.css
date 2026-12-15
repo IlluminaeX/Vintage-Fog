@@ -754,3 +754,37 @@ html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.Act
   background: color-mix(in srgb, var(--vf-accent) 20%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 45%, transparent);
 }
 html body .PagedSettingsDialog_PageListItem.PagedSettingsDialog_PageListItem.Active :is(.PageListItem_Title, .PageListItem_Title *) { color: var(--vf-highlight) !important; }
+
+/* Settings > Account cards (Add Funds / Privacy Settings / Account Details) are big buttons: with "Button shape: Circular" 999px turned them into ovals. Large cards always stay rounded squares. */
+html body .ParentalButton.ParentalButton.ParentalButton.ParentalButton.ParentalButton { border-radius: 8px !important; }
+html body .ParentalButton.ParentalButton::before, html body .ParentalButton.ParentalButton::after { border-radius: inherit !important; }
+
+/* A button Steam marks Disabled (e.g. "Move" in the Move Content box while a move runs, only Cancel works) looked like a working gold button. Mute it (same gold, dimmed) and stop the hover/press feel. */
+html body .DialogButton.DialogButton.DialogButton.DialogButton.Disabled,
+html body .DialogButton.DialogButton.DialogButton.DialogButton.Disabled:is(:hover, :active, .gpfocus) {
+  background: var(--vf-accent-fill) !important; box-shadow: none !important; color: #1a1209 !important;
+  opacity: .45 !important; cursor: default !important; pointer-events: none;
+}
+
+/* Every progress bar in the client (dialog bars, Move Content, bottom-bar download bar, game-page achievements, the achievements window) gets a soft gloss that sweeps left to right across the filled part while it is not full. It is a second background layer so the bar needs no extra positioning. Own keyframes: this file has no @import of animations.css. */
+@keyframes vf-bar-sheen { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.DialogProgressBar_Value, .DetailsProgressBar, .AchievementProgress, .AchievementsPageContainer .ProgressBar .Percent, .AppDetailsSection .ProgressRow .Height > .Box.Unlocked, .Columns.Grid > .Unlocked):not([style*="width: 100%"]) {
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .34) 50%, transparent 65%), var(--vf-accent-fill) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    animation: vf-bar-sheen 1.8s linear infinite;
+  }
+  /* the plain <progress> bar in the bottom bar */
+  html body progress::-webkit-progress-value {
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .34) 50%, transparent 65%), var(--vf-accent) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    animation: vf-bar-sheen 1.8s linear infinite;
+  }
+}
+
+/* no colored strip along the top of any dialog popout, in every window (it was only hidden in some of them) */
+html body .ModalPosition_TopBar, html .ModalPosition_TopBar { display: none !important; }
+
+/* overlay Controller Settings window: Steam paints its OverlayPopup with a flat blue-grey gradient; let the theme background show through */
+html body .OverlayPopup:not(.PopupFullWindow) { background: transparent !important; }
+html body .OverlayPopup:not(.PopupFullWindow) .title-area-highlight { background: none !important; }

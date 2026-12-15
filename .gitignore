@@ -2,3 +2,6 @@ Backups/
 .claude/
 CLAUDE.md
 *.zip
+.librarian-source.json
+*.bak
+*.orig

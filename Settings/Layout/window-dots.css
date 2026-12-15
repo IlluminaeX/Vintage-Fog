@@ -47,6 +47,6 @@
 /* the close X doesn't animate on hover. Steam centres it with translate(-50%,-50%) and this file shrinks it to .62
    (scoped to .window-controls, so the plain X shows at full size when the dots are off) */
 html .window-controls .title-area-icon.closeButton.windowControlButton svg {
-  rotate: none !important; transform: translate(-50%, -50%) scale(.62);
+  rotate: none !important; transform: translate(-50%, -50%) scale(.62); margin: 0 !important; /* Steam adds margin: -2px 0 0 4px, which pushed the X right and up off the dot */
   transition: opacity .15s !important;
 }

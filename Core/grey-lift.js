@@ -139,7 +139,7 @@
   const label = (el) => (el.tagName === "INPUT" ? el.value : el.textContent).trim();
   const check = (el) => {
     const text = el.textContent.length > 60 ? "" : label(el); // a long text is a container, not a button label
-    const on = /^decline\b/i.test(text) && !el.querySelector(SEL);
+    const on = /^(decline\b|yes,?\s+block\b)/i.test(text) && !el.querySelector(SEL);
     if (on !== el.hasAttribute("data-vf-decline")) el.toggleAttribute("data-vf-decline", on);
   };
   const scan = (root) => {

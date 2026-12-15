@@ -484,3 +484,6 @@ body.in_global_drag .dropTargetBox:hover { border-color: var(--vf-accent) !impor
 }
 .ChatMessageSteamStore_ViewStore { border-radius: 9px !important; height: 28px !important; box-sizing: border-box; display: flex !important; align-items: center; padding: 0 14px !important; white-space: nowrap; }
 .ChatMessageSteamStore_PricingContainer { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible; }
+
+/* "Invite anyone to play" banner (shown in-game) sat over the top of the search box; the search moves down below it while the banner is there */
+.RemotePlayInviteLinkSection ~ .socialTabSearchContainer { margin-top: 10px !important; }
