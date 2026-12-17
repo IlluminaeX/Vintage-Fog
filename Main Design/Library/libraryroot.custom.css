@@ -1069,3 +1069,8 @@ html body .bUnE1y97uIw-.Ino1qLGiKRo-.Panel[style*="position: fixed"] { height: a
 /* bottom bar download progress: the fill is the ::after of a 3px div (--percent), which lost its readable class and went back to Steam blue (#1a9fff) */
 html body .HIX9b7ATPfU-.EWofGQ-jYRU-::after { background-color: var(--vf-accent) !important; }
 html body .HIX9b7ATPfU-.EWofGQ-jYRU- { background: rgb(from var(--vf-mist) r g b / .18) !important; border-radius: 3px; }
+
+/* "New to library" banner on the game cards and the "Scroll to top" button were Steam's full pills (12px on 24px). Rounded squares like every other button;
+   they read --vf-btn-radius, so the Circular button shape option still makes them round. */
+html body .lQZUTlSqfik-.rAPr2sikM5g- { border-radius: var(--vf-btn-radius, 8px) !important; }
+html body .e8-rf3Iuvpw- > div > div { border-radius: var(--vf-btn-radius, 8px) !important; }
