@@ -148,6 +148,10 @@
       if (!label || !/^(Show|Hide) Global Stats$/.test(label.textContent.trim())) return;
       // a data attribute, because React rewrites the class list
       if (!sw.hasAttribute("data-vf-hide-switch")) sw.setAttribute("data-vf-hide-switch", "");
+      // the row of switches, filters and search is tagged too, so the CSS can nudge it without a :has() (which made scrolling stutter)
+      let row = sw.parentElement;
+      for (let i = 0; i < 5 && row && !row.querySelector("input"); i++) row = row.parentElement;
+      if (row && !row.hasAttribute("data-vf-ach-toolbar")) row.setAttribute("data-vf-ach-toolbar", "");
       if (label.textContent !== "Hide Global Stats") label.textContent = "Hide Global Stats";
       // the switch starts "off" (global stats shown): Steam's own switch is "on" for that, so it is turned on once when it appears
       if (!sw.__vfDefaulted) { sw.__vfDefaulted = true; if (sw.getAttribute("aria-checked") === "false") sw.click(); }

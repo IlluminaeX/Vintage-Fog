@@ -71,3 +71,10 @@ html body .TopListButtonRow .ButtonBox.Active:hover { filter: brightness(1.12) s
 html body .TopListButtonRow .ButtonBox.Active:hover, html body .TopListButtonRow .ButtonBox.Active:hover svg, html body .TopListButtonRow .ButtonBox.Active:hover svg *, html body .TopListButtonRow .ButtonBox.Active:hover :is(span,.Text) { color: #1a1209 !important; fill: currentColor !important; }
 html body .TopListButtonRow .ButtonBox:not(.Active):not(.Disabled):hover { box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .7), 0 0 10px rgb(from var(--vf-accent) r g b / .22) !important; background: color-mix(in srgb, var(--vf-mist) 30%, var(--vf-deep)) !important; }
 html body .TopListButtonRow .ButtonBox.Active:hover { background: var(--vf-accent-fill) !important; }
+
+/* Game page / overlay achievements switches (Hide Global Stats, Pin Achievements): Steam renamed .Track to a hashed class, which brought back its blue fill and
+   un-themed the mirrored Hide Global Stats switch. Fill is gold; the mirrored one is empty when Steam's value is on (stats shown) and gold-filled when off. */
+html body [aria-checked] .Ehgs1xAPJUY-::before { background: var(--vf-accent) !important; }
+html body [data-vf-hide-switch] .Ehgs1xAPJUY-::before { display: none !important; }
+html body [data-vf-hide-switch][aria-checked="true"] .Ehgs1xAPJUY- { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body [data-vf-hide-switch][aria-checked="false"] .Ehgs1xAPJUY- { background: var(--vf-accent-fill) !important; box-shadow: none !important; }

@@ -42,6 +42,7 @@ Foggy teal backdrop, film grain, glass panels and soft sepia highlights for Stea
 
 ## Changelog
 
+- 0.8.4: achievements page (toggles in gold, no opaque rows or step in the list, hidden-achievement cards no longer overlap text on hover, smoother scrolling), What's New settings window themed, Downloads legend colors, game-page achievement feed themed, gold on/off look for the library sort and ready-to-play buttons, collections page grey removed.
 - 0.8.3: fixes for Steam's December client update (library home background at every window size, menu hover highlight, Downloads graph legend and drag styling, bottom download bar in gold); round pagination dots and themed arrows on the store, Special Offers popout fixes, What's New card arrow, Uninstall dialog fits without a scrollbar, "New to library" and scroll-to-top pills follow the button shape.
 - 0.8.2: restyled overlay windows (Achievements, Recordings & Screenshots, Controller Settings with the Edit Layout page and binding picker); Yes/No review thumbs now match review tiles; close-button X centred; Recordings toolbar hover and loading tiles.
 - 0.8.1: test release to check Millennium auto-update.
