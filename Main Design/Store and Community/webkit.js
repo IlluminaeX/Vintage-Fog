@@ -365,6 +365,7 @@
 (function () {
   try {
     if (location.hostname !== "store.steampowered.com") return;
+    if (location.pathname.indexOf("/marketingmessages") === 0) return; // the small special-offers popout at Steam startup is not a store page
     const add = () => {
       if (!document.body) return setTimeout(add, 200);
       if (document.getElementById("vf-sitemap-btn")) return;

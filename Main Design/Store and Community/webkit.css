@@ -4467,3 +4467,47 @@ html body #profile_action_dropdown > div:not(.popup_body) { display: none !impor
 
 /* dialog popouts: Steam's blue-to-purple strip along the very top edge of every modal is removed */
 html body .modal_top_bar { display: none !important; }
+
+/* Special Offers popout at Steam startup (store.steampowered.com/marketingmessages): the "Click for details" button was Steam's blue-grey with 3px corners.
+   Class names are Steam's new hashed ones (gxR5Tw6uJCI- Panel Focusable); the page has no readable class for it. */
+html body .gxR5Tw6uJCI-.Panel.Focusable {
+  background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) !important; text-shadow: none !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-highlight) 55%, transparent), 0 3px 10px rgba(0,0,0,.35) !important; font-weight: 700; transition: filter .15s;
+}
+html body .gxR5Tw6uJCI-.Panel.Focusable:hover, html body .gxR5Tw6uJCI-.Panel.Focusable.gpfocus { filter: brightness(1.1); }
+
+/* Special Offers popout: the page indicator was four flat rectangles; round dots, the current one gold (hashed Steam classes: S4heXFJ-jNg- dot, gHoA3r84Hvo- = current) */
+html body .S4heXFJ-jNg- { width: 12px !important; height: 12px !important; border-radius: 50% !important; background: rgb(from var(--vf-mist) r g b / .45) !important; margin: 8px 5px 0 !important; }
+html body .S4heXFJ-jNg-.gHoA3r84Hvo- { background: var(--vf-accent) !important; box-shadow: 0 0 6px rgb(from var(--vf-accent) r g b / .6); }
+
+/* Store carousels: the page indicator was a row of flat rectangles; round dots, the current one gold (same as the Special Offers popout).
+   .carousel_thumbs = the main capsule carousels; .carousel__dot = the sliders (Discounts & Events etc.), which draw a rectangle as an svg */
+html body .carousel_thumbs > div { width: 12px !important; height: 12px !important; border-radius: 50% !important; background: rgb(from var(--vf-mist) r g b / .45) !important; margin: 0 5px !important; box-shadow: none !important; }
+html body .carousel_thumbs > div.focus { background: var(--vf-accent) !important; box-shadow: 0 0 8px rgb(from var(--vf-accent) r g b / .6) !important; }
+html body .carousel_container .carousel_thumbs { margin-top: 18px !important; }
+html body .carousel__dot { display: flex !important; align-items: center; justify-content: center; width: 22px !important; height: 22px !important; padding: 0 !important; margin-top: 10px !important; }
+html body .carousel__dot svg { display: none !important; }
+html body .carousel__dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: rgb(from var(--vf-mist) r g b / .45); transition: background .15s; }
+html body .carousel__dot:hover::before { background: rgb(from var(--vf-mist) r g b / .8); }
+html body .carousel__dot--selected::before, html body .carousel__dot--selected:hover::before { background: var(--vf-accent); box-shadow: 0 0 8px rgb(from var(--vf-accent) r g b / .6); }
+
+/* Featured & Recommended header: the capsule tray (.carousel_items) is pulled 44px up over it by a negative margin (so the focus glow isn't clipped) and sat on top of
+   the "Send a Gift Card" link, so it couldn't be clicked; the header row is lifted above the tray */
+html body .home_title_ctn { position: relative; z-index: 5; }
+
+/* store carousel arrows (the big capsule carousels use .arrow.left / .arrow.right with Steam's flat white arrow picture; the chevron is drawn inline because a mask image from another site is blocked): the same glass rounded-square
+   button with a gold chevron that lights up on hover as the game-page carousel arrows above */
+html body .carousel_container .arrow > div {
+  width: 44px !important; height: 76px !important; box-sizing: border-box; position: relative; background-image: none !important; border-radius: var(--vf-btn-radius, 8px);
+  background-color: var(--vf-glass-ctl, rgb(20 40 48 / .72)) !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 4px 14px rgb(0 0 0 / .45);
+  backdrop-filter: blur(8px); transition: background-color .15s, box-shadow .15s, transform .15s;
+}
+html body .carousel_container .arrow > div::before {
+  content: ""; position: absolute; inset: 14px 6px; background-color: var(--vf-accent); transition: background-color .15s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 48%27%3E%3Cpath d=%27M2 2l20 22L2 46v-9l12-13L2 11z%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 48%27%3E%3Cpath d=%27M2 2l20 22L2 46v-9l12-13L2 11z%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html body .carousel_container .arrow:hover > div { background-color: var(--vf-glass-ctl-hover, rgb(30 56 66 / .85)) !important; box-shadow: inset 0 0 0 1px var(--vf-accent), 0 4px 18px rgb(0 0 0 / .5); transform: scale(1.06); }
+html body .carousel_container .arrow:hover > div::before { background-color: var(--vf-highlight); }
+html body .carousel_container .arrow { opacity: 1 !important; } /* Steam dims them to 70%; the game-page arrows are not dimmed */
+/* the left arrow is Steam's right arrow turned 180deg; the hover scale replaced that turn and flipped it into a right arrow, so the left one keeps its turn */
+html body .carousel_container .arrow.left:hover > div { transform: rotate(180deg) scale(1.06); }

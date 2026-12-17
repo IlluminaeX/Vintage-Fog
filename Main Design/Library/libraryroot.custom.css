@@ -265,7 +265,7 @@ body.DesktopUI::after {
   backdrop-filter: blur(18px);
   z-index: 100 !important;
   /* Steam opens it right over the Tags button beside the filter button, which then sat greyed out under the glass: it opens just to the right of both buttons */
-  margin-left: 40px;
+  margin-left: 4px; /* was 40px; after the Dec 2026 Steam update the popup's own offset already clears the buttons, and 40px left a wide gap */
 }
 
 /* ---------- Game page ---------- */
@@ -1009,3 +1009,63 @@ html body .LeftListSizableContainer .GameListEntryContainer ::selection { backgr
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Down"] path { fill: #f6e6dc !important; }
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] { width: 24px !important; height: 24px !important; margin-left: -8px !important; }
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] + span { margin-left: -10px !important; } /* sibling selector, no :has() in the main window */
+
+/* Downloads page while an item is being dragged: Steam outlines the list it can be dropped into with a 2px dashed Steam-blue border (hashed class _2m6Q3ca..., set only during the drag); the dashes follow the accent. Matched by a class fragment so the always-present transparent borders stay invisible */
+html body .DownloadsPage [class*="_2m6Q3ca"], html body .DownloadsPage .PlaceHolder { border-color: color-mix(in srgb, var(--vf-accent) 70%, transparent) !important; border-radius: 14px; }
+html body .DownloadsPage .SectionItem:is(.gpfocus, :focus, :focus-within) { outline-color: var(--vf-accent) !important; }
+
+/* Uninstall button (shown instead of Play on a finished playtest): the trash icon is drawn with white strokes and no fill, and the gold-button icon rules above filled it dark while the white strokes stayed, giving a white rim; it is a dark outline icon like the others */
+html body .PlayButton svg.SVGIcon_Trash :is(path, line, polyline) { fill: none !important; stroke: #1a1209 !important; }
+
+/* Library Filters: the Players and Hardware Support columns ran right up to the Language / Genre column beside them (the dropdowns touched the Genre checkboxes); they keep a gap on their right */
+html body [class*="FilterBucket"].Hardware, html body [class*="FilterBucket"].Player { padding-right: 18px !important; box-sizing: border-box; }
+
+/* Steam update (Dec 2026): Steam renamed its hashed class names and dropped the readable ones (.LibraryHome, .Container...), so the library home container lost its transparent rule and showed Steam's own grey gradient behind the shelves; the collections button squares also fell back to Steam's grey. Both are matched by structure / the link instead of the old names */
+html body [class*="MediumRightPanel"] > div > div > div:not([class*="Focusable"]) { background: transparent !important; background-image: none !important; }
+html body a[href$="/library/collections"] div div { background-color: var(--vf-text) !important; opacity: .85; }
+html body a[href$="/library/collections"]:hover div div { background-color: var(--vf-highlight) !important; opacity: 1; }
+
+/* Steam update (Dec 2026): the Downloads graph legend icons lost their readable classes and went back to Steam's blue/green.
+   Colour them by position (Network, Peak, Disk) inside the legend row (.YjeKz7damPQ- is the new hashed class of one legend item). */
+html body .YjeKz7damPQ-:nth-child(1) svg, html body .YjeKz7damPQ-:nth-child(1) svg path { color: rgb(from var(--vf-mist) r g b / 0.7) !important; fill: rgb(from var(--vf-mist) r g b / 0.7) !important; }
+html body .YjeKz7damPQ-:nth-child(2) svg, html body .YjeKz7damPQ-:nth-child(2) svg path { color: var(--vf-accent) !important; fill: var(--vf-accent) !important; }
+html body .YjeKz7damPQ-:nth-child(3) .ujl-GeqOF6k- > div:first-child { background-color: var(--vf-highlight) !important; }
+
+/* What's New cards: the little down arrow that appears in a card's corner on hover was a light grey (#e5e5e5) square with a black arrow.
+   Now a glass button with a gold arrow like the other buttons (tD7OLdyQtjY- is its new hashed class; elUsDdX4Q6k- the 20px box around it). */
+html body .tD7OLdyQtjY- {
+  width: 22px !important; height: 22px !important; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important;
+  color: var(--vf-accent) !important; transition: background .15s, color .15s;
+}
+html body .tD7OLdyQtjY- svg, html body .tD7OLdyQtjY- svg * { fill: var(--vf-accent) !important; color: var(--vf-accent) !important; transition: fill .15s; }
+html body .tD7OLdyQtjY-:hover { background: var(--vf-glass-ctl-hover) !important; }
+html body .tD7OLdyQtjY-:hover svg, html body .tD7OLdyQtjY-:hover svg * { fill: var(--vf-highlight) !important; color: var(--vf-highlight) !important; }
+/* the arrow itself is a black PNG in ::after; recolour it gold with a mask (gold on hover brightens) */
+html body .tD7OLdyQtjY-::after {
+  background: var(--vf-accent) !important; background-image: none !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+}
+html body .tD7OLdyQtjY-:hover::after { background: var(--vf-highlight) !important; }
+
+/* Steam hides the arrow image (opacity 0) until the card is hovered; the button itself only exists on hover, so keep it visible */
+html body .tD7OLdyQtjY-::after { opacity: 1 !important; }
+
+/* the grey-shelves fix above only matched the Medium window size; Steam names the panel Wide/Large/Small at other widths, so the grey came back on a wider window */
+html body [class*="RightPanel"] > div > div > div:not([class*="Focusable"]) { background: transparent !important; background-image: none !important; }
+
+/* Downloads page, while dragging a card: Steam showed its dodger-blue (#1e90ff) dashed drop placeholder, a blue gradient on the active download
+   card (MnuiyCnSeUc- = card as drop target, KhQlqRhygx0- = its blue fade) and blue-black card backgrounds. Same shapes, in the theme's gold/glass. */
+html body .PIL45o0G4NE-.bOxxUptzSrE- { border-color: rgb(from var(--vf-accent) r g b / .7) !important; border-radius: 12px !important; background-color: rgb(from var(--vf-accent) r g b / .06) !important; }
+html body .PIL45o0G4NE-.bOxxUptzSrE-.MnuiyCnSeUc- { border-style: solid !important; background-image: radial-gradient(100% 100% at 33% 45%, rgb(from var(--vf-accent) r g b / .18) 0%, var(--vf-glass) 100%) !important; }
+html body .KhQlqRhygx0- { background-image: linear-gradient(90deg, transparent 15%, rgb(from var(--vf-accent) r g b / .25) 90%) !important; }
+
+/* Downloads page: Steam gives the card you are dragging a fixed height (the queue row's, 91px). If the download becomes the active one while you hold it
+   (the previous one finishes), the card switches to the big active layout but stays 91px tall, so the banner and stats are squashed together.
+   Let the dragged card size itself. */
+html body .bUnE1y97uIw-.Ino1qLGiKRo-.Panel[style*="position: fixed"] { height: auto !important; min-height: 91px; }
+
+/* bottom bar download progress: the fill is the ::after of a 3px div (--percent), which lost its readable class and went back to Steam blue (#1a9fff) */
+html body .HIX9b7ATPfU-.EWofGQ-jYRU-::after { background-color: var(--vf-accent) !important; }
+html body .HIX9b7ATPfU-.EWofGQ-jYRU- { background: rgb(from var(--vf-mist) r g b / .18) !important; border-radius: 3px; }

@@ -121,3 +121,11 @@ html.Menu.ContextMenuPopup .ContextMenuPopupBody .contextMenuContents {
    horizontal scrollbar under it; cards here only brighten on hover, and the list never scrolls sideways */
 .NotificationsMenuEntriesContainer .StandardTemplateDesktop:hover { translate: none !important; }
 [class*="NotificationsMenuScrollable"] { overflow-x: hidden !important; }
+
+/* Steam update (Dec 2026): menu entries lost .contextMenuItem and are plain buttons inside ._DialogInputContainer (hashed classes only), so the rules above no longer
+   matched and Steam's own near-white hover/focus highlight (rgb 220,222,223 with dark text) showed through. Same look as before, keyed on the stable container. */
+.DialogMenuPosition ._DialogInputContainer > button { color: var(--vf-text) !important; border-radius: 9px !important; text-shadow: var(--vf-glow); transition: background .12s, color .12s; }
+.DialogMenuPosition ._DialogInputContainer > button:is(:hover, :focus, :focus-visible, .gpfocus, .Focused, .ContextMenuAutoFocus) {
+  background: var(--vf-accent-soft) !important; color: var(--vf-highlight) !important; box-shadow: inset 0 0 0 1px var(--vf-border); outline: none;
+}
+.DialogMenuPosition ._DialogInputContainer > button:is(:hover, :focus, .gpfocus, .ContextMenuAutoFocus) :is(div, span) { color: inherit !important; }

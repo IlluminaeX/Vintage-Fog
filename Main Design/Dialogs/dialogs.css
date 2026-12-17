@@ -303,3 +303,7 @@ html .ModalDialogBody [id$="/properties/cartridge_Content"] :last-child > div[st
   border-color: transparent !important; box-shadow: inset 0 0 0 1px rgb(255 130 135 / 0.6), 0 0 14px rgb(229 72 77 / 0.3) !important; color: #fde4e4 !important; text-shadow: none !important;
 }
 html .ModalDialogBody [id$="/properties/cartridge_Content"] :last-child > div[style*="rgb(35, 38, 46)"] > .PanelSectionRow:only-child .DialogButton:hover { box-shadow: inset 0 0 0 1px rgb(255 160 165 / 0.9), 0 0 20px rgb(229 72 77 / 0.5) !important; color: #fff !important; }
+
+/* small confirm dialogs (Uninstall...): the window is sized to the text plus footer, but with the 32px gap under the text the footer ran 3px past the end of the
+   dialog body, so a scroll bar appeared. A smaller gap lets everything fit without scrolling. */
+.DialogBody > .DialogBodyText:has(+ .DialogFooter:last-child) { margin-bottom: 24px !important; }
