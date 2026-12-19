@@ -69,7 +69,7 @@ body.DesktopUI::after {
 .LeftListSizableContainer > .Container * { color: #d6e2e1; }
 /* installed games read bright; uninstalled ones are dimmed, with their icon faded and desaturated */
 .LeftListSizableContainer > .Container .Container.Installed, .LeftListSizableContainer > .Container .Container.Installed * { color: #eaf3f2; }
-.LeftListSizableContainer > .Container .Container.Uninstalled, .LeftListSizableContainer > .Container .Container.Uninstalled * { color: rgba(214, 226, 225, 0.45); }
+.LeftListSizableContainer > .Container .Container.Uninstalled, .LeftListSizableContainer > .Container .Container.Uninstalled * { color: rgba(214, 226, 225, 0.45) !important; }
 .LeftListSizableContainer > .Container .Container.Uninstalled img { opacity: .4; filter: grayscale(.7); }
 .LeftListSizableContainer > .Container .Container.Selected.Uninstalled, .LeftListSizableContainer > .Container .Container.Selected.Uninstalled * { color: #fff !important; }
 
@@ -1123,3 +1123,84 @@ html body ._7U251swWt7s-.b2N-TSWiyr4- { opacity: .35; }
 /* Individual hidden achievement cards: same overlap, the title and description now fade out under the "Click to reveal spoilers" overlay on hover. */
 html body .E8sd2-owKfI- > :not(.J-MJHg5oW7k-) { transition: opacity 0.2s ease-in-out; }
 html body .E8sd2-owKfI-:is(:hover, :focus) > :not(.J-MJHg5oW7k-) { opacity: 0; }
+
+/* ---------- Millennium page (Steam > Millennium: General, Themes, Quick CSS, Plugins, Updates, Logs) ---------- */
+/* Steam paints it flat navy/grey with blue accents; it now uses the fog panels, gold accent and 8px rounded-square controls like the rest of the theme */
+html body .MillenniumSettings .DialogContent._DialogLayout, html body .MillenniumSettings .DialogContentTransition { background: transparent !important; }
+html body .MillenniumSettings .PageListColumn { background: rgb(from var(--vf-deep) r g b / .45) !important; backdrop-filter: blur(12px); border-right: 1px solid var(--vf-border); }
+html body .MillenniumSettings .PageListColumn > :first-child, html body .MillenniumSettings .MillenniumDesktopSidebar_Title { color: var(--vf-accent) !important; }
+html body .MillenniumSettings .PageListColumn [class*="mSrabfQ3MsQ"] { background: var(--vf-accent-soft) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 40%, transparent); color: #fff !important; }
+html body .MillenniumSettings .PageListColumn svg { color: var(--vf-accent); }
+html body .MillenniumSettings .DialogHeader { color: var(--vf-highlight) !important; text-shadow: var(--vf-glow); }
+html body .MillenniumSettings .SettingsDialogSubHeader { color: var(--vf-dim) !important; letter-spacing: .04em; }
+/* each setting / theme / plugin row is a glass panel */
+html body .MillenniumSettings .DialogControlsSection > div:not(.SettingsDialogSubHeader), html body .MillenniumSettings .kwxrGJQL5-4- { background: var(--vf-panel) !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1px var(--vf-border); }
+html body .MillenniumSettings .DialogControlsSection { background: transparent !important; }
+/* buttons and fields: rounded squares */
+html body .MillenniumSettings .DialogButton._DialogLayout { background: var(--vf-glass-ctl) !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; box-shadow: var(--vf-glass-ctl-edge); }
+html body .MillenniumSettings .DialogButton._DialogLayout:not(.Disabled):hover { background: var(--vf-glass-ctl-hover) !important; color: #fff !important; }
+html body .MillenniumSettings .DialogButton._DialogLayout.Secondary.Disabled { opacity: .55; background: var(--vf-glass-ctl) !important; color: var(--vf-dim) !important; }
+html body .MillenniumSettings .DialogButton._DialogLayout.Primary:not(.Disabled) { background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-color: transparent !important; }
+html body .MillenniumSettings .DialogDropDown, html body .MillenniumSettings .DialogInput, html body .MillenniumSettings .DialogTextInputBase { background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; box-shadow: none !important; }
+html body .MillenniumSettings .DialogDropDown:focus-within, html body .MillenniumSettings .DialogInput:focus, html body .MillenniumSettings .DialogDropDown:hover { border-color: color-mix(in srgb, var(--vf-highlight) 45%, transparent) !important; }
+/* toggle switches: gold when on */
+html body .MillenniumSettings .mF7P-GaWW84-::before { background: var(--vf-accent) !important; }
+html body .MillenniumSettings .MGJwtg4H5Gw- { background: #fff8e8 !important; }
+/* links, version chips, status checks */
+html body .MillenniumSettings a { color: var(--vf-accent) !important; }
+html body .MillenniumSettings ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--vf-accent) 55%, transparent) !important; border-radius: 8px; }
+/* Millennium page: dropdown arrows gold like the Settings window (they stayed Steam blue); version tags are plain dim text, no dark chip */
+html body .MillenniumSettings :is(.SVGIcon_DownArrowContextMenu, .SVGIcon_DownArrowContextMenu *) { fill: var(--vf-highlight) !important; color: var(--vf-highlight) !important; }
+html body .MillenniumSettings .MillenniumItem_Version { background: none !important; box-shadow: none !important; padding: 0 !important; color: var(--vf-dim) !important; }
+
+/* library list: hovering the selected (gold) game laid Steam's own blue-grey hover tint over the gold and turned it lavender; the row keeps its own hover look instead */
+html body :is(.LeftListSizableContainer, .vf-sidebar) .Focusable:hover :is(:first-child, :first-child > span):not(.BMkCriv0PH4-) { background: transparent !important; }
+
+/* Cloud Status shares the LastPlayed class but has its own cloud icon (an svg in its first box), so the calendar drawn for Last Played showed beside it too */
+html body .GameStat.LastPlayed:has(> :first-child svg)::before { display: none !important; }
+
+/* library list: the status text after a game's name ("Steam Cloud Error") showed a blue text-selection box on hover. The rule above never matched the real list (it is tagged .vf-sidebar), so list rows get the same no-select here. */
+html body .vf-sidebar .Focusable, html body .vf-sidebar .Focusable * { -webkit-user-select: none !important; user-select: none !important; }
+html body .vf-sidebar .Focusable ::selection { background: transparent !important; color: inherit !important; }
+
+/* Remote Play ("Play on: a mobile device") dialog: the how-it-works box was Steam's flat grey; it is now the same glass panel as other dialog boxes */
+html body .ModalPosition_Content .DialogBody > div[class]:not([class*="Dialog"]) { background: var(--vf-panel) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+
+/* Library Filters: the friend / store-tag suggestion list under the input was Steam's flat blue-grey; it becomes fog glass with a gold-edged ring (hashed class, find it again if Steam updates) */
+html body .AM7G1wsT7RI- { background: color-mix(in srgb, var(--vf-mist) 9%, var(--vf-panel)) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
+
+/* library list: the game name / status text ("Steam Cloud Out of Date") is not the row's first child, so the earlier rule missed it and Steam's blue hover box still showed behind it; every text box inside a hovered row is transparent now */
+html body .vf-sidebar .Focusable:hover :is(div, span):not(.BMkCriv0PH4-, .TextToolTip, .TextToolTip *, .sT2QLMTaLYc-, .sT2QLMTaLYc- *, [class*="ToolTip"], [class*="tooltip"], svg, svg *, [class*="Icon"]) { background-color: transparent !important; }
+
+/* Library Filters: the Language / Genre column ran right up to the LuaTools column (the other columns have a 24px gap); it keeps the same gap (hashed class, find it again if Steam updates) */
+html body ._0AR4kZyPvjk-.z4fNsCaK-Mc- { margin-left: 24px !important; }
+
+/* Library Filters: the checkbox group boxes are only a faint tint with a barely-there edge, and the checkboxes get room on the left (the suggestion lists under Store Tags / Friends sit in the Ef8ga2e3Aow- columns and keep their own look) */
+html body .z4fNsCaK-Mc-:not(.Ef8ga2e3Aow-) > .AM7G1wsT7RI- { background: rgb(from var(--vf-mist) r g b / .035) !important; box-shadow: inset 0 0 0 1px rgb(from var(--vf-border) r g b / .16) !important; padding-left: 10px !important; box-sizing: border-box; }
+
+/* Library Filters: an empty group box left a thin stray bar under the Language dropdown (and under Store Tags / Friends); empty ones are hidden, suggestion lists show again once they have entries */
+html body .AM7G1wsT7RI-:empty { display: none !important; }
+
+/* Library Filters: the suggestion list under Store Tags / Friends must stay solid (the lighter group fill above made it see-through) */
+html body .z4fNsCaK-Mc-.Ef8ga2e3Aow- > .AM7G1wsT7RI- { background: color-mix(in srgb, var(--vf-mist) 12%, var(--vf-deep)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+
+/* Library Filters: "Save as Dynamic Collection" is a gold button but its label and icon were pale cream on gold (unreadable); dark text like the other gold buttons */
+html body .KsW0Fshm0Z4-.DialogButton, html body .KsW0Fshm0Z4-.DialogButton * { color: #1a1209 !important; }
+html body .KsW0Fshm0Z4-.DialogButton svg :is(polyline, polygon, path, line) { fill: #1a1209 !important; stroke: none; }
+
+/* Steam update (Dec 2026): the plain hover tooltip lost its readable class (.TextToolTip) and fell back to Steam's see-through look; styled by its new hashed class (find it again after a Steam update) */
+html body .sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-, html body .vf-sidebar .Focusable:hover .sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc-.sT2QLMTaLYc- { background: radial-gradient(ellipse 90% 80% at 100% 0%, color-mix(in srgb, var(--vf-highlight) 14%, transparent), transparent 70%), var(--vf-menu) !important; border: 1px solid var(--vf-border) !important; border-radius: 10px !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important; color: var(--vf-text) !important; }
+html body .sT2QLMTaLYc- * { color: var(--vf-text) !important; }
+
+/* Achievements: the per-achievement progress bars (e.g. 40 / 50) were Steam blue; the fill is the gold accent (hashed class, find it again after a Steam update) */
+html body .HIX9b7ATPfU-::after { background: var(--vf-accent-fill, var(--vf-accent)) !important; }
+
+/* Achievements panel header (overall progress): Steam lays a 10% white wash over the art, which looked light next to the rest of the theme; it is a deep tint instead (hashed class, find it again after a Steam update) */
+html body .HEEsuypcul0-.HEEsuypcul0- { background: rgb(from var(--vf-deep) r g b / .6) !important; }
+
+/* Stop/Cancel button on the game page (shown after Play): its X icon is drawn with white strokes (stroke="#FFFFFF"), unreadable on the gold button; dark like the Play and Trash icons */
+html body .PlayButton svg.SVGIcon_X_Line :is(line, path, polyline), html body .KdVXoRuMVqo- svg.SVGIcon_X_Line :is(line, path, polyline) { stroke: #1a1209 !important; fill: none !important; }
+
+/* Uninstalled game text stayed bright on first load: grey-lift.js tags the text once (before Steam adds Uninstalled) and its [data-vf-grey] rule outranks the dimming above. Beat it, but keep hover/selected readable */
+html body .LeftListSizableContainer .Container.Uninstalled [data-vf-grey]:not(#vf-x) { color: rgba(214, 226, 225, 0.45) !important; }
+html body .LeftListSizableContainer .Container.Selected.Uninstalled [data-vf-grey]:not(#vf-x) { color: #fff !important; }

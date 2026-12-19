@@ -2,7 +2,7 @@
   "name": "Vintage Fog",
   "author": "Dani",
   "description": "Foggy teal backdrop, film grain, glass panels and soft sepia highlights.",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "github": {
     "owner": "IlluminaeX",
     "repo_name": "Vintage-Fog"
@@ -47,11 +47,11 @@
       "TargetJs": "Big Picture/bigpicture.custom.js"
     },
     {
-      "MatchRegexString": "^ControllerConfiguratorPopup",
+      "MatchRegexString": "^ControllerConfiguratorPopup|Controller Layout$",
       "TargetCss": "Big Picture/bigpicture.custom.css"
     },
     {
-      "MatchRegexString": "^about:blank\\?createflags=4114",
+      "MatchRegexString": "^about:blank\\?createflags=4114|^Achievements_|^ScreenshotManager_",
       "TargetCss": "Main Design/Library/achievements-window.css",
       "TargetJs": "Main Design/Library/achievements-window.js"
     },

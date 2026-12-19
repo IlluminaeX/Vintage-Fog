@@ -90,3 +90,21 @@
   }
   start();
 })();
+
+// tiles that show a caption bar below the art get class vf-sub (the CSS used :has(), which made controller navigation lag)
+(function () {
+  let queued = false;
+  function tag() {
+    queued = false;
+    document.querySelectorAll(".LibraryItemBoxSubscript").forEach((s) => {
+      const box = s.parentElement;
+      if (box && !box.classList.contains("vf-sub")) box.classList.add("vf-sub");
+    });
+  }
+  function start() {
+    if (!document.body) return setTimeout(start, 300);
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(tag); } }).observe(document.body, { childList: true, subtree: true });
+    tag();
+  }
+  start();
+})();

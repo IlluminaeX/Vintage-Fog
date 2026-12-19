@@ -26,6 +26,8 @@
 
   /* buttons sink 1px while pressed */
   :where(.DialogButton, button, [role="button"], .btn_medium, .btnv6_blue_hoverfade, .home_tab_button):active { translate: 0 1px; }
+  /* Steam marks whole panels (the chat history, plugin chart areas) as role="button"; they sank 1px for as long as the mouse was held anywhere in them. Only small controls should sink. */
+  .Panel[role="button"]:not(.friend):active { translate: none; }
 
   /* ---------- menus and popups slide down into place ---------- */
   .contextMenu, .ContextMenuPopupBody .contextMenuContents, .DialogMenuPosition, [role="listbox"].Background,
