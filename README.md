@@ -42,6 +42,7 @@ Foggy teal backdrop, film grain, glass panels and soft sepia highlights for Stea
 
 ## Changelog
 
+- 0.8.6: connected double-discount pills (small dimmed old-% pill tucked behind the real one with a thin grey slanted strike) on the wishlist, search suggestions and search results; Augmented Steam filter rows themed; Library size buttons and Settings scrollbar fixes; profile background dots no longer doubled; rounded "No matching files" box; CSS cleanup.
 - 0.8.5: Big Picture fixes, Workshop pages themed (Properties mod list, subscribe bar, Popular Discussions in gold, "Calculate Total Size" popup, collection create and edit pages), overlay and library tweaks.
 
 - 0.8.4: achievements page (toggles in gold, no opaque rows or step in the list, hidden-achievement cards no longer overlap text on hover, smoother scrolling), What's New settings window themed, Downloads legend colors, game-page achievement feed themed, gold on/off look for the library sort and ready-to-play buttons, collections page grey removed.
