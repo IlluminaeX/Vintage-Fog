@@ -60,3 +60,7 @@ html body .BasicUIContextMenu .contextMenuItemHR { display: none !important; }
 html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
 html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) * { color: var(--vf-highlight) !important; }
 html body .contextMenuItem:is([class*="Destructive"], [class*="Danger"], [class*="Red"], [class*="Delete"], [data-vf-red]):is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, color-mix(in srgb, #de3618 34%, transparent), color-mix(in srgb, #de3618 12%, transparent)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px #de3618, 0 0 14px color-mix(in srgb, #de3618 35%, transparent) !important; }
+
+/* Power menu: gold divider line in the gap above the first row of each group (rows tagged by bigpicture.custom.js) */
+html body .contextMenuItem[data-vf-divtop] { position: relative !important; overflow: visible !important; }
+html body .contextMenuItem[data-vf-divtop]::before { content: "" !important; position: absolute !important; left: 6px; right: 6px; top: -5px; height: 2px; background: var(--vf-divider) !important; border-radius: 1px; pointer-events: none; }

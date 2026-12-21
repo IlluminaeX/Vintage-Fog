@@ -27,9 +27,25 @@
     }
   }
 
+  // Power menu rows: red on hover for the ones Steam shows red (data-vf-red), and the first row of each later group gets a gold divider line (data-vf-divtop)
+  const RED = /^(Turn Off System|Restart System|Sign Out|Exit Steam)$/;
+  const DIVTOP = /^(Change Account|Minimize Steam|Cancel)$/;
+  function watchMenu(win) {
+    if (win.__vfMenuWatch || !win.document?.body) return;
+    win.__vfMenuWatch = true;
+    const tag = () => win.document.querySelectorAll(".contextMenuItem").forEach((it) => {
+      const t = it.textContent.trim();
+      if (RED.test(t)) it.setAttribute("data-vf-red", "");
+      if (DIVTOP.test(t)) it.setAttribute("data-vf-divtop", "");
+    });
+    new win.MutationObserver(tag).observe(win.document.body, { childList: true, subtree: true });
+    tag();
+  }
+
   function inject(win) {
     const head = win.document?.head;
     if (!head) return;
+    watchMenu(win);
     const have = new Set([...head.querySelectorAll("link[data-vf]")].map((l) => l.href));
     for (const link of themeLinks()) {
       if (have.has(link.href)) continue;
