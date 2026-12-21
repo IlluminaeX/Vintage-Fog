@@ -23,6 +23,8 @@
   /* corners of every button: a rounded square. Buttons use var(--vf-btn-radius, 8px) instead of their own number */
   --vf-btn-radius: 8px;
   --vf-btn-radius-sm: 5px; /* buttons under about 22px tall, where 8px would still look round */
+  /* corners of big boxes (cards, panels, text fields). Not touched by the Circular button shape option, which only changes --vf-btn-radius */
+  --vf-box-radius: 12px;
 
   /* accent colors come from colors.css, so users can change them */
   --vf-accent: var(--vf-sepia, #c9a66b);

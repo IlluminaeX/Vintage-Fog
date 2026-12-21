@@ -318,3 +318,10 @@ html.ModalDialogPopup .title-area-highlight { background: transparent !important
 
 /* What's New settings: the form is overflow:scroll, so it drew an empty scrollbar track even though everything fits; only scroll when needed */
 html.ModalDialogPopup .ModalPosition form { overflow-y: auto !important; }
+
+/* In-game overlay popups such as "Exit game?" (html.client_chat_frame): the overlay window is transparent, so the page paints the rounded card itself instead of a square page background */
+html.ModalDialogPopup.LegacyPopup.client_chat_frame { background: transparent !important; background-image: none !important; }
+html.ModalDialogPopup.LegacyPopup.client_chat_frame .ModalPosition {
+  background-color: var(--vf-ink) !important; background-image: var(--vf-bg) !important; background-attachment: fixed !important;
+  border-radius: 16px !important; overflow: hidden !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important;
+}

@@ -2786,8 +2786,8 @@ html body .kkZ9PsIE60o-.cJcSgG1IDNY- {
   text-shadow: none !important;
 }
 html body ._6QzykeEsckc- { border-radius: var(--vf-btn-radius, 8px) !important; overflow: hidden; }
-html body ._6QzykeEsckc- .hPiY1A-1izA- { background: var(--vf-accent) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; padding-left: 6px; }
-html body ._6QzykeEsckc- .hPiY1A-1izA- * { color: #1a1209 !important; }
+html body :is(._6QzykeEsckc-, .Cj7J5QHbL-0-) .hPiY1A-1izA- { background: var(--vf-accent) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; padding-left: 6px; }
+html body :is(._6QzykeEsckc-, .Cj7J5QHbL-0-) .hPiY1A-1izA- * { color: #1a1209 !important; }
 html body ._6QzykeEsckc- .LrqeL6o22aQ- { border-radius: var(--vf-btn-radius, 8px) !important; overflow: hidden; background: transparent !important; box-shadow: none !important; }
 html body ._6QzykeEsckc- .LrqeL6o22aQ- > span {
   background: var(--vf-accent-fill) !important; color: #1a1209 !important; border-radius: var(--vf-btn-radius, 8px) !important; font-weight: 600; text-shadow: none !important;
@@ -2862,10 +2862,10 @@ html body .QQkFoqopsZU- .FollowButton:hover { background: var(--vf-glass-ctl-hov
 
 /* store bar: the gold outline marks the page you're on. On the cart page it moves from Wishlist to Cart.
    html[data-vf-page] is set by webkit.js; the :has() half works without it on the cart page. */
-:is(html[data-vf-page="cart"], html:has(.QQkFoqopsZU-)) body .EYF1OQwj3TE-[href*="/wishlist"] {
+html[data-vf-page="cart"] body .EYF1OQwj3TE-[href*="/wishlist"] {
   border-color: rgb(255 255 255 / .06) !important; background: color-mix(in srgb, var(--vf-mist) 6%, var(--vf-glass)) !important;
 }
-:is(html[data-vf-page="cart"], html:has(.QQkFoqopsZU-)) body a.EYF1OQwj3TE-[href*="/cart"] {
+html[data-vf-page="cart"] body a.EYF1OQwj3TE-[href*="/cart"] {
   border: 1px solid color-mix(in srgb, var(--vf-accent) 80%, transparent) !important;
   background: color-mix(in srgb, var(--vf-accent) 14%, color-mix(in srgb, var(--vf-mist) 14%, var(--vf-glass))) !important;
   box-shadow: 0 0 16px color-mix(in srgb, var(--vf-accent) 32%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 20%, transparent);
@@ -2945,10 +2945,10 @@ html body :is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/cart"] :is(.oWSo9BvK7oY-, .
   background: var(--vf-accent-fill); color: #1a1209 !important; border-radius: calc(var(--vf-btn-radius, 8px) * .6); padding: 0 8px !important; margin: 0 !important;
   font-weight: 700; text-shadow: none; font-size: 10px; line-height: 16px; height: 16px; display: block;
 }
-:is(html[data-vf-page="cart"], html:has(.QQkFoqopsZU-)) body :is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/wishlist"] {
+html[data-vf-page="cart"] body :is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/wishlist"] {
   border-color: rgb(255 255 255 / .06) !important; background: color-mix(in srgb, var(--vf-mist) 6%, var(--vf-glass)) !important;
 }
-:is(html[data-vf-page="cart"], html:has(.QQkFoqopsZU-)) body a:is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/cart"], html[data-vf-page="wishlist"] body a:is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/wishlist"] {
+html[data-vf-page="cart"] body a:is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/cart"], html[data-vf-page="wishlist"] body a:is(.EYF1OQwj3TE-, ._2U8ldyeSqVI-)[href*="/wishlist"] {
   border: 1px solid color-mix(in srgb, var(--vf-accent) 80%, transparent) !important;
   background: color-mix(in srgb, var(--vf-accent) 14%, color-mix(in srgb, var(--vf-mist) 14%, var(--vf-glass))) !important;
   box-shadow: 0 0 16px color-mix(in srgb, var(--vf-accent) 32%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 20%, transparent);
@@ -3832,12 +3832,12 @@ html body .package_in_library_flag, html body .package_in_library_flag.in_own_li
 html body .package_in_library_flag * { color: #fff !important; }
 
 /* discount badges: deep green glass with bright green text and a ring, so they read apart from the solid green Add to Cart button */
-html body .discount_pct, html body .StoreSaleDiscountBox, html body .cHqcdcYARwo- .kjiBcsaqA8o-, html body ._6QzykeEsckc- .hPiY1A-1izA-, html body .K2UfkCIuEhY- .gXsTTmkhkp8- {
+html body .discount_pct, html body .StoreSaleDiscountBox, html body .cHqcdcYARwo- .kjiBcsaqA8o-, html body :is(._6QzykeEsckc-, .Cj7J5QHbL-0-) .hPiY1A-1izA-, html body .K2UfkCIuEhY- .gXsTTmkhkp8- {
   background: color-mix(in srgb, #3fb868 24%, var(--vf-deep)) !important; color: #8ff0b0 !important;
   box-shadow: inset 0 0 0 1.5px rgb(95 220 140 / .7) !important; text-shadow: none !important;
 }
-html body ._6QzykeEsckc- .hPiY1A-1izA- *, html body .StoreSaleDiscountBox * { color: #8ff0b0 !important; }
-html body .StoreSaleDiscountBox, html body ._6QzykeEsckc- .hPiY1A-1izA-, html body .K2UfkCIuEhY- .gXsTTmkhkp8- { border-radius: var(--vf-btn-radius-sm, 6px) !important; }
+html body :is(._6QzykeEsckc-, .Cj7J5QHbL-0-) .hPiY1A-1izA- *, html body .StoreSaleDiscountBox * { color: #8ff0b0 !important; }
+html body .StoreSaleDiscountBox, html body :is(._6QzykeEsckc-, .Cj7J5QHbL-0-) .hPiY1A-1izA-, html body .K2UfkCIuEhY- .gXsTTmkhkp8- { border-radius: var(--vf-btn-radius-sm, 6px) !important; }
 
 /* profile: the right column box (Badges, Games, Wishlist, ...) had no inner padding, so its text touched the edge */
 html body.profile_page .profile_rightcol .responsive_count_link_area { padding: 16px 18px 10px !important; box-sizing: border-box; }
@@ -4906,3 +4906,98 @@ html body button[class*="svelte-"]:has(> .checkbox).checked .label { color: var(
 html body button[class*="svelte-"] > .checkbox { position: relative; box-sizing: border-box; background: rgb(from var(--vf-deep) r g b / .6) !important; border: 1px solid color-mix(in srgb, var(--vf-highlight) 22%, transparent) !important; border-radius: 5px !important; box-shadow: inset 0 1px 3px rgb(0 0 0 / .35) !important; }
 html body button[class*="svelte-"].checked > .checkbox { background: var(--vf-accent-fill) !important; border-color: transparent !important; }
 html body button[class*="svelte-"].checked > .checkbox::after { content: ""; position: absolute; left: 50%; top: 45%; width: 28%; height: 52%; border: solid #1a1209; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }
+/* store carousel arrows: the 44px button started at the arrow's content box (11px padding), so it sat 11px too far in and overlapped the left card in narrower windows; start it at the padding edge so both arrows keep the same gap */
+html body .carousel_container .arrow > div { margin-left: -11px !important; }
+/* "90% Off or More" and the other navy Steam sections: fog glass instead of Steam navy */
+html body .ctn_background { background: color-mix(in srgb, var(--vf-mist) 9%, rgb(from var(--vf-deep) r g b / .6)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: 12px !important; }
+/* search suggestions, "Browse by..." company / creator rows: same dark rounded rows as the game results instead of Steam's grey square */
+html body a.A6CaMMW9gjI-.QIgkV8p2ReQ- { background: rgb(from var(--vf-deep) r g b / .38) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: 10px !important; overflow: hidden; }
+html body a.A6CaMMW9gjI-.QIgkV8p2ReQ-:hover { background: rgb(from var(--vf-mist) r g b / .14) !important; }
+html body a.A6CaMMW9gjI-.QIgkV8p2ReQ- ._0efmIyaYm1o- { display: none !important; } /* the creator banner behind the row is a grey wash */
+
+/* cart popup: Continue Shopping's inner span drew a grey slab over the glass button; the blue strip along the top edge becomes gold */
+html body .u0AMI7eXw6w- button.dR7N9Ozyb6k- span { background: none !important; box-shadow: none !important; }
+html body .u0AMI7eXw6w-::before { background: var(--vf-accent-fill) !important; }
+
+/* cart popup "For my account" list: slate box -> menu glass, rounded, gold hover */
+html body .yDw9gqlgbxM-.GHgOdVtfrgI- { background: var(--vf-menu) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 10px 28px rgb(0 0 0 / .5) !important; padding: 4px !important; overflow: hidden; }
+html body .yDw9gqlgbxM-.GHgOdVtfrgI- .QKlzhnHROyA-:hover { background: var(--vf-accent-soft) !important; color: var(--vf-highlight) !important; }
+
+/* cart page: Steam blue (trading-card text, progress bar, illustration glow) -> gold theme */
+html body .I0kcgMv0G-I- { color: var(--vf-highlight) !important; }
+html body .erBUyVew8E8- { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
+html body .VlQcoF92VJw- { background: rgb(from var(--vf-deep) r g b / .7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body .nfxC9n3FRVE- { background-image: radial-gradient(45% 45% at 50% 28%, rgb(from var(--vf-accent) r g b / .22) 0%, rgb(0 0 0 / .1) 100%) !important; }
+/* double discount pill in capsules / cart: like the search results, the small crossed-out base % is its own pill tucked behind the main one, vertically centred */
+html body .K2UfkCIuEhY- { isolation: isolate; overflow: visible !important; }
+html body .KY4Cd9W1L6Q-.W7t0dZE-IP8- { position: relative !important; box-sizing: border-box !important; height: 38px !important; min-width: 70px !important; margin: 0 !important; padding: 4px 8px !important; flex-direction: row !important; justify-content: center !important; align-items: center !important; font-size: 21px !important; line-height: 30px !important; }
+html body .KY4Cd9W1L6Q-.W7t0dZE-IP8- .MH69xixbsuo- { position: absolute !important; z-index: -1; right: calc(100% - 12px); top: 50%; transform: translateY(-50%); display: flex !important; align-items: center; box-sizing: border-box; height: 22px; padding: 0 16px 0 8px !important; border-radius: 6px; font-size: 11px !important; line-height: 1 !important; font-weight: 600; white-space: nowrap; color: rgb(143 179 190 / .8) !important; background: color-mix(in srgb, #3fb868 12%, var(--vf-deep)) !important; box-shadow: inset 0 0 0 1.5px rgb(95 220 140 / .35); }
+
+/* search suggestion dropdown: double-discount pair centred on one line (the 36px main pill hung below the small one) */
+html body .Cj7J5QHbL-0-.jipuO2-HQM8- { align-items: center !important; }
+html body .rsMD9WnTopA- .YLLe1vrKgVE-, html body .rsMD9WnTopA- .hPiY1A-1izA- { align-self: center !important; }
+html body .rsMD9WnTopA- .YLLe1vrKgVE-.YLLe1vrKgVE- { height: 20px !important; }
+html body .rsMD9WnTopA- .YLLe1vrKgVE- + .hPiY1A-1izA-.hPiY1A-1izA- { height: 26px !important; min-width: 52px; }
+
+/* store capsules / carousels (.discount_block_inline): same connected double pill as search results — small crossed-out base % tucked behind the main pill, centred */
+html body .discount_block_inline:has(.bundle_base_discount) { align-items: center !important; }
+html body .discount_block_inline .bundle_base_discount { position: relative !important; z-index: 0; display: flex !important; align-items: center; box-sizing: border-box; height: 22px !important; align-self: center !important; width: auto !important; padding: 0 16px 0 8px !important; margin: 0 -12px 0 0 !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 600; white-space: nowrap; flex: none; text-decoration: none !important; opacity: 1 !important; color: rgb(143 179 190 / .8) !important; background: color-mix(in srgb, #3fb868 12%, var(--vf-deep)) !important; box-shadow: inset 0 0 0 1.5px rgb(95 220 140 / .35) !important; text-shadow: none !important; }
+html body .discount_block_inline .bundle_base_discount::before { display: block !important; content: "" !important; position: absolute !important; left: 7px !important; right: 15px !important; top: 50% !important; height: 0 !important; width: auto !important; background: none !important; border: 0 !important; border-top: 1.5px solid rgb(214 228 233 / .85) !important; transform: rotate(-8deg) !important; pointer-events: none; }
+html body .discount_block_inline:has(.bundle_base_discount) .discount_pct { position: relative; z-index: 1; align-self: center !important; }
+
+/* big home cards (Bullet Hell / recommendation rows): rounded media that clips the hover video, gold ring + glow on hover, glass price box instead of the black one */
+html body .home_content_item .capsule_image_ctn { border-radius: 12px !important; overflow: hidden !important; box-shadow: inset 0 0 0 1px var(--vf-border); transition: box-shadow .2s ease, transform .2s ease; }
+html body .home_content_item .capsule_image_ctn :is(img, video) { border-radius: 12px !important; }
+html body .home_content_item:hover .capsule_image_ctn { box-shadow: 0 0 0 2px var(--vf-accent), 0 8px 24px rgb(from var(--vf-accent) r g b / .28), 0 10px 26px rgb(0 0 0 / .5) !important; transform: translateY(-2px); }
+html body .home_content_item .discount_block_inline .discount_prices { background: color-mix(in srgb, var(--vf-mist) 10%, rgb(from var(--vf-deep) r g b / .85)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+
+/* every big home section (VTube Studio / Crosshair X "single" panels and the two/four-wide rows): one general rule set, so new cards inherit it */
+html body .home_content.single { background: color-mix(in srgb, var(--vf-mist) 9%, rgb(from var(--vf-deep) r g b / .6)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: 12px !important; }
+html body .home_content .home_content_item .discount_prices, html body .home_content .discount_block_inline .discount_prices { background: color-mix(in srgb, var(--vf-mist) 10%, rgb(from var(--vf-deep) r g b / .85)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body .home_content .microtrailer_wrapper .capsule_image_ctn, html body .home_content .microtrailer_wrapper :is(img.capsule, video), html body .home_content .screenshots img.screenshot { border-radius: 12px !important; overflow: hidden; }
+html body .home_content .microtrailer_wrapper, html body .home_content .screenshots .screenshot { transition: box-shadow .2s ease; }
+html body .home_content .microtrailer_wrapper .capsule_image_ctn { box-shadow: inset 0 0 0 1px var(--vf-border); }
+html body .home_content .microtrailer_wrapper:hover .capsule_image_ctn, html body .home_content .screenshots .screenshot:hover { box-shadow: 0 0 0 2px var(--vf-accent), 0 8px 24px rgb(from var(--vf-accent) r g b / .28) !important; }
+
+/* main store carousel (hero capsules): hover info panel was Steam blue with blue tags and a black price strip; glass instead, rounded card, glass price box */
+html body .hero_capsule { border-radius: 12px !important; overflow: hidden !important; }
+html body .hero_capsule .hero_data { background-color: color-mix(in srgb, var(--vf-mist) 18%, var(--vf-deep)) !important; background-image: radial-gradient(120% 90% at 0% 100%, rgb(from var(--vf-accent) r g b / .12) 0%, transparent 70%) !important; box-shadow: inset 0 1px 0 var(--vf-border) !important; }
+html body .hero_capsule .capsule_hover_screenshots, html body .hero_capsule .hero_video { background: var(--vf-deep) !important; }
+html body .hero_capsule .hero_tag { background: rgb(from var(--vf-mist) r g b / .16) !important; color: var(--vf-text) !important; box-shadow: inset 0 0 0 1px var(--vf-border); border-radius: 12px !important; }
+html body .hero_capsule .discount_block_inline { background: transparent !important; }
+html body .hero_capsule .discount_prices { background: color-mix(in srgb, var(--vf-mist) 10%, rgb(from var(--vf-deep) r g b / .85)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body .hero_capsule:hover { box-shadow: none !important; outline: 0 !important; }
+html body .hero_capsule::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--vf-accent); opacity: 0; pointer-events: none; z-index: 60; transition: opacity .15s; }
+html body .hero_capsule:hover::after { opacity: 1; }
+
+/* price strip on hero + big home cards: discount pill and price box read as ONE joined glass bar (same height, no gap, shared edge, soft shadow so it stays readable over art) */
+html body .discount_block_inline { gap: 0 !important; align-items: center !important; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .45)); }
+html body .discount_block_inline .discount_pct { height: 32px !important; margin: 0 !important; border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; }
+html body .discount_block_inline .discount_prices { height: 32px !important; box-sizing: border-box; margin: 0 !important; padding: 0 12px !important; display: flex !important; flex-direction: row; align-items: center !important; gap: 8px; border-radius: 0 var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0 !important; background: color-mix(in srgb, var(--vf-mist) 12%, var(--vf-deep)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body .discount_block_inline .discount_prices :is(.discount_original_price, .discount_final_price) { height: auto !important; line-height: 1 !important; padding: 0 !important; margin: 0 !important; position: relative !important; }
+html body .discount_block_inline .discount_prices .discount_final_price { font-size: 14px !important; font-weight: 700; color: var(--vf-text) !important; }
+html body .discount_block_inline .discount_prices .discount_original_price { font-size: 11px !important; color: var(--vf-dim) !important; }
+html body .discount_block_inline:has(.bundle_base_discount) .discount_pct { border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; }
+/* a price box with no pill next to it (Free) keeps all four corners round; the tab/top-seller rows sit on a panel so no drop shadow there */
+html body .discount_block_inline .discount_prices:only-child { border-radius: var(--vf-btn-radius, 8px) !important; }
+html body :is(.tab_item, .sale_capsule, .cluster_capsule) .discount_block_inline { filter: none; }
+/* tab (Top Sellers etc.) hover preview: blue tag chips -> glass, same as hero tags */
+html body .tab_preview .tags a { background: rgb(from var(--vf-mist) r g b / .16) !important; color: var(--vf-text) !important; box-shadow: inset 0 0 0 1px var(--vf-border); border-radius: 12px !important; }
+
+/* hero hover: price bar level with the Add to Cart button (it sat 5px high) */
+html body .hero_capsule:hover .discount_block_inline { transform: translate(-23px, 5px); }
+/* small capsules (sale_capsule / cluster): no box behind the price, only the pill; and the hover video must not cover the pill */
+html body :is(.sale_capsule, .cluster_capsule, .small_cap) .discount_block_inline .discount_prices { background: transparent !important; box-shadow: none !important; }
+html body :is(.sale_capsule, .cluster_capsule, .small_cap) .discount_block_inline { z-index: 20 !important; filter: none !important; }
+html body :is(.sale_capsule, .cluster_capsule, .small_cap) .discount_block_inline .discount_pct { border-radius: var(--vf-btn-radius, 8px) !important; }
+
+/* hero carousel hover: ease the card open (soft deceleration instead of Steam's flat 0.3s), then fade the text/tags/buttons up in sequence */
+@keyframes vf-hero-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+html body .hero_capsule :is(.capsule_hover_screenshots, .hero_data, .hero_add_to_cart) { transition: top .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease !important; }
+html body .hero_capsule .discount_block_inline { transition: bottom .5s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1) !important; }
+html body .hero_capsule::after { transition: opacity .3s ease !important; }
+html body .hero_capsule.hover_active .hero_name { animation: vf-hero-rise .5s cubic-bezier(.22, 1, .36, 1) .08s both; }
+html body .hero_capsule.hover_active .hero_stat { animation: vf-hero-rise .5s cubic-bezier(.22, 1, .36, 1) .14s both; }
+html body .hero_capsule.hover_active .hero_tags_ctn { animation: vf-hero-rise .5s cubic-bezier(.22, 1, .36, 1) .2s both; }
+html body .hero_capsule.hover_active .hero_add_to_cart button { animation: vf-hero-rise .5s cubic-bezier(.22, 1, .36, 1) .26s both; }
+@media (prefers-reduced-motion: reduce) { html body .hero_capsule * { animation: none !important; transition-duration: .01s !important; } }

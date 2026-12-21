@@ -29,6 +29,10 @@
       "TargetCss": "Core/widgets.css"
     },
     {
+      "MatchRegexString": ".*",
+      "TargetJs": "Main Design/Library/global-stats.js"
+    },
+    {
       "MatchRegexString": "^Steam$",
       "TargetCss": "Main Design/Library/libraryroot.custom.css",
       "TargetJs": "Main Design/Library/libraryroot.custom.js"

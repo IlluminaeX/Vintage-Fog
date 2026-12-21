@@ -516,3 +516,25 @@ html body .ZLlm68-AqhM- .kjiBcsaqA8o- > .cCmCiA6FCMc-::after { display: none !im
 
 /* store cards: the image joins the price strip below it, so only its top corners are rounded (the friends-feed rule rounded all four and left a notch) */
 html body .NrGnZkQ0oug- img.K8IaOsBnrKc-, html body .NrGnZkQ0oug- .pkvzFzigwfA- { border-radius: 10px 10px 0 0 !important; }
+
+/* focused tile grows upward and its LuaTools pill sticks out above it; the virtual grid's overflow clipped the pill's top. Grid starts 16px higher, its content is pushed 16px down (no visible layout change) */
+html body .ReactVirtualized__Grid { margin-top: -16px !important; }
+html body .ReactVirtualized__Grid__innerScrollContainer { top: 16px !important; }
+
+/* dialog buttons (Uninstall / Exit Steam ...): the controller/keyboard focus was invisible on the dark Cancel button. Gold ring like the menu focus */
+html body .DialogButton.gpfocus { box-shadow: 0 0 0 3px var(--vf-highlight), 0 0 16px rgb(from var(--vf-accent) r g b / .5) !important; }
+html body .DialogButton.Secondary.gpfocus { background: rgb(from var(--vf-accent) r g b / .22) !important; }
+
+/* Power / context menu: the black separator bars become the gold theme divider */
+html body .BasicUIContextMenu .kn3J3BWkqGc- { background: var(--vf-divider) !important; height: 2px !important; border-radius: 1px; }
+
+/* Power menu: the black separator bars were Steam's #MainNavMenu-Rest rule (ID specificity); the gold theme divider now wins wherever the menu lives */
+html body #MainNavMenu-Rest .kn3J3BWkqGc-, html body .kn3J3BWkqGc- { background: var(--vf-divider) !important; background-color: transparent !important; height: 2px !important; min-height: 2px !important; border-radius: 1px; }
+
+/* every BP menu row: mouse hover = the same gold look as controller focus (was Steam's flat grey); destructive rows hover/focus red */
+html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
+html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) * { color: var(--vf-highlight) !important; }
+html body .contextMenuItem:is([class*="Destructive"], [class*="Danger"], [class*="Red"], [class*="Delete"]):is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, color-mix(in srgb, #de3618 34%, transparent), color-mix(in srgb, #de3618 12%, transparent)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px #de3618, 0 0 14px color-mix(in srgb, #de3618 35%, transparent) !important; }
+
+/* search box: typed text always white and visible (it vanished after a mouse click), caret white too */
+html body :is([class*="SearchBox"], .SearchBox) :is(input, textarea), html body input[class*="SearchBox"], html body input[type="text"][class*="Search"] { color: #fff !important; -webkit-text-fill-color: #fff !important; caret-color: #fff !important; opacity: 1 !important; mix-blend-mode: normal !important; }

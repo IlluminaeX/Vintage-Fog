@@ -157,7 +157,7 @@ svg[data-vf-rosette] {
 .FindBar input.DialogInput:focus { border-color: color-mix(in srgb, var(--vf-accent) 55%, transparent) !important; }
 .FindBar .SearchResults { color: var(--vf-dim) !important; }
 .FindBar { padding-right: 10px !important; position: relative; top: 4px; width: calc(100% - 2px) !important; border-top-right-radius: 0 !important; }
-html:has(.FindBar), html:has(.FindBar) body { overflow: hidden !important; }
+html[data-vf-findbar], html[data-vf-findbar] body { overflow: hidden !important; }  /* tagged by global-stats.js: html:has() made Steam recheck the whole page on every change */
 .FindBar .DialogInput_Wrapper { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
 .FindBar .DialogInput_Wrapper input.DialogInput { width: 100% !important; min-width: 0 !important; }
 .FindBar .SearchResults { flex: 0 0 auto !important; }
@@ -594,7 +594,7 @@ html body [data-vf-state="bad"] { color: #ff8a8f !important; }
 html body .NoteEditorArea .EditorInput {
   background: color-mix(in srgb, var(--vf-deep, #0a1822) 55%, transparent) !important;
   border: 1px solid var(--vf-border) !important;
-  border-radius: var(--vf-btn-radius, 8px) !important;
+  border-radius: var(--vf-box-radius, 12px) !important;
   color: var(--vf-text, #e8dcc0) !important;
   box-shadow: inset 0 2px 10px rgba(0,0,0,.25) !important;
 }
@@ -656,7 +656,7 @@ html body .OverlayPopup ._3SAnkvn0B-LMdMFaduuu-r ._3SAnkvn0B-LMdMFaduuu-r, html 
 html body .OverlayPopup ._3AocqvUfA7f6sPEQVWiDCC._1GQDAOi2OOMjJ6Nj-opqk8:not([style*="gradient"]) { background-color: color-mix(in srgb, var(--vf-deep) 60%, transparent) !important; border-radius: var(--vf-btn-radius, 8px); }
 html body .OverlayPopup div.GameOverview { background: transparent !important; }
 html body .GameOverviewSection, html body .GuideListItem { background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; }
-html body .GameOverviewSection { border-radius: var(--vf-btn-radius, 8px); overflow: hidden; }
+html body .GameOverviewSection { border-radius: var(--vf-box-radius, 12px); overflow: hidden; }
 html body .GameOverviewSectionHeader { background: color-mix(in srgb, var(--vf-mist, #8fb3be) 14%, transparent) !important; color: var(--vf-highlight) !important; }
 html body .HidePageListButton { background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge); border-radius: var(--vf-btn-radius-sm, 5px) !important; color: var(--vf-text) !important; }
 html body .BrowserViewHost { background: color-mix(in srgb, var(--vf-deep) 60%, transparent) !important; }
@@ -729,7 +729,7 @@ html:not(.MillenniumWindow_MainSteamWindow) body ._3b_pllMxcr_an1aQ5goWvB.Wrappe
 html body .OverlayPopup .SectionTitle { color: var(--vf-accent) !important; letter-spacing: 1px; }
 html body .OverlayPopup .StreamPausedNote { color: var(--vf-accent-light) !important; }
 html body .OverlayPopup .MediaBox, html body .OverlayPopup .GameSettingsBox {
-  background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; border: 1px solid var(--vf-border); border-radius: calc(var(--vf-btn-radius, 8px) + 2px) !important;
+  background: color-mix(in srgb, var(--vf-deep) 50%, transparent) !important; border: 1px solid var(--vf-border); border-radius: var(--vf-box-radius, 12px) !important;
 }
 html body .OverlayPopup .MediaButton, html body .OverlayPopup .ControllerDropSlots, html body .OverlayPopup .SliderIconContainer, html body .OverlayPopup .SliderContainer, html body .OverlayPopup .BoxButton.Dark {
   background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge); border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important;
@@ -864,7 +864,7 @@ html body .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.Seco
 html body .DialogButton.DialogButton.DialogButton.DialogButton.DialogButton.Secondary.Disabled svg { color: var(--vf-text) !important; }
 
 /* Steam overlay > Game Overview (Steam update, Dec 2026: hashed classes): the news rows were flat grey (rgb 35,38,46); sections are glass cards with a faint gold-tinted edge, a gold header and soft row dividers (find the classes again after a Steam update) */
-html body .GhFGkgaEZdo-.GhFGkgaEZdo- { background: color-mix(in srgb, var(--vf-deep) 55%, transparent) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: inset 0 0 0 1px rgb(from var(--vf-border) r g b / .5) !important; overflow: hidden; }
+html body .GhFGkgaEZdo-.GhFGkgaEZdo- { background: color-mix(in srgb, var(--vf-deep) 55%, transparent) !important; border-radius: var(--vf-box-radius, 12px) !important; box-shadow: inset 0 0 0 1px rgb(from var(--vf-border) r g b / .5) !important; overflow: hidden; }
 html body .eVU6BzDEKM4-.eVU6BzDEKM4- { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .16), rgb(from var(--vf-mist) r g b / .08)) !important; box-shadow: inset 0 -1px 0 rgb(from var(--vf-border) r g b / .6) !important; color: var(--vf-highlight) !important; }
 html body .zA0Ma75PVe8-.zA0Ma75PVe8- { background: transparent !important; box-shadow: inset 0 -1px 0 rgb(from var(--vf-border) r g b / .35) !important; color: var(--vf-text) !important; transition: background .15s; }
 html body .zA0Ma75PVe8-.zA0Ma75PVe8-:hover { background: color-mix(in srgb, var(--vf-highlight) 12%, transparent) !important; }
@@ -979,3 +979,17 @@ html body [class~="Shared_Radio_Group"]:not(.OverlayTimer *) [class~="RadioButto
 html body [class~="Shared_Radio_Group"]:not(.OverlayTimer *) [class~="RadioButton"][class*="mHUNUyJB78w"] { background: var(--vf-accent-fill) !important; box-shadow: none !important; color: #1a1209 !important; font-weight: 600; }
 /* Settings window: the scrollbar ran under the 24px resize grip in the bottom-right corner; end the track above it */
 html body .DialogBody::-webkit-scrollbar-button:vertical:end:increment { display: block !important; height: 26px !important; width: 12px !important; }
+
+/* "Hide Global Stats" switch in windows that skin.json cannot match by title (the overlay's Achievements popup has an empty title): same rules as achievements-window.css,
+   only touching switches that global-stats.js tagged with data-vf-hide-switch, plus Steam's hashed track so every achievements switch is gold/dark */
+html body [data-vf-hide-switch] { transform: scaleX(-1); }
+html body [aria-checked] .Ehgs1xAPJUY-::before { background: var(--vf-accent) !important; }
+html body [aria-checked]:not([data-vf-hide-switch]) .Ehgs1xAPJUY-::before, html body [data-vf-hide-switch] .Ehgs1xAPJUY-::before { display: none !important; }
+html body [data-vf-hide-switch][aria-checked="true"] .Ehgs1xAPJUY- { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body [data-vf-hide-switch][aria-checked="false"] .Ehgs1xAPJUY- { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
+html body [aria-checked="false"]:not([data-vf-hide-switch]) .Ehgs1xAPJUY- { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
+html body [aria-checked="true"]:not([data-vf-hide-switch]) .Ehgs1xAPJUY- { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
+
+/* Achievements window (overlay popup has no title, so achievements-window.css never reaches it): gold per-achievement progress bars, rounded top corners on the list header (hashed classes, find again after a Steam update) */
+html body .HIX9b7ATPfU-::after { background: var(--vf-accent-fill, var(--vf-accent)) !important; }
+html body .JI70sNXU-F0-.el0rQTeK5JM-.GHgOdVtfrgI- { border-top-left-radius: var(--vf-box-radius, 12px) !important; border-top-right-radius: var(--vf-box-radius, 12px) !important; }

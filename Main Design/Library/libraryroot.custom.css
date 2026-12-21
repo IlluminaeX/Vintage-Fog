@@ -1246,7 +1246,7 @@ html body .vf-sidebar .Focusable ::selection { background: transparent !importan
 html body .ModalPosition_Content .DialogBody > div[class]:not([class*="Dialog"]) { background: var(--vf-panel) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
 
 /* Library Filters: the friend / store-tag suggestion list under the input was Steam's flat blue-grey; it becomes fog glass with a gold-edged ring (hashed class, find it again if Steam updates) */
-html body .AM7G1wsT7RI- { background: color-mix(in srgb, var(--vf-mist) 9%, var(--vf-panel)) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
+html body .AM7G1wsT7RI- { background: color-mix(in srgb, var(--vf-mist) 9%, var(--vf-panel)) !important; border-radius: var(--vf-box-radius, 12px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
 
 /* library list: the game name / status text ("Steam Cloud Out of Date") is not the row's first child, so the earlier rule missed it and Steam's blue hover box still showed behind it; every text box inside a hovered row is transparent now */
 html body .vf-sidebar .Focusable:hover :is(div, span):not(.BMkCriv0PH4-, .TextToolTip, .TextToolTip *, .sT2QLMTaLYc-, .sT2QLMTaLYc- *, [class*="ToolTip"], [class*="tooltip"], svg, svg *, [class*="Icon"]) { background-color: transparent !important; }

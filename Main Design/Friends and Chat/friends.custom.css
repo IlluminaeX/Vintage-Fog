@@ -499,3 +499,8 @@ body.in_global_drag .dropTargetBox:hover { border-color: var(--vf-accent) !impor
 
 /* "Invite anyone to play" banner (shown in-game) sat over the top of the search box; the search moves down below it while the banner is there */
 .RemotePlayInviteLinkSection ~ .socialTabSearchContainer { margin-top: 10px !important; }
+
+/* header + favourites strip: fade out at the bottom instead of a hard edge above the list */
+html body .friendListHeaderContainer { background: linear-gradient(to bottom, rgb(from var(--vf-deep) r g b / .5) 0%, rgb(from var(--vf-deep) r g b / .5) 55%, transparent 100%) !important; box-shadow: none !important; }
+/* favourites: the tile already grows its avatar on hover, so no small box around it */
+html body .quickAccessFriends .favoriteElement .friend.friendStatusHover:is(:hover, .Friend_ContextMenuActive) { background: transparent !important; box-shadow: none !important; }
