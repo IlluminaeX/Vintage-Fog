@@ -42,6 +42,7 @@ Foggy teal backdrop, film grain, glass panels and soft sepia highlights for Stea
 
 ## Changelog
 
+- 0.8.7: Circular option audit, Hide Global Stats option, achievements window corners and gold bars, themed "Exit game?" popup, Big Picture Power menu (gold hover, red for Turn Off/Restart/Sign Out/Exit Steam, gold group dividers, spaced buttons), Big Picture search text visible after a mouse click, Big Picture lag fixes.
 - 0.8.6: connected double-discount pills (small dimmed old-% pill tucked behind the real one with a thin grey slanted strike) on the wishlist, search suggestions and search results; Augmented Steam filter rows themed; Library size buttons and Settings scrollbar fixes; profile background dots no longer doubled; rounded "No matching files" box; CSS cleanup.
 - 0.8.5: Big Picture fixes, Workshop pages themed (Properties mod list, subscribe bar, Popular Discussions in gold, "Calculate Total Size" popup, collection create and edit pages), overlay and library tweaks.
 
