@@ -526,7 +526,7 @@ html body .DialogButton.gpfocus { box-shadow: 0 0 0 3px var(--vf-highlight), 0 0
 html body .DialogButton.Secondary.gpfocus { background: rgb(from var(--vf-accent) r g b / .22) !important; }
 
 /* Power / context menu: the black separator bars become the gold theme divider */
-html body .BasicUIContextMenu .kn3J3BWkqGc- { background: var(--vf-divider) !important; height: 2px !important; border-radius: 1px; }
+html body .BasicUIContextMenu .kn3J3BWkqGc- { background: linear-gradient(90deg, transparent, var(--vf-accent) 20%, var(--vf-accent) 80%, transparent) center / 100% 2px no-repeat !important; height: 8px !important; min-height: 8px !important; }
 
 /* Power menu: the black separator bars were Steam's #MainNavMenu-Rest rule (ID specificity); the gold theme divider now wins wherever the menu lives */
 html body #MainNavMenu-Rest .kn3J3BWkqGc-, html body .kn3J3BWkqGc- { background: var(--vf-divider) !important; background-color: transparent !important; height: 2px !important; min-height: 2px !important; border-radius: 1px; }
@@ -541,3 +541,8 @@ html body :is([class*="SearchBox"], .SearchBox) :is(input, textarea), html body 
 
 /* search: after a mouse click Steam leaves the real input at opacity 0 (only controller focus reveals it), so typed text never showed. Always visible, white */
 html body input[type="search"].Focusable { opacity: 1 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; caret-color: #fff !important; }
+
+/* Power menu: stronger gold divider (the fading 32% line was invisible on the dark rows) and red hover/focus on the red rows; specificity matches the gold focus rule above */
+html body .kn3J3BWkqGc- { background: linear-gradient(90deg, transparent, var(--vf-accent) 20%, var(--vf-accent) 80%, transparent) !important; background-color: transparent !important; height: 2px !important; opacity: .9 !important; }
+html body .O19fZ13-A5w-.contextMenuItem.Focusable[data-vf-red]:is(.gpfocus, .gpfocuswithin, :focus, :hover) { background: linear-gradient(90deg, color-mix(in srgb, #de3618 34%, transparent), color-mix(in srgb, #de3618 12%, transparent)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px #de3618, 0 0 14px color-mix(in srgb, #de3618 35%, transparent) !important; color: var(--vf-highlight) !important; }
+html body .kn3J3BWkqGc- { height: 8px !important; min-height: 8px !important; background: linear-gradient(90deg, transparent, var(--vf-accent) 20%, var(--vf-accent) 80%, transparent) center / 100% 2px no-repeat !important; }

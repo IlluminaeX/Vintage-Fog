@@ -124,3 +124,24 @@
   }
   start();
 })();
+
+// Power menu (it lives in this window): rows Steam shows red are tagged so the CSS can make them red on hover/focus
+(function () {
+  const RED = /^(Turn Off System|Restart System|Sign Out|Exit Steam)$/;
+  let queued = false;
+  function tag() {
+    queued = false;
+    document.querySelectorAll(".contextMenuItem:not([data-vf-red])").forEach((it) => { if (RED.test(it.textContent.trim())) it.setAttribute("data-vf-red", ""); });
+    // group separators: Steam's flex layout squeezes them to 2px and its stylesheet wins, so the gold line is set inline
+    document.querySelectorAll(".BasicUIContextMenu .kn3J3BWkqGc-:not([data-vf-sep])").forEach((sp) => {
+      sp.setAttribute("data-vf-sep", "");
+      sp.style.cssText = "flex:none!important;height:8px!important;min-height:8px!important;background:linear-gradient(90deg,transparent,var(--vf-accent) 20%,var(--vf-accent) 80%,transparent) center/100% 2px no-repeat!important";
+    });
+  }
+  function start() {
+    if (!document.body) return setTimeout(start, 300);
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(tag); } }).observe(document.body, { childList: true, subtree: true });
+    tag();
+  }
+  start();
+})();
