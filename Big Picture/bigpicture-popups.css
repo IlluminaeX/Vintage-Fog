@@ -51,3 +51,12 @@
 }
 .ConfigButton.gpfocus, .ConfigButton:hover { background: var(--vf-accent-soft) !important; color: #fff; }
 .AppColumn [class*="Option"].gpfocus, .AppColumn .gpfocus { background: var(--vf-accent-soft) !important; border-radius: 10px; }
+
+/* Power menu (MainMenu window only loads this file): black separator bars -> gold theme divider; Steam's #MainNavMenu-Rest rule has ID specificity */
+html body #MainNavMenu-Rest .kn3J3BWkqGc-, html body .kn3J3BWkqGc- { background: var(--vf-divider) !important; background-color: transparent !important; height: 2px !important; min-height: 2px !important; border-radius: 1px; }
+html body .BasicUIContextMenu .contextMenuItemHR { display: none !important; }
+
+/* menu rows: gold on mouse hover and controller focus (same look), red rows red; Steam's own focus colours text black, forced back to cream */
+html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
+html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) * { color: var(--vf-highlight) !important; }
+html body .contextMenuItem:is([class*="Destructive"], [class*="Danger"], [class*="Red"], [class*="Delete"], [data-vf-red]):is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, color-mix(in srgb, #de3618 34%, transparent), color-mix(in srgb, #de3618 12%, transparent)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px #de3618, 0 0 14px color-mix(in srgb, #de3618 35%, transparent) !important; }

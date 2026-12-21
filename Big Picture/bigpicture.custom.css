@@ -538,3 +538,6 @@ html body .contextMenuItem:is([class*="Destructive"], [class*="Danger"], [class*
 
 /* search box: typed text always white and visible (it vanished after a mouse click), caret white too */
 html body :is([class*="SearchBox"], .SearchBox) :is(input, textarea), html body input[class*="SearchBox"], html body input[type="text"][class*="Search"] { color: #fff !important; -webkit-text-fill-color: #fff !important; caret-color: #fff !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+
+/* search: after a mouse click Steam leaves the real input at opacity 0 (only controller focus reveals it), so typed text never showed. Always visible, white */
+html body input[type="search"].Focusable { opacity: 1 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; caret-color: #fff !important; }
