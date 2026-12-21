@@ -135,7 +135,7 @@
     // group separators: Steam's flex layout squeezes them to 2px and its stylesheet wins, so the gold line is set inline
     document.querySelectorAll(".BasicUIContextMenu .kn3J3BWkqGc-:not([data-vf-sep])").forEach((sp) => {
       sp.setAttribute("data-vf-sep", "");
-      sp.style.cssText = "flex:none!important;height:6px!important;min-height:6px!important;background:var(--vf-divider) center/100% 1px no-repeat!important;opacity:.8!important";
+      sp.style.cssText = "flex:none!important;height:6px!important;min-height:6px!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--vf-accent) 65%,transparent) 15%,color-mix(in srgb,var(--vf-accent) 65%,transparent) 85%,transparent) center/100% 1px no-repeat!important";
     });
   }
   function start() {
