@@ -21,36 +21,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restyleOwned);
 })();
 
-// Achievements pages: Steam has a "Show Global Stats" switch (how many players have each achievement), off by default.
-// It becomes a "Hide Global Stats" switch, drawn mirrored by the CSS: Steam's "off" (its default, stats hidden)
-// looks on, and Steam's "on" (stats shown) looks off. Steam's own setting is left alone, and it is switched on once when the page opens, so global stats are shown by default (the Hide switch starts off).
-(function () {
-  if (location.hostname !== "steamcommunity.com" || !/\/achievements(\/|$)/.test(location.pathname)) return;
-
-  function findSwitch() {
-    const label = [...document.querySelectorAll("span")].find((s) => /^(Show|Hide) Global Stats$/.test(s.textContent.trim()));
-    return label && [label, label.parentElement.querySelector('[role="switch"]')];
-  }
-
-  function update() {
-    const found = findSwitch();
-    if (!found || !found[1]) return;
-    const [label, sw] = found;
-    // a data attribute, because React rewrites the class list
-    if (!sw.hasAttribute("data-vf-hide-switch")) sw.setAttribute("data-vf-hide-switch", "");
-    if (label.textContent !== "Hide Global Stats") label.textContent = "Hide Global Stats";
-    // the switch starts "off" (global stats shown): Steam's own switch is "on" for that, so it is turned on once when it appears
-    if (!sw.__vfDefaulted) { sw.__vfDefaulted = true; if (sw.getAttribute("aria-checked") === "false") sw.click(); }
-  }
-
-  function start() {
-    if (!document.body) return setTimeout(start, 200);
-    new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
-    update();
-  }
-  start();
-})();
-
 // Readable grey text: the same script as grey-lift.js (client windows load that file through skin.json).
 // Vintage Fog - readable grey text.
 // Steam colors a lot of secondary text in flat greys (#acb2b8, #8b929a, #62696e ...) that sink into the theme's dark backgrounds.
@@ -379,4 +349,21 @@
     };
     add();
   } catch (e) { /* no shortcut */ }
+})();
+
+// Pre-purchase chip has only a hashed class: tag it by its text so webkit.css can theme it
+;(function () {
+  let queued = false;
+  function tag() {
+    queued = false;
+    document.querySelectorAll("div:not([data-vf-prepurchase]), span:not([data-vf-prepurchase])").forEach((e) => {
+      if (e.childElementCount < 3 && /^\s*pre-purchase\s*$/i.test(e.textContent) && !e.querySelector("[data-vf-prepurchase]") && !e.closest("[data-vf-prepurchase]")) e.setAttribute("data-vf-prepurchase", "");
+    });
+  }
+  function start() {
+    if (!document.body) return setTimeout(start, 300);
+    new MutationObserver(() => { if (!queued) { queued = true; setTimeout(tag, 400); } }).observe(document.body, { childList: true, subtree: true });
+    tag();
+  }
+  start();
 })();

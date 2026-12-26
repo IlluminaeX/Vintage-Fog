@@ -4,13 +4,19 @@
 (function () {
   const PREFIXES = ["MainMenu_uid", "QuickAccess_uid", "notificationtoasts_uid"];
   const SHARED = /\/(tokens|widgets|bigpicture-popups)\.css|\/settings\//;
+  const CHECK_MS = 150;     // how often to look for a new window: one lookup per name, almost free
+  const REFRESH_MS = 2000;  // how often to pick up changed settings in windows that already have the theme
+  // Only used if the direct lookup below finds nothing: guess the number, a few names at a time so it never causes a stutter
   const MAX_UID = 600;
-  const RESCAN_EVERY = 5; // ticks between full scans for new windows
-  let ticks = 0;
-  const known = new Set(); // window names found so far
+  const GUESS_AFTER_MS = 15000;
+  const GUESSES_PER_CHECK = 12;
+  const started = Date.now();
+  let guess = 0;
+  let lastRefresh = 0;
+  const known = new Set(); // window names found by guessing
 
   function themeLinks() {
-    return [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.includes("millennium") && SHARED.test(l.href));
+    return [...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => l.href.includes("millennium") && SHARED.test(l.href) && l.dataset.vfCopy === undefined) /* not Core/fast-selectors.js's copies */;
   }
 
   // the accent colors and sliders are <style> blocks Millennium adds to the window it injects
@@ -18,12 +24,18 @@
     return [...document.querySelectorAll("style")].filter((s) => s.id === "RootColors" || s.id.startsWith("millennium-slider-"));
   }
 
-  function scan() {
-    for (const prefix of PREFIXES) {
-      for (let uid = 0; uid <= MAX_UID; uid++) {
-        const name = prefix + uid;
-        if (!known.has(name) && window.open("", name)) known.add(name); // null when no such window exists
-      }
+  // Steam names these windows after the browser id of the window that owns them, which is this one
+  function directNames() {
+    let id;
+    try { id = window.SteamClient?.Browser?.GetBrowserID?.(); } catch (e) {}
+    return id === undefined || id === null ? [] : PREFIXES.map((p) => p + id);
+  }
+
+  function guessNames() {
+    for (let i = 0; i < GUESSES_PER_CHECK; i++) {
+      const name = PREFIXES[guess % PREFIXES.length] + Math.floor(guess / PREFIXES.length);
+      guess = (guess + 1) % (PREFIXES.length * (MAX_UID + 1));
+      if (!known.has(name) && window.open("", name)) known.add(name); // null when no such window exists
     }
   }
 
@@ -42,10 +54,37 @@
     tag();
   }
 
+  // Slide-in of the two menus. Steam opens them while their window is still hidden, and Chrome finishes a transition started in a
+  // hidden window in one step: the content jumped into place. So the slide starts here, when the window really shows, together
+  // with the glass behind it (a layer in this window, see .mV0XPo884B8- in bigpicture.custom.css). Closing is plain CSS.
+  const SLIDES = [
+    { panel: ".cTzdmBsj0u8-.Panel", open: "Hba2RJde8ao-", glass: ".mV0XPo884B8-", from: "translateX(-240px)" }, // Steam menu
+    { panel: ".nYSRqsISvko-", open: "K5gxAOC-Crk-", glass: ".vAH3wKorak0-", from: "translateX(348px)" },       // Quick Access
+  ];
+  const SLIDE = { duration: 420, easing: "cubic-bezier(.22,.7,.3,1)", fill: "backwards" };
+  function watchSlide(win) {
+    if (win.__vfSlide || !win.document) return;
+    win.__vfSlide = true;
+    win.document.addEventListener("visibilitychange", () => {
+      if (win.document.visibilityState !== "visible") return;
+      for (const s of SLIDES) {
+        const panel = win.document.querySelector(s.panel);
+        if (!panel || !panel.classList.contains(s.open)) continue;
+        const glass = document.querySelector(s.glass);
+        const frames = [{ transform: s.from }, { transform: "none" }];
+        const runs = [panel.animate(frames, SLIDE)];
+        if (glass) runs.push(glass.animate(frames, { ...SLIDE, pseudoElement: "::before" }));
+        for (const a of runs) { a.pause(); a.currentTime = 0; }
+        win.requestAnimationFrame(() => win.requestAnimationFrame(() => runs.forEach((a) => a.play()))); // the first frames after showing are the slow ones
+      }
+    });
+  }
+
   function inject(win) {
     const head = win.document?.head;
     if (!head) return;
     watchMenu(win);
+    watchSlide(win);
     const have = new Set([...head.querySelectorAll("link[data-vf]")].map((l) => l.href));
     for (const link of themeLinks()) {
       if (have.has(link.href)) continue;
@@ -53,6 +92,9 @@
       copy.rel = "stylesheet";
       copy.href = link.href;
       copy.dataset.vf = "1";
+      // a reloaded sheet has a new ?query: drop the older copies once this one is in, or they pile up and slow every menu opening
+      const path = link.href.split("?")[0];
+      copy.onload = () => head.querySelectorAll("link[data-vf]").forEach((l) => { if (l !== copy && l.href.split("?")[0] === path && l.compareDocumentPosition(copy) & 4) l.remove(); });
       head.appendChild(copy);
     }
     // these change when the user edits a setting, so existing copies are refreshed too
@@ -68,54 +110,41 @@
     }
   }
 
+  let foundDirect = false;
   function tick() {
-    if (ticks++ % RESCAN_EVERY === 0) scan();
-    for (const name of [...known]) {
+    const refresh = Date.now() - lastRefresh > REFRESH_MS;
+    if (refresh) lastRefresh = Date.now();
+    if (!foundDirect && Date.now() - started > GUESS_AFTER_MS) guessNames();
+    const direct = directNames();
+    for (const name of new Set([...direct, ...known])) {
       try {
         const win = window.open("", name);
-        if (win) inject(win);
-        else known.delete(name);
+        if (!win) { known.delete(name); continue; }
+        if (direct.includes(name)) foundDirect = true;
+        if (refresh || !win.document?.head?.querySelector("link[data-vf]")) inject(win);
       } catch (e) {
         known.delete(name);
       }
     }
   }
 
-  setInterval(tick, 2000);
+  setInterval(tick, CHECK_MS);
   tick();
 })();
 
 
-// Achievements page in Big Picture: same as the desktop panel (see libraryroot.custom.js). Steam's "Show Global Stats" switch
-// becomes "Hide Global Stats", drawn mirrored by the CSS, and Steam's own switch is turned on once when it appears, so global
-// stats are shown by default and the Hide switch starts off.
-(function () {
-  function update() {
-    document.querySelectorAll('[role="switch"]').forEach((sw) => {
-      const label = sw.previousElementSibling;
-      if (!label || !/^(Show|Hide) Global Stats$/.test(label.textContent.trim())) return;
-      if (!sw.hasAttribute("data-vf-hide-switch")) sw.setAttribute("data-vf-hide-switch", "");
-      if (label.textContent !== "Hide Global Stats") label.textContent = "Hide Global Stats";
-      if (!sw.__vfDefaulted) { sw.__vfDefaulted = true; if (sw.getAttribute("aria-checked") === "false") sw.click(); }
-    });
-  }
-  function start() {
-    if (!document.body) return setTimeout(start, 300);
-    new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
-    update();
-  }
-  start();
-})();
-
-// tiles that show a caption bar below the art get class vf-sub (the CSS used :has(), which made controller navigation lag)
+// tiles that show a caption bar below the art get data-vf-sub (the CSS used :has(), which made controller navigation lag).
+// An attribute, not a class: Steam rewrites the class list when the controller focuses a tile, which dropped the class
 (function () {
   let queued = false;
   function tag() {
     queued = false;
     document.querySelectorAll(".LibraryItemBoxSubscript").forEach((s) => {
       const box = s.parentElement;
-      if (box && !box.classList.contains("vf-sub")) box.classList.add("vf-sub");
+      if (box && !box.hasAttribute("data-vf-sub")) box.setAttribute("data-vf-sub", "");
     });
+    // a tile reused for a game without a caption bar
+    document.querySelectorAll("[data-vf-sub]").forEach((box) => { if (!box.querySelector(":scope > .LibraryItemBoxSubscript")) box.removeAttribute("data-vf-sub"); });
   }
   function start() {
     if (!document.body) return setTimeout(start, 300);
@@ -144,4 +173,72 @@
     tag();
   }
   start();
+})();
+
+// Home page: the page and the list under the What's New / Friends / Recommended tabs scroll separately, and Chrome keeps one mouse wheel
+// scroll on whichever it started on, so it stopped dead at the tabs until you paused. The wheel now moves both as one long page:
+// down = page first, then the list; up = list first, then the page. Controller, keyboard and touch scrolling are untouched.
+(function () {
+  if (window.__vfHomeWheel) return;
+  window.__vfHomeWheel = true;
+  const EASE_MS = 55; // how quickly the scroll catches up with the wheel
+  const room = (e) => e.scrollHeight - e.clientHeight;
+  const go = (e, top) => e.scrollTo({ top, behavior: "instant" });
+
+  // the tab that is on screen (the others can stay in the page while tabs slide)
+  function listIn(page) {
+    for (const l of page.querySelectorAll('[class*="TabContentsScroll"]')) {
+      const r = l.getBoundingClientRect();
+      if (r.width && r.left > -r.width / 2 && r.left < r.width / 2) return l;
+    }
+    return null;
+  }
+
+  function join(page) {
+    let left = 0, frame = 0, last = 0, list = null, p = 0, l = 0;
+    function step(now) {
+      frame = 0;
+      if (!list.isConnected) { left = 0; return; }
+      // moved by something else meanwhile (posts loading in, controller, key): carry on from there
+      if (Math.abs(page.scrollTop - p) > 2) p = page.scrollTop;
+      if (Math.abs(list.scrollTop - l) > 2) l = list.scrollTop;
+      const dt = Math.min(50, Math.max(1, now - last));
+      last = now;
+      let d = Math.abs(left) < 1 ? left : left * (1 - Math.exp(-dt / EASE_MS));
+      left -= d;
+      const oldP = p, oldL = l;
+      if (d > 0) { p = Math.min(Math.max(p, room(page)), p + d); d -= p - oldP; l = Math.min(Math.max(l, room(list)), l + d); }
+      else { l = Math.max(0, l + d); d -= l - oldL; p = Math.max(0, p + d); }
+      if (p === oldP && l === oldL) { left = 0; return; } // reached the very top or bottom
+      if (p !== oldP) go(page, p);
+      if (l !== oldL) go(list, l);
+      if (left) frame = requestAnimationFrame(step);
+    }
+    page.addEventListener("wheel", (e) => {
+      if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const now = listIn(page);
+      if (!now) return;
+      e.preventDefault();
+      if (now !== list || !frame) { list = now; left = 0; p = page.scrollTop; l = list.scrollTop; }
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? page.clientHeight : 1);
+      if (left * dy < 0) left = 0; // turned around: answer at once
+      left += dy;
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    }, { passive: false });
+  }
+
+  // only pages that really have a scrolling list inside a scrolling page get the listener, so every other page scrolls natively
+  const joined = new WeakSet();
+  let looked = 0;
+  function look() {
+    if (performance.now() - looked < 200) return;
+    looked = performance.now();
+    document.querySelectorAll('[class*="TabContentsScroll"]').forEach((l) => {
+      for (let e = l.parentElement; e && e !== document.body; e = e.parentElement) {
+        if (joined.has(e)) return;
+        if (room(e) > 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)) { joined.add(e); join(e); return; }
+      }
+    });
+  }
+  for (const type of ["mouseover", "mousemove"]) document.addEventListener(type, look, { capture: true, passive: true });
 })();

@@ -1,5 +1,6 @@
-/* Library tab before Store tab. The back and forward arrows stay first. */
-.SuperNav > :nth-child(1), .SuperNav > :nth-child(2) { order: 0; }
-.SuperNav > :nth-child(3) { order: 3; }
-.SuperNav > :nth-child(4) { order: 2; }
-.SuperNav > :nth-child(n+5) { order: 4; }
+/* Library tab before Store tab. The back and forward arrows stay first.  
+   .TeJUR2Ktcfk- is SuperNav: keep the plain hashed class, the readable one makes every opened menu restyle the whole window (see libraryroot.custom.css). */
+.TeJUR2Ktcfk- > :nth-child(1), .TeJUR2Ktcfk- > :nth-child(2) { order: 0; }
+.TeJUR2Ktcfk- > :nth-child(3) { order: 3; }
+.TeJUR2Ktcfk- > :nth-child(4) { order: 2; }
+.TeJUR2Ktcfk- > :nth-child(n+5) { order: 4; }

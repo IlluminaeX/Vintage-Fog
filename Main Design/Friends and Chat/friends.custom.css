@@ -504,3 +504,14 @@ body.in_global_drag .dropTargetBox:hover { border-color: var(--vf-accent) !impor
 html body .friendListHeaderContainer { background: linear-gradient(to bottom, rgb(from var(--vf-deep) r g b / .5) 0%, rgb(from var(--vf-deep) r g b / .5) 55%, transparent 100%) !important; box-shadow: none !important; }
 /* favourites: the tile already grows its avatar on hover, so no small box around it */
 html body .quickAccessFriends .favoriteElement .friend.friendStatusHover:is(:hover, .Friend_ContextMenuActive) { background: transparent !important; box-shadow: none !important; }
+
+/* emoticon hover card in messages (was flat grey) */
+html body .j-9OlMX1FS8-.LOM2GWvX6DQ- { background: var(--vf-menu) !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 8px 22px rgb(0 0 0 / .45) !important; border-radius: 10px !important; color: var(--vf-highlight) !important; }
+/* scroll to bottom */
+html body .ScrollToBottomButton, html body .ScrollToBottomButton > * { background: transparent !important; }
+html body .ScrollToBottomButton > span { background: color-mix(in srgb, var(--vf-deep) 85%, var(--vf-accent)) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vf-accent) 55%, transparent), 0 4px 12px rgb(0 0 0 / .4) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-highlight) !important; padding: 5px 14px !important; }
+/* shared game card: no dark box behind "View Store Page" */
+html body .qDLwkZXhRaE- { background: transparent !important; box-shadow: none !important; }
+/* video player in chat: gold progress instead of Steam blue */
+html body .BffT7IQWKYg-.eBjRkRA8NpA- { background: var(--vf-accent-fill) !important; }
+html body .hPeepTEP2A0- .RrXwg35xzWc- { background: var(--vf-accent) !important; }

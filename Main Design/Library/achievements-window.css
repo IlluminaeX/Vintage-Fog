@@ -1,8 +1,7 @@
 /* Vintage Fog - the game overlay's own Achievements window (Shift+Tab > Achievements): it is a small separate window, so it gets
    the few achievements rules of the library page that it needs (the "Hide Global Stats" switch, search box). */
 
-/* "Hide Global Stats" switch (see achievements-window.js), drawn mirrored so Steam's "on" (stats shown) looks off */
-[data-vf-hide-switch] { transform: scaleX(-1); }
+/* "Hide Global Stats" switch (added and mirrored by the Steam+ plugin), drawn mirrored so Steam's "on" (stats shown) looks off */
 [data-vf-hide-switch] .Track::before, [data-vf-hide-switch] .Track::after { display: none !important; }
 [data-vf-hide-switch][aria-checked="true"] .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
 [data-vf-hide-switch][aria-checked="false"] .Track { background: var(--vf-accent-fill) !important; box-shadow: none !important; }

@@ -2,7 +2,7 @@
   "name": "Vintage Fog",
   "author": "Dani",
   "description": "Foggy teal backdrop, film grain, glass panels and soft sepia highlights.",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "github": {
     "owner": "IlluminaeX",
     "repo_name": "Vintage-Fog"
@@ -17,6 +17,10 @@
   "webkitJS": "Main Design/Store and Community/webkit.js",
   "Patches": [
     {
+      "MatchRegexString": ".*",
+      "TargetJs": "Core/fast-selectors.js"
+    },
+    {
       "MatchRegexString": "^Steam$",
       "TargetCss": "Main Design/Top Bar/topbar-icons.css"
     },
@@ -30,7 +34,7 @@
     },
     {
       "MatchRegexString": ".*",
-      "TargetJs": "Main Design/Library/global-stats.js"
+      "TargetJs": "Core/find-bar.js"
     },
     {
       "MatchRegexString": "^Steam$",
@@ -56,8 +60,7 @@
     },
     {
       "MatchRegexString": "^about:blank\\?createflags=4114|^Achievements_|^ScreenshotManager_",
-      "TargetCss": "Main Design/Library/achievements-window.css",
-      "TargetJs": "Main Design/Library/achievements-window.js"
+      "TargetCss": "Main Design/Library/achievements-window.css"
     },
     {
       "MatchRegexString": ".friendsui-container|^Friends List$|^Steam Chat",

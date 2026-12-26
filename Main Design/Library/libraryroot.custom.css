@@ -1,4 +1,4 @@
-@import url("../../Core/animations.css?v=11");
+@import url("../../Core/animations.css?v=12");
 
 /* Vintage Fog - main Steam window */
 
@@ -140,7 +140,11 @@ body.DesktopUI::after {
 }
 
 /* ---------- Home: shelves, events, recent games ---------- */
-.ShowcaseGrid, .ShowcaseHeader + div, .RecentGames ~ div {
+/* Rules that end in something generic after + or ~ or :nth-child ("+ div", "~ *", "> :nth-child(1)") must START from Steam's plain hashed
+   class. Millennium turns a readable name into :is(old, new), Chrome can't use that to skip elements, so it tests the rule on the whole window
+   and marks every container as "order matters": each opened menu then restyled everything (a quarter of a second).
+   .UFY-KpUxpp8- library home, .MhmN-N-2kUI- ShowcaseHeader, .NVloNz72g-c- parent of PlayBarGameName, .iu02kPaiRx4- PartnerEventMediumImage, .CZ3RkTDychM- AdvancedSearchContainer */
+.ShowcaseGrid, .UFY-KpUxpp8- .MhmN-N-2kUI- + div {
   background: var(--vf-panel) !important;
   border-radius: 14px !important;
 }
@@ -182,7 +186,6 @@ body.DesktopUI::after {
 /* Steam's green play tile and demo ribbon on the Recent Games cards */
 .Landscape .Play { background-image: radial-gradient(circle at 50% 50%, var(--vf-accent-light) 0%, var(--vf-accent-dark) 100%) !important; }
 .Landscape .Play svg, .Landscape .Play * { color: #1a1209 !important; fill: #1a1209; }
-.DemoBanner { background: var(--vf-accent) !important; }
 
 /* ---------- Game capsules ---------- */
 
@@ -458,7 +461,7 @@ body.DesktopUI::after {
 .AchievementsPageContainer .ProgressBar .Percent { background: var(--vf-accent) !important; border-radius: 999px; }
 .AchievementsPageContainer .Tab.Selected { background: var(--vf-accent-soft) !important; }
 .AchievementsPageContainer .expand-button, .AchievementsPageContainer .steam-hunters-percentage { color: var(--vf-accent) !important; }
-.AchievementsPageContainer svg[class*="DownArrow"], .AchievementsPageContainer svg[class*="DownArrow"] * { fill: var(--vf-accent) !important; }
+.AchievementsPageContainer .SVGIcon_DownArrowContextMenu, .AchievementsPageContainer .SVGIcon_DownArrowContextMenu * { fill: var(--vf-accent) !important; }
 .AchievementsPageContainer .DialogInput, .AchievementsPageContainer .DialogDropDown { background: rgb(from var(--vf-deep) r g b / 0.55) !important; border: 1px solid var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; }
 .AchievementsPageContainer .DialogDropDown { border-radius: var(--vf-btn-radius, 8px) !important; }
 
@@ -480,7 +483,7 @@ body.DesktopUI::after {
 .CollapseIconParent .SVGIcon_Button { color: var(--vf-accent) !important; }
 
 /* ---------- Action buttons on the game page ---------- */
-[class*="GameInfoButton"], .MenuButtonContainer, .GameInfoButtonContainer > *, .PlayBarGameName ~ * [class*="Button"].Focusable, .MenuButton.Focusable, .EmoticonButton {
+[class*="GameInfoButton"], .MenuButtonContainer, .GameInfoButtonContainer > *, .NVloNz72g-c- > .PlayBarGameName ~ * [class*="Button"].Focusable, .MenuButton.Focusable, .EmoticonButton {
   border-radius: var(--vf-btn-radius, 8px) !important;
 }
 
@@ -622,9 +625,8 @@ body.DesktopUI::after {
 /* Game page: the "Community Content" header carried Steam's blue top line and glow */
 .CommunityContentContainer .SectionHeader.HeaderStyles { background: linear-gradient(rgb(from var(--vf-mist) r g b / 0.14), transparent) !important; border-radius: 12px 12px 0 0 !important; box-shadow: inset 0 1px 0 var(--vf-border) !important; }
 
-/* Achievements panel: "Hide Global Stats" switch (see libraryroot.custom.js), drawn mirrored so Steam's
+/* Achievements panel: "Hide Global Stats" switch (added and mirrored by the Steam+ plugin), drawn mirrored so Steam's
    "on" (stats shown) looks off and its "off" (stats hidden) looks on, with the accent fill */
-[data-vf-hide-switch] { transform: scaleX(-1); }
 [data-vf-hide-switch] .Track::before, [data-vf-hide-switch] .Track::after { display: none !important; }
 [data-vf-hide-switch][aria-checked="true"] .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
 [data-vf-hide-switch][aria-checked="false"] .Track { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
@@ -756,7 +758,7 @@ body.DesktopUI::after {
 .ReviewContainer .RatingContainer.vf-glass, .AppDetailsMain .ReviewContainer .RatingContainer { outline: none; }
 
 /* the part under the gold strip is square at the top so it joins the strip */
-.PartnerEventMediumImage > .PartnerEventFeaturedHeader ~ * { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+.iu02kPaiRx4- > .PartnerEventFeaturedHeader ~ * { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
 .PartnerEventMediumImage:has(> .PartnerEventFeaturedHeader) { border-top-left-radius: 14px !important; }
 
 /* ---------- Post-game summary ---------- */
@@ -982,16 +984,16 @@ html body .LeftListSizableContainer .GameListEntryContainer[data-vf-has] > span 
 
 /* Game Tags plugin button: it forces its icon fill inline (cream), so hide that path and
    draw the same tag shape as a mask colored like the sort button's icon (dim -> highlight on hover). */
-.AdvancedSearchContainer ~ .AdvancedSearchContainer .AdvancedSearchButton svg path { display: none !important; }
-.AdvancedSearchContainer ~ .AdvancedSearchContainer .AdvancedSearchButton svg {
+.CZ3RkTDychM- ~ .AdvancedSearchContainer .AdvancedSearchButton svg path { display: none !important; }
+.CZ3RkTDychM- ~ .AdvancedSearchContainer .AdvancedSearchButton svg {
   background: var(--vf-dim) !important; transition: background .15s;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cpath fill-rule='evenodd' d='M2 2H12.414L22.414 12L12 22.414L2 12.414ZM4 4L4 11.586L12 19.586L19.586 12L11.586 4ZM6.5 8a1.5 1.5 0 1 1 3 0a1.5 1.5 0 1 1 -3 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.AdvancedSearchContainer ~ .AdvancedSearchContainer:hover .AdvancedSearchButton svg { background: var(--vf-highlight) !important; }
+.CZ3RkTDychM- ~ .AdvancedSearchContainer:hover .AdvancedSearchButton svg { background: var(--vf-highlight) !important; }
 
 /* equal 15px visible gaps: search | sort icon | tag icon | edge (icons differ in width, so margins differ) */
 .AdvancedSearchContainer { margin-left: 2px !important; }
-.AdvancedSearchContainer ~ .AdvancedSearchContainer { margin-left: -1.5px !important; margin-right: -2px !important; }
+.CZ3RkTDychM- ~ .AdvancedSearchContainer { margin-left: -1.5px !important; margin-right: -2px !important; }
 
 /* Featured strip inside the big update card: follow the card's inner corner (card radius minus its 1px border) */
 .PartnerEventLargeUpdate .PartnerEventFeaturedHeader { border-radius: calc(var(--vf-radius) - 1px) calc(var(--vf-radius) - 1px) 0 0 !important; }
@@ -1076,11 +1078,8 @@ html body .LeftListSizableContainer .GameListEntryContainer ::selection { backgr
   box-shadow: inset 0 0 0 1px var(--vf-border);
 }
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Up"] { background: linear-gradient(135deg, #4fae72, #2c7a4a) !important; }
-:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Up"] path { fill: #e4fbe9 !important; }
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Down"] { background: linear-gradient(135deg, #b0604f, #7a3a30) !important; }
-:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"][class*="Down"] path { fill: #f6e6dc !important; }
 :is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] { width: 24px !important; height: 24px !important; margin-left: -8px !important; }
-:is(.ReviewContainer, .WriteReviewContainer) .ReviewThumbButton svg[class*="ThumbIcon"] + span { margin-left: -10px !important; }
 
 /* sibling selector, no :has() in the main window */
 
@@ -1095,7 +1094,6 @@ html body .PlayButton svg.SVGIcon_Trash :is(path, line, polyline) { fill: none !
 html body [class*="FilterBucket"].Hardware, html body [class*="FilterBucket"].Player { padding-right: 18px !important; box-sizing: border-box; }
 
 /* Steam update (Dec 2026): Steam renamed its hashed class names and dropped the readable ones (.LibraryHome, .Container...), so the library home container lost its transparent rule and showed Steam's own grey gradient behind the shelves; the collections button squares also fell back to Steam's grey. Both are matched by structure / the link instead of the old names */
-html body [class*="MediumRightPanel"] > div > div > div:not([class*="Focusable"]) { background: transparent !important; background-image: none !important; }
 html body a[href$="/library/collections"] div div { background-color: var(--vf-text) !important; opacity: .85; }
 html body a[href$="/library/collections"]:hover div div { background-color: var(--vf-highlight) !important; opacity: 1; }
 
@@ -1126,7 +1124,8 @@ html body .tD7OLdyQtjY-:hover::after { background: var(--vf-highlight) !importan
 html body .tD7OLdyQtjY-::after { opacity: 1 !important; }
 
 /* the grey-shelves fix above only matched the Medium window size; Steam names the panel Wide/Large/Small at other widths, so the grey came back on a wider window */
-html body [class*="RightPanel"] > div > div > div:not([class*="Focusable"]) { background: transparent !important; background-image: none !important; }
+/* named classes, not [class*="RightPanel"]: with an attribute match on a parent, any class change anywhere made Steam restyle every div in the window, which made right-click menus lag */
+html body :is(.UltraNarrowRightPanel, .NarrowRightPanel, .MediumRightPanel, .WideRightPanel, .UltraWideRightPanel, .UltraRightPanel, .ShortRightPanel, .TallRightPanel) > div > div > div:not([class*="Focusable"]) { background: transparent !important; background-image: none !important; }
 
 /* Downloads page, while dragging a card: Steam showed its dodger-blue (#1e90ff) dashed drop placeholder, a blue gradient on the active download
    card (MnuiyCnSeUc- = card as drop target, KhQlqRhygx0- = its blue fade) and blue-black card backgrounds. Same shapes, in the theme's gold/glass. */
@@ -1148,7 +1147,7 @@ html body .HIX9b7ATPfU-.EWofGQ-jYRU- { background: rgb(from var(--vf-mist) r g b
 html body .lQZUTlSqfik-.rAPr2sikM5g-, html body .e8-rf3Iuvpw- > div > div { border-radius: var(--vf-btn-radius, 8px) !important; }
 
 /* Collections page (Your Collections grid): Steam paints its own grey-blue radial gradient over the fog on this one layer */
-html body [class*="RightPanel"] .xOfwJtO8ewM-.v-FPNUwrkrc- { background: transparent !important; background-image: none !important; }
+html body :is(.UltraNarrowRightPanel, .NarrowRightPanel, .MediumRightPanel, .WideRightPanel, .UltraWideRightPanel, .UltraRightPanel, .ShortRightPanel, .TallRightPanel) .xOfwJtO8ewM-.v-FPNUwrkrc- { background: transparent !important; background-image: none !important; }
 
 /* game page activity feed: achievement rows were Steam's grey gradient */
 html body .jxUdB556VLE- { background: color-mix(in srgb, var(--vf-mist) 8%, var(--vf-glass)) !important; background-image: none !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
@@ -1233,7 +1232,7 @@ html body .MillenniumSettings :is(.SVGIcon_DownArrowContextMenu, .SVGIcon_DownAr
 html body .MillenniumSettings .MillenniumItem_Version { background: none !important; box-shadow: none !important; padding: 0 !important; color: var(--vf-dim) !important; }
 
 /* library list: hovering the selected (gold) game laid Steam's own blue-grey hover tint over the gold and turned it lavender; the row keeps its own hover look instead */
-html body :is(.LeftListSizableContainer, .vf-sidebar) .Focusable:hover :is(:first-child, :first-child > span):not(.BMkCriv0PH4-) { background: transparent !important; }
+html body :is(.LeftListSizableContainer, .vf-sidebar) .Focusable:hover :is(:first-child, :first-child > span):not(.BMkCriv0PH4-, .DialogCheckbox) { background: transparent !important; }
 
 /* Cloud Status shares the LastPlayed class but has its own cloud icon (an svg in its first box), so the calendar drawn for Last Played showed beside it too */
 html body .GameStat.LastPlayed:has(> :first-child svg)::before { display: none !important; }
@@ -1249,7 +1248,7 @@ html body .ModalPosition_Content .DialogBody > div[class]:not([class*="Dialog"])
 html body .AM7G1wsT7RI- { background: color-mix(in srgb, var(--vf-mist) 9%, var(--vf-panel)) !important; border-radius: var(--vf-box-radius, 12px) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
 
 /* library list: the game name / status text ("Steam Cloud Out of Date") is not the row's first child, so the earlier rule missed it and Steam's blue hover box still showed behind it; every text box inside a hovered row is transparent now */
-html body .vf-sidebar .Focusable:hover :is(div, span):not(.BMkCriv0PH4-, .TextToolTip, .TextToolTip *, .sT2QLMTaLYc-, .sT2QLMTaLYc- *, [class*="ToolTip"], [class*="tooltip"], svg, svg *, [class*="Icon"]) { background-color: transparent !important; }
+html body .vf-sidebar .Focusable:hover :is(div, span):not(.BMkCriv0PH4-, .DialogCheckbox, .TextToolTip, .TextToolTip *, .sT2QLMTaLYc-, .sT2QLMTaLYc- *, [class*="ToolTip"], [class*="tooltip"], svg, svg *, [class*="Icon"]) { background-color: transparent !important; }
 
 /* Library Filters: the Language / Genre column ran right up to the LuaTools column (the other columns have a 24px gap); it keeps the same gap (hashed class, find it again if Steam updates) */
 html body ._0AR4kZyPvjk-.z4fNsCaK-Mc- { margin-left: 24px !important; }
@@ -1288,3 +1287,18 @@ html body .fsu-input:hover { background: rgb(from var(--vf-mist) r g b / .14) !i
 html body .fsu-input:focus { background: rgb(from var(--vf-mist) r g b / .18) !important; border-color: var(--vf-accent) !important; }
 html body .fsu-btn:hover { background: rgb(from var(--vf-mist) r g b / .16) !important; border-color: var(--vf-border) !important; }
 html body .AG1LMhd36Ls- ._2qaCGzBcyVI- .g3QfAAQoQkU-:hover { background: rgb(from var(--vf-mist) r g b / .14) !important; }
+/* ctrl/shift multi-select in the game list: Steam only marks the row wrapper, so show it like a selected row. .-RwMs73Mz64- is every game row (.j5MzeD3aTVk- = installed only, .GCqm8FcnQTc- = not installed) */
+html body .ODPRTCMa5g0- > .-RwMs73Mz64-, html body .-RwMs73Mz64-.ODPRTCMa5g0- { background: var(--vf-accent-soft) !important; box-shadow: inset 3px 0 0 var(--vf-accent), inset 0 0 0 1px var(--vf-border) !important; border-radius: 8px !important; }
+html body .ODPRTCMa5g0- > .-RwMs73Mz64- *:not(img):not(#vf-x):not(#vf-y) { color: #fff !important; }
+html body .LeftListSizableContainer .ODPRTCMa5g0- > .GCqm8FcnQTc- img { opacity: .75 !important; }
+/* "friends playing" person icon in the game list: bigger, gold, centred in its gutter */
+html body ._427CiQ3-YWY- { display: flex !important; align-items: center !important; justify-content: center !important; }
+html body .F0FBzraM4Jw- { left: 0 !important; width: 16px !important; height: 16px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+html body .F0FBzraM4Jw- > svg { width: 15px !important; height: 15px !important; margin: 0 !important; color: var(--vf-accent) !important; fill: var(--vf-accent) !important; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vf-accent) 45%, transparent)); }
+html body .F0FBzraM4Jw- > svg * { fill: var(--vf-accent) !important; }
+/* its popup had no background at all */
+html body .j-9OlMX1FS8- > .hIwvrdeTkyw-:not(#vf-x) { background: var(--vf-menu) !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 8px 22px rgb(0 0 0 / .5) !important; border-radius: 10px !important; padding: 8px 14px 8px 10px !important; }
+html body .hIwvrdeTkyw- .Np2EzTJ3big- { display: flex !important; align-items: center !important; gap: 8px !important; padding: 3px 0 !important; height: auto !important; }
+html body .F0FBzraM4Jw- > svg { transform: translateX(1.5px); } /* the glyph sits left of centre inside its own viewBox */
+/* game hover cards: rounded like the tiles they belong to */
+html body .Gh-km6u37dw- { border-radius: 12px !important; overflow: hidden !important; box-shadow: inset 0 0 0 1px var(--vf-border), 0 12px 30px rgb(0 0 0 / .55) !important; }

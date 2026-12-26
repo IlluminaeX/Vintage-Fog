@@ -69,21 +69,29 @@ html body::after {
 .GreyBackground { background: var(--vf-glass) !important; }
 
 /* cards that have a date/subscript box underneath: round only the top of the art, round only the bottom of the box (same 12px), so they line up */
-html body .LibraryItemBox.vf-sub,
-html body .LibraryItemBox.vf-sub > :not(.LibraryItemBoxSubscript),
-html body .LibraryItemBox.vf-sub > .Container img,
-html body .LibraryItemBox.vf-sub :is(.LibraryItemOverlayOuterArea, .LibraryItemOverlayInnerArea) { border-radius: 12px 12px 0 0 !important; }
+html body .LibraryItemBox[data-vf-sub],
+html body .LibraryItemBox[data-vf-sub] > :not(.LibraryItemBoxSubscript),
+html body .LibraryItemBox[data-vf-sub] > .Container img,
+html body .LibraryItemBox[data-vf-sub] :is(.LibraryItemOverlayOuterArea, .LibraryItemOverlayInnerArea) { border-radius: 12px 12px 0 0 !important; }
 html body .LibraryItemBox > .LibraryItemBoxSubscript { border-radius: 0 0 12px 12px !important; }
 
 /* Play button: its container paints a light grey square (2px radius) behind the rounded button; make it follow the button */
 html body .AppActionButton, html body .PlayButtonContainer { background: transparent !important; border-radius: 12px !important; outline: 0 !important; }
-html body .PlayButton { transition: transform .12s, box-shadow .12s, filter .12s; }
+html body .PlayButton { transition: transform .12s, box-shadow .12s, filter .12s; isolation: isolate; }
 
-/* Play button focus/hover: clearly lit (bright ring, glow, lifted) so it is easy to tell you are on it */
-html body .PlayButton.gpfocus, html body .PlayButton.gpfocuswithin, html body .PlayButton:hover, html body .gpfocus .PlayButton {
-  filter: brightness(1.18) saturate(1.1);
-  transform: scale(1.04);
-  box-shadow: 0 0 0 3px var(--vf-highlight), 0 0 0 6px color-mix(in srgb, var(--vf-accent) 45%, transparent), 0 10px 30px rgba(0,0,0,.5), 0 0 34px color-mix(in srgb, var(--vf-accent) 55%, transparent) !important;
+/* Play button: one cream ring and a soft gold glow when selected; only under the mouse it gets a softer ring (same idea as the icon buttons next to it) */
+html body .PlayButton.gpfocus, html body .PlayButton.gpfocuswithin, html body .PlayButton:focus, html body .gpfocus .PlayButton {
+  filter: brightness(1.06);
+  box-shadow: inset 0 0 0 2px var(--vf-highlight), 0 0 18px rgb(from var(--vf-accent) r g b / .5) !important;
+}
+html body .PlayButton:hover:not(:is(.gpfocus, .gpfocuswithin, :focus)) { box-shadow: inset 0 0 0 2px rgb(from var(--vf-highlight) r g b / .6) !important; }
+/* its shimmer was Steam's green, drawn along a square 2px frame; now a soft light that crosses the whole button and follows its corners */
+@keyframes vf-play-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html body .PlayButton:is(:hover, :focus, .gpfocus)::after {
+  background-color: transparent !important; background-size: 300% 100% !important; /* no !important on the position: it would freeze the animation */
+  background-image: linear-gradient(105deg, transparent 40%, rgb(from var(--vf-highlight) r g b / .55) 50%, transparent 60%) !important;
+  clip-path: none !important; border-radius: inherit !important; opacity: 1 !important; pointer-events: none; z-index: -1 !important; /* behind the icon and text */
+  animation: vf-play-sheen .8s ease-out 1 both !important;
 }
 
 /* game page tab strip: Steam's ::before is a 50% black bar with a 100px blur and shadow that can swallow the Play row; keep it a slim glass strip */
@@ -95,24 +103,24 @@ html body .TabHeaderRowWrapper::before {
 html body .TabHeaderRowWrapper { max-height: 64px; }
 
 /* focus ring on cards with a date box: the ring was drawn on the art only; draw it on a pseudo-element that spans art + date box (24px) so the box is inside the outline */
-html body .LibraryItemBox.vf-sub.ShowAsHovered,
-html body .LibraryItemBox.vf-sub:focus-within,
-html body .Focusable:focus > .LibraryItemBox.vf-sub { box-shadow: none !important; overflow: visible !important; }
-html body .LibraryItemBox.vf-sub.ShowAsHovered::after,
-html body .LibraryItemBox.vf-sub:focus-within::after,
-html body .Focusable:focus > .LibraryItemBox.vf-sub::after {
+html body .LibraryItemBox[data-vf-sub].ShowAsHovered,
+html body .LibraryItemBox[data-vf-sub]:focus-within,
+html body .Focusable:focus > .LibraryItemBox[data-vf-sub] { box-shadow: none !important; overflow: visible !important; }
+html body .LibraryItemBox[data-vf-sub].ShowAsHovered::after,
+html body .LibraryItemBox[data-vf-sub]:focus-within::after,
+html body .Focusable:focus > .LibraryItemBox[data-vf-sub]::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -24px; pointer-events: none; z-index: 5;
   border-radius: 12px !important;
   box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent);
 }
 
 /* the card element itself is the focus target in the grid (:focus, not :focus-within), so the full-height ring needs those states too */
-html body .LibraryItemBox.vf-sub:focus,
-html body .LibraryItemBox.vf-sub.gpfocus,
-html body .LibraryItemBox.vf-sub.gpfocuswithin { box-shadow: none !important; overflow: visible !important; }
-html body .LibraryItemBox.vf-sub:focus::after,
-html body .LibraryItemBox.vf-sub.gpfocus::after,
-html body .LibraryItemBox.vf-sub.gpfocuswithin::after {
+html body .LibraryItemBox[data-vf-sub]:focus,
+html body .LibraryItemBox[data-vf-sub].gpfocus,
+html body .LibraryItemBox[data-vf-sub].gpfocuswithin { box-shadow: none !important; overflow: visible !important; }
+html body .LibraryItemBox[data-vf-sub]:focus::after,
+html body .LibraryItemBox[data-vf-sub].gpfocus::after,
+html body .LibraryItemBox[data-vf-sub].gpfocuswithin::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -24px; pointer-events: none; z-index: 5;
   border-radius: 12px !important;
   box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent);
@@ -127,7 +135,7 @@ html body .LibraryItemBox::after {
   box-shadow: 0 0 0 3px var(--vf-accent), 0 12px 30px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--vf-accent) 35%, transparent) !important;
   opacity: 0; transition: opacity .28s cubic-bezier(.17,.45,.14,.83) !important;
 }
-html body .LibraryItemBox.vf-sub::after { bottom: -24px !important; }
+html body .LibraryItemBox[data-vf-sub]::after { bottom: -24px !important; }
 html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within)::after,
 html body .Focusable:focus > .LibraryItemBox::after { animation: vf-ring-in .3s ease-out, vf-ring-pulse2 1.4s ease-in-out .3s infinite !important; }
 html body .LibraryItemBox:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within),
@@ -152,7 +160,7 @@ html body .Focusable.gpfocus > .LibraryItemBox::after, html body .Focusable:focu
 
 /* gap between art and date box on controller focus: pin art to full card height, no padding/inset shifts */
 html body .LibraryItemBox > .Container, html body .LibraryItemBox > .Container > :is(.Image, img, [class*="Image"]) { inset: 0 !important; margin: 0 !important; }
-html body .LibraryItemBox.vf-sub > .Container { height: 100% !important; background: transparent !important; box-shadow: none !important; }
+html body .LibraryItemBox[data-vf-sub] > .Container { height: 100% !important; background: transparent !important; box-shadow: none !important; }
 
 /* controller focus: Steam lifts the card with translateZ(15px) (1.05x scale) and nudges the date box down 4px = the gap. Pin both. */
 
@@ -162,13 +170,7 @@ html body .LibraryItemBox > .LibraryItemBoxSubscript { margin-top: 0 !important;
 /* !important opacity beat the animation, so the ring never pulsed. Opacity is now left to the animations (base 0 above is not important). */
 @keyframes vf-ring-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* controller/keyboard badge inherited the card's 12px top radius from `.LibraryItemBox *` and got its corners clipped: small own radius, icon never clipped */
-html body .LibraryItemBox [class*="ControllerSupportIcon"] { border-radius: 8px 0 0 0 !important; overflow: visible !important; }
-html body .LibraryItemBox [class*="LibraryItemIcons"], html body .LibraryItemBox [class*="ControllerSupportIcon"] * { border-radius: 0 !important; overflow: visible !important; }
 
-/* badge flush in the card's bottom-right corner (Steam pads the bar 4px) */
-html body .LibraryItemBox.vf-sub [class*="LibraryItemIcons"] { padding: 0 !important; margin: 0 !important; }
-html body .LibraryItemBox.vf-sub [class*="LibraryItemOverlayInnerArea"] > :last-child:not(.LibraryItemBoxSubscript) { padding: 0 !important; }
 
 /* top bar (search/clock header) + tab strip: Steam's 50% black + 100px blur turns it near-black when the page is scrolled/active. Use the same light fog glass as the rest of the theme */
 html body .Header::before, html body [class*="Header"][class*="GamepadMode"]::before { background: rgb(from var(--vf-deep) r g b / .34) !important; backdrop-filter: blur(14px) !important; }
@@ -183,26 +185,17 @@ html body [class*="Header"][class*="GamepadMode"], html body [class*="Header"][c
 
 /* readable top bar: slightly darker glass + bright search placeholder/text over busy art */
 html body .TabHeaderRowWrapper::before { background: rgb(from var(--vf-deep) r g b / .52) !important; }
-html body [class*="SearchBox"]::placeholder, html body input[class*="SearchBox"]::placeholder { color: rgba(240,236,224,.82) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
 html body [class*="SearchBox"], html body input[class*="SearchBox"] { color: var(--vf-text, #f0ece0) !important; mix-blend-mode: normal !important; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
 
-/* Achievements page: the "Hide Global Stats" switch (see bigpicture.custom.js) drawn mirrored, like on the desktop: Steam's "on" (stats shown) looks off */
-[data-vf-hide-switch] { transform: scaleX(-1); }
+/* Achievements page: the "Hide Global Stats" switch (added and mirrored by the Steam+ plugin) drawn mirrored, like on the desktop: Steam's "on" (stats shown) looks off */
 [data-vf-hide-switch] .Track::before, [data-vf-hide-switch] .Track::after { display: none !important; }
 [data-vf-hide-switch][aria-checked="true"] .Track { background: rgb(from var(--vf-deep) r g b / 0.7) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; }
 [data-vf-hide-switch][aria-checked="false"] .Track { background: var(--vf-accent-fill) !important; box-shadow: none !important; }
 
-/* overlay Controller Settings window: Steam fills the page with flat near-black panels; they become see-through so the fog shows */
-html body [class*="ControllerConfiguratorMain"], html body [class*="ControllerConfiguratorWrapper"] [class*="TopSection"], html body [class*="ControllerConfiguratorWrapper"] .Inner { background: transparent !important; }
 
 /* supported-controller checkmark: gold instead of lime green */
 html body [class*="ControllerSupportImage"] svg.Checkmark { color: var(--vf-accent) !important; filter: drop-shadow(0 0 4px rgb(from var(--vf-accent) r g b / .45)); }
 
-/* controller window: the Quick Settings block was a flat near-black square; it becomes a rounded fog-glass card */
-html body [class*="ControllerConfiguratorWrapper"] [class*="BottomSection"] {
-  background: color-mix(in srgb, var(--vf-mist) 7%, var(--vf-panel)) !important; border-radius: 14px !important;
-  box-shadow: inset 0 0 0 1px var(--vf-border) !important; box-sizing: border-box;
-}
 
 /* "YOUR CONTROLLER" tag: gold instead of Steam blue */
 html body .YourControllerLabel { color: #1a1209 !important; border-radius: 6px !important; }
@@ -228,7 +221,6 @@ html body [class*="ConfigurationButton"]:is(.gpfocus, .Focused, :focus, :focus-w
   background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .26), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-mist) 8%, var(--vf-panel)) !important;
   box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .6) !important;
 }
-html body [class*="ConfigurationButton"] [class*="ConfigTitleRow"] { color: var(--vf-highlight); }
 
 /* layout cards: lighter fill, stronger edge and a drop shadow so each one stands apart, with a gap between them */
 html body [class*="ConfigurationButton"]:not(:is(.gpfocus, .Focused, :focus, :focus-within, :hover)) {
@@ -254,9 +246,6 @@ html body :is([class*="TriggerButton"], [class*="BumperButton"], [class*="Select
   background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .28), rgb(from var(--vf-accent) r g b / .12)), color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important;
   box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .65) !important; color: var(--vf-highlight) !important;
 }
-html body [class*="CardinalButtonGroupButton"] * { color: inherit !important; }
-html body [class*="SelectedBinding"], html body [class*="SelectedBinding"] * { color: var(--vf-accent) !important; }
-html body [class*="SelectedBinding"] svg { filter: drop-shadow(0 0 5px rgb(from var(--vf-accent) r g b / .5)); }
 html body :is([class*="TriggerButton"], [class*="BumperButton"], [class*="SelectButton"], [class*="StartButton"]):not([class*="Group"]) { border-color: transparent !important; border-radius: var(--vf-btn-radius, 8px) !important; }
 html body [class*="CardinalButtonGroupButton"] { color: color-mix(in srgb, var(--vf-mist) 60%, var(--vf-deep)) !important; }
 
@@ -302,7 +291,7 @@ html body :is(.w-LJ-CT2uM4-, .Nf22S07W1u0-, .zX5BnFi-hN0-).DialogButton:is(.gpfo
   background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important;
   box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 16px rgb(from var(--vf-accent) r g b / .35) !important; color: var(--vf-highlight) !important;
 }
-html body :is(.w-LJ-CT2uM4-, .Nf22S07W1u0-, .zX5BnFi-hN0-).DialogButton:is(.gpfocus, .gpfocuswithin, :focus, :hover) :is(div, span, svg, path), html body .GenlSarOs7E- .DialogButton._DialogLayout:is(.gpfocus, .gpfocuswithin, :focus, :hover) :is(div, span, svg, path) { color: var(--vf-highlight) !important; fill: currentColor; opacity: 1 !important; }
+html body :is(.w-LJ-CT2uM4-, .Nf22S07W1u0-, .zX5BnFi-hN0-).DialogButton:is(.gpfocus, :focus, :hover) :is(div, span, svg, path), html body .GenlSarOs7E- .DialogButton._DialogLayout:is(.gpfocus, :focus, :hover) :is(div, span, svg, path) { color: var(--vf-highlight) !important; fill: currentColor; opacity: 1 !important; }
 
 /* controller window > View Layout: the flat near-black page is see-through so the fog shows; the focused binding row (Steam grey-blue) is the gold focus look */
 html body .PltMFVlmzCs- { background: transparent !important; }
@@ -318,7 +307,7 @@ html body .wX5zd8908TY- .DialogButton._DialogLayout { background: var(--vf-glass
 html body .wX5zd8908TY- .DialogButton._DialogLayout:is(.gpfocus, .gpfocuswithin, :focus, :hover), html body .bJnp2JbJE5I-.PageListColumn .Focusable:is(.gpfocus, :focus):not(.PageListColumn) {
   background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important;
   box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
-html body .wX5zd8908TY- .DialogButton._DialogLayout:is(.gpfocus, .gpfocuswithin, :focus, :hover) :is(div, span, svg, path) { color: var(--vf-highlight) !important; fill: currentColor; }
+html body .wX5zd8908TY- .DialogButton._DialogLayout:is(.gpfocus, :focus, :hover) :is(div, span, svg, path) { color: var(--vf-highlight) !important; fill: currentColor; }
 
 /* controller window > Edit Layout > binding picker (all tabs: gamepad, mouse, keyboard, numpad, action sets, system, camera), hashed names: chips are fog glass, gold when focused; the selected binding is gold (was Steam blue); the dark band behind the tabs is lighter */
 html body :is(.K-UFoLSQ2m0-, .IEg0JqSHZPc-, .nYuZr5Cg17M-, ._6rAHHpJKzSI-, .IywMQX5lpuQ-, .jhnOjer4l8E-, .jwCsSQtn8zY-, .qCD6-zdZwqo-).Focusable { background: color-mix(in srgb, var(--vf-mist) 14%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-text) !important; }
@@ -332,12 +321,12 @@ html body svg.Vk0Pf6c9oJk- { color: color-mix(in srgb, var(--vf-highlight) 55%, 
 
 /* controller window > gear > Layout Options menu: the focused item was solid white with dark text; now the gold focus look, and the near-black backdrop lets the fog show a bit more */
 html body .O19fZ13-A5w-.contextMenuItem.Focusable:is(.gpfocus, .gpfocuswithin, :focus, :hover) { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
-html body .O19fZ13-A5w-.contextMenuItem.Focusable:is(.gpfocus, .gpfocuswithin, :focus, :hover) * { color: var(--vf-highlight) !important; }
+html body .O19fZ13-A5w-.contextMenuItem.Focusable:is(.gpfocus, :focus, :hover) * { color: var(--vf-highlight) !important; }
 html body .ModalOverlayContent.ModalOverlayBackground { background: rgb(from var(--vf-deep) r g b / .6) !important; }
 
 /* Layout Options: the item that keeps the controller selection when the pointer leaves (Export Layout) showed Steam's flat grey with dim text; it now matches the other glass items */
 html body .O19fZ13-A5w-.contextMenuItem:not(:is(.gpfocus, .gpfocuswithin, :hover)) { background: color-mix(in srgb, var(--vf-mist) 8%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; opacity: 1 !important; }
-html body .O19fZ13-A5w-.contextMenuItem:not(:is(.gpfocus, .gpfocuswithin, :hover)) * { color: var(--vf-text) !important; opacity: 1 !important; }
+html body .O19fZ13-A5w-.contextMenuItem:not(:is(.gpfocus, :hover)) * { color: var(--vf-text) !important; opacity: 1 !important; }
 
 /* Big Picture: the "New to library" banner on game cards was square (the desktop rule never reached this window). Rounded like the LuaTools pill; it reads --vf-btn-radius so the Circular button shape option makes it round */
 html body .lQZUTlSqfik-.rAPr2sikM5g- { border-radius: var(--vf-btn-radius, 8px) !important; }
@@ -345,8 +334,8 @@ html body .lQZUTlSqfik-.rAPr2sikM5g- { border-radius: var(--vf-btn-radius, 8px) 
 /* Big Picture tour 1 (hashed names after the Steam update): the top search box was Steam's flat 30% white (grey); now fog glass with the control ring */
 html body .xoD0HmS4Uks-._1W2RNq2s5io-._6oSz7j-78PM- { background: rgb(from var(--vf-deep) r g b / .5) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; }
 
-/* tab strip band (What's New / Friends / Recommended): its 12px blur smeared the white game title above into a grey glow; plain teal glass instead */
-html body .k18sWxCDbgs-::before { backdrop-filter: none !important; background: linear-gradient(180deg, rgb(from var(--vf-deep) r g b / .78), rgb(from var(--vf-deep) r g b / .55)) !important; }
+/* tab strip band (What's New / Friends / Recommended): Steam's blur smeared the game title above into a grey glow and a dark band cut through it; no band at all, the list below fades out under the tabs instead (see the mask rules at the end) */
+html body .k18sWxCDbgs-::before { backdrop-filter: none !important; background: transparent !important; }
 
 /* Big Picture tour 2, game page: the page behind the hero was Steam's flat grey radial (rgb 36,40,47 to 21,22,22); now the theme's dark teal fog */
 html body .xOfwJtO8ewM-.shMQ9aPAAXY- { background: radial-gradient(100% 100% at 45% 35%, color-mix(in srgb, var(--vf-mist) 24%, var(--vf-deep)) 0%, var(--vf-deep) 100%) !important; }
@@ -387,21 +376,18 @@ html body ._2z011FprYp4-:is(:focus, .gpfocus, .gpfocuswithin, .KlMMMvJKCns-) { b
 html body ._2z011FprYp4-:is(:focus, .gpfocus, .gpfocuswithin):not(.KlMMMvJKCns-) { background-color: rgb(from var(--vf-accent) r g b / .2) !important; box-shadow: inset 0 0 0 1px rgb(from var(--vf-accent) r g b / .45) !important; }
 
 /* Steam-button menu is a separate popup window and cannot blur what is behind it; this empty 240px column in the main window sits exactly under it, so it does the blur (iOS-glass look). Remove with the floating-menu block in Core/widgets.css */
-html body .mV0XPo884B8- { z-index: 99999 !important; background: rgb(from var(--vf-deep) r g b / .55) !important; clip-path: inset(8px 7px 8px 8px round 18px); backdrop-filter: blur(64px) saturate(1.8) !important; -webkit-backdrop-filter: blur(64px) saturate(1.8) !important; }
+html body .mV0XPo884B8- { z-index: 99999 !important; background: none !important; }
 
 /* blur column's wrapper must stack above the top search bar and bottom hint bar (z 7000) so the blur covers the whole panel, top to bottom */
 html body ._85W1mzCisHc-.U-ZDWOhehX4- { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; z-index: 9000 !important; pointer-events: none !important; }
 html body .mV0XPo884B8- { left: 0 !important; top: 40px !important; height: calc(100% - 80px) !important; pointer-events: auto !important; }
 
 /* Quick Access menu blur: like the Steam-button menu, the popup cannot blur the page itself, so the empty column that sizes its window blurs it (clipped to the card: 340px wide, 8px in from top/bottom/right) */
-html body .vAH3wKorak0- { z-index: 99999 !important; background: rgb(from var(--vf-deep) r g b / .55) !important; clip-path: inset(8px 514px 8px 0 round 18px); backdrop-filter: blur(64px) saturate(1.8) !important; -webkit-backdrop-filter: blur(64px) saturate(1.8) !important; }
+html body .vAH3wKorak0- { z-index: 99999 !important; background: none !important; }
 
-/* Blur columns slide in with their panels. Animate clip-path only: a transform would move the popup window, which Steam sizes to this box */
-@keyframes vf-col-in-left { from { clip-path: inset(8px 247px 8px -232px round 18px); } to { clip-path: inset(8px 7px 8px 8px round 18px); } }
-@keyframes vf-col-in-right { from { clip-path: inset(8px 164px 8px 350px round 18px); } to { clip-path: inset(8px 514px 8px 0 round 18px); } }
 
-/* Keep both blur layers rendered while their menu is closed (nearly invisible) so the blur is already warm and attached when the card opens; the slide animation only runs while open */
-html body .mV0XPo884B8-[style*="display: none"], html body .vAH3wKorak0-[style*="display: none"] { display: block !important; opacity: .01 !important; pointer-events: none !important; }
+/* Steam hides these boxes when their menu is closed; they stay (empty, the glass is parked off screen) so it can slide out and back in */
+html body .mV0XPo884B8-[style*="display: none"], html body .vAH3wKorak0-[style*="display: none"] { display: block !important; pointer-events: none !important; }
 
 /* What's New banner: Steam paints solid black behind the image, which shows as black bars at the sides until the page is re-rendered */
 html body .z6FCTQJDaHI-.Panel { background: transparent !important; }
@@ -409,14 +395,11 @@ html body .z6FCTQJDaHI-.Panel { background: transparent !important; }
 /* Steam fades the column wrapper in over .3s; a backdrop-filter inside a semi-transparent parent blurs nothing, so the blur only appeared at the end of the fade. Show the wrapper at full opacity at once so the blur is attached to the card from the first frame. */
 html body ._85W1mzCisHc-.qvzarh029jY-, html body ._85W1mzCisHc-.U-ZDWOhehX4- { opacity: 1 !important; transition: none !important; }
 
-/* Blur columns follow the panels both ways: slide in when the wrapper is open, slide out the moment Steam starts closing it (wrapper loses qvzarh029jY-), so no blur is left behind a leaving card. Quick Access is slowed to .5s to match its panel. */
-@keyframes vf-col-out-left { from { clip-path: inset(8px 7px 8px 8px round 18px); } to { clip-path: inset(8px 247px 8px -232px round 18px); } }
-@keyframes vf-col-out-right { from { clip-path: inset(8px 514px 8px 0 round 18px); } to { clip-path: inset(8px 164px 8px 350px round 18px); } }
-html body ._85W1mzCisHc-.qvzarh029jY- .mV0XPo884B8- { animation: vf-col-in-left .3s cubic-bezier(.16,.86,.43,.99) both !important; }
-html body ._85W1mzCisHc-:not(.qvzarh029jY-) .mV0XPo884B8- { animation: vf-col-out-left .3s cubic-bezier(.16,.86,.43,.99) .015s both !important; }
-html body ._85W1mzCisHc-.qvzarh029jY- .vAH3wKorak0- { animation: vf-col-in-right .5s cubic-bezier(.16,.86,.43,.99) both !important; }
-html body ._85W1mzCisHc-:not(.qvzarh029jY-) .vAH3wKorak0- { animation: vf-col-out-right .32s cubic-bezier(.16,.86,.43,.99) both !important; }
-html body .mV0XPo884B8-[style*="display: none"], html body .vAH3wKorak0-[style*="display: none"] { animation: none !important; }
+/* The glass itself is a card-sized layer inside each column, sliding by transform with the same distance, time and curve as its panel. Opening is started by bigpicture.custom.js (SLIDES) when the menu window shows; the transitions here are the closing slide. It used to animate clip-path on the whole column (854px wide for Quick Access), which redrew the blur every frame and hitched. The column keeps its size: Steam sizes the popup window to it */
+html body :is(.mV0XPo884B8-, .vAH3wKorak0-)::before { content: ""; position: absolute; top: 8px; bottom: 8px; border-radius: 18px; pointer-events: none; will-change: transform; background: rgb(from var(--vf-deep) r g b / .55); backdrop-filter: blur(64px) saturate(1.8); }
+html body .mV0XPo884B8-::before { left: 8px; width: 225px; transform: translateX(-240px); transition: transform .3s cubic-bezier(.16,.86,.43,.99); }
+html body .vAH3wKorak0-::before { left: 0; width: 340px; transform: translateX(348px); transition: transform .25s cubic-bezier(.16,.86,.43,.99); }
+html body ._85W1mzCisHc-.qvzarh029jY- :is(.mV0XPo884B8-, .vAH3wKorak0-)::before { transform: none; }
 
 /* Top search bar: focused/hovered state filled solid white with dark text. Make it glass with light text and a gold ring. */
 html body .xoD0HmS4Uks-._1W2RNq2s5io- .KJ6oUP9jROg- { background: var(--vf-glass-ctl-hover, rgb(from var(--vf-deep) r g b / .85)) !important; border-radius: var(--vf-btn-radius, 8px) !important; box-shadow: var(--vf-glass-ctl-edge) !important; }
@@ -491,7 +474,10 @@ html body img.K8IaOsBnrKc- { border-radius: 10px !important; }
 
 /* avatar + status bar read as ONE rounded square: avatar square on the right, status bar square on the left, only the outer corners rounded (the bar a little less) */
 html body img.SZjygYPGg9E- { border-radius: var(--vf-btn-radius, 8px) 0 0 var(--vf-btn-radius, 8px) !important; }
-html body .avatarHolder .avatarStatus.right, html body .avatarHolder .EeWmhKXgAF8-.avatarStatus { border-radius: 0 3px 3px 0 !important; top: .5px !important; bottom: .5px !important; height: auto !important; }
+html body .avatarHolder .avatarStatus.right, html body .avatarHolder .EeWmhKXgAF8-.avatarStatus:not(.bottom) { border-radius: 0 3px 3px 0 !important; top: .5px !important; bottom: .5px !important; height: auto !important; }
+/* same idea with the bar under the picture (game page friends): the rule above used to stretch it over the whole avatar */
+html body .avatarHolder .EeWmhKXgAF8-.avatarStatus.bottom { border-radius: 0 0 3px 3px !important; }
+html body .avatarHolder .avatarStatus.bottom + img.SZjygYPGg9E- { border-radius: var(--vf-btn-radius, 8px) var(--vf-btn-radius, 8px) 0 0 !important; }
 
 /* Friends feed: the dark box behind each game image showed square corners around the rounded picture; it follows the rounding now */
 html body .jxUdB556VLE- .pkvzFzigwfA- { border-radius: 10px !important; overflow: hidden !important; }
@@ -502,8 +488,6 @@ html body .uk8iAn5JlA8- { border-radius: 10px !important; }
 
 /* hidden-achievement "?" tile */
 
-/* tab bar dim band: at rest (not scrolled) it cut a black stripe through the featured game's title; only dim once the page is scrolled under it */
-html body .k18sWxCDbgs-:not(.-lZeM6FxbKY-)::before { background: transparent !important; }
 
 /* "View more in your Library" end tile: flat grey square -> rounded fog glass like the cards */
 html body .vBiGF8lDUsk-.UkS643S252c- { background: linear-gradient(180deg, rgb(from var(--vf-mist) r g b / .16), rgb(from var(--vf-deep) r g b / .55)) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--vf-border) !important; color: var(--vf-text) !important; }
@@ -520,6 +504,8 @@ html body .NrGnZkQ0oug- img.K8IaOsBnrKc-, html body .NrGnZkQ0oug- .pkvzFzigwfA- 
 /* focused tile grows upward and its LuaTools pill sticks out above it; the virtual grid's overflow clipped the pill's top. Grid starts 16px higher, its content is pushed 16px down (no visible layout change) */
 html body .ReactVirtualized__Grid { margin-top: -16px !important; }
 html body .ReactVirtualized__Grid__innerScrollContainer { top: 16px !important; }
+/* ...and the sideways rows get those 16px back at the bottom: without it the lowest 16px of each card was cut off (Favorites, What's New, friend activity). One row high, so the height can follow the content */
+html body :is(.CVqRHtiJNLc-, .W3VF2QKOZjM-, .XPWs5jjEExY-, .yLieQH34y08-, .APHixkfTUEw-) { height: auto !important; padding-bottom: 16px !important; }
 
 /* dialog buttons (Uninstall / Exit Steam ...): the controller/keyboard focus was invisible on the dark Cancel button. Gold ring like the menu focus */
 html body .DialogButton.gpfocus { box-shadow: 0 0 0 3px var(--vf-highlight), 0 0 16px rgb(from var(--vf-accent) r g b / .5) !important; }
@@ -533,7 +519,7 @@ html body #MainNavMenu-Rest .kn3J3BWkqGc-, html body .kn3J3BWkqGc- { background:
 
 /* every BP menu row: mouse hover = the same gold look as controller focus (was Steam's flat grey); destructive rows hover/focus red */
 html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 14px rgb(from var(--vf-accent) r g b / .3) !important; color: var(--vf-highlight) !important; }
-html body .contextMenuItem:is(:hover, .gpfocus, .gpfocuswithin, :focus) * { color: var(--vf-highlight) !important; }
+html body .contextMenuItem:is(:hover, .gpfocus, :focus) * { color: var(--vf-highlight) !important; }
 html body .contextMenuItem:is([class*="Destructive"], [class*="Danger"], [class*="Red"], [class*="Delete"]):is(:hover, .gpfocus, .gpfocuswithin, :focus) { background: linear-gradient(90deg, color-mix(in srgb, #de3618 34%, transparent), color-mix(in srgb, #de3618 12%, transparent)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important; box-shadow: inset 0 0 0 2px #de3618, 0 0 14px color-mix(in srgb, #de3618 35%, transparent) !important; }
 
 /* search box: typed text always white and visible (it vanished after a mouse click), caret white too */
@@ -552,3 +538,57 @@ html body .BasicUIContextMenu .kn3J3BWkqGc- { height: 6px !important; min-height
 html body .BasicUIContextMenu .OFr-eEHnljA- { filter: none !important; }
 /* Power menu: a little space between the buttons */
 html body .BasicUIContextMenu .OFr-eEHnljA- { gap: 2px !important; }
+
+/* Demo corner ribbon: the card motion kill above ("Container *") also removed Steam's 45 degree tilt, leaving a flat bar across the art */
+html body .Mmrl2YbrvEU-:not(#vf-x) { transform: rotate(-45deg) !important; }
+/* game page: the Stop (X) button is joined to Resume as one rounded control, in the theme's destructive red */
+html body ._6zRTHazBDxM- > .NqRpsQEXuPQ-.Panel { flex: 0 0 48px !important; margin-left: 0 !important; border-radius: 0 11.2px 11.2px 0 !important; background: linear-gradient(180deg, rgb(255 150 150 / .22), rgb(229 72 77 / .10)), color-mix(in srgb, var(--vf-deep) 62%, #e5484d) !important; box-shadow: 0 6px 18px rgb(0 0 0 / .4), inset 0 0 0 1px rgb(255 130 135 / .6) !important; color: #fde4e4 !important; transition: box-shadow .15s ease, filter .15s ease; }
+html body ._6zRTHazBDxM- > .NqRpsQEXuPQ-.Panel:is(:hover, :focus, .gpfocus) { filter: brightness(1.25) !important; box-shadow: 0 0 20px rgb(229 72 77 / .55), inset 0 0 0 2px rgb(255 190 195 / .95) !important; color: #fff !important; }
+/* Resume keeps square right corners only while something follows it (the Stop button) */
+html body ._6zRTHazBDxM- > .ucMtLnTJ6s4-.Focusable:not(:last-child):not(#vf-x) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+
+/* LuaTools cards (marked by the LuaTools Tools plugin, which draws the purple outline): no second, gold ring on focus/hover; the purple one brightens and pulses with the gold ring's timing instead */
+html body .LibraryItemBox[data-ltt-lua][data-ltt-lua][data-ltt-lua]::after { box-shadow: none !important; animation: none !important; opacity: 0 !important; }
+html body .LibraryItemBox[data-ltt-lua]:is(.ShowAsHovered, .gpfocus, .gpfocuswithin, :focus, :focus-within) > .ltt-outline,
+html body .Focusable:is(.gpfocus, :focus) > .LibraryItemBox[data-ltt-lua] > .ltt-outline {
+  border-color: #cdb6ff !important; box-shadow: inset 0 0 14px rgb(185 156 240 / .5), 0 12px 30px rgba(0,0,0,.55), 0 0 22px rgb(185 156 240 / .85) !important;
+  animation: vf-ring-pulse2 1.4s ease-in-out infinite !important; /* no vf-ring-in: this outline is already visible, fading in from 0 made it flash */
+}
+html body .LibraryItemBox[data-ltt-lua] > .ltt-outline { transition: border-color .25s ease, box-shadow .25s ease !important; }
+
+/* game page: the art starts below the 40px top bar, so the bar and its blur no longer cover the image or the Demo ribbon */
+html body .Eduj5UGA4kg-:not(#vf-x) { margin-top: 40px !important; }
+
+/* game page icon buttons (controller, settings gear, favorite): Steam turned them into a white, nearly square box on hover/focus; now the gold glow of the other buttons */
+html body ._9bDYflwE-1c-.Focusable:is(.gpfocus, :focus, :hover) {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 16px rgb(from var(--vf-accent) r g b / .35) !important; border-radius: var(--vf-btn-radius, 8px) !important; color: var(--vf-highlight) !important;
+}
+html body ._9bDYflwE-1c-.Focusable:is(.gpfocus, :focus, :hover) :is(svg, path) { color: var(--vf-highlight) !important; fill: currentColor !important; }
+/* only under the mouse, not the selected one: softer gold, so two buttons never look selected at once */
+html body ._9bDYflwE-1c-.Focusable:hover:not(:is(.gpfocus, :focus)) { background: rgb(from var(--vf-accent) r g b / .14) !important; box-shadow: inset 0 0 0 2px rgb(from var(--vf-accent) r g b / .55) !important; }
+
+/* Tag button on the game page (Game Tags plugin): a white see-through pill; now the same glass square and gold highlight as the buttons beside it */
+html body .game-tags-bpm-focus, html body .game-tags-bpm-focus > div { border-radius: var(--vf-btn-radius, 8px) !important; }
+html body .game-tags-bpm-focus > div { background: var(--vf-glass-ctl) !important; border: 0 !important; box-shadow: var(--vf-glass-ctl-edge) !important; }
+html body .game-tags-bpm-focus:hover > div { background: rgb(from var(--vf-accent) r g b / .14) !important; box-shadow: inset 0 0 0 2px rgb(from var(--vf-accent) r g b / .55) !important; color: var(--vf-highlight) !important; }
+html body .game-tags-bpm-focus:is(.gpfocus, :focus) { outline: none !important; box-shadow: none !important; }
+html body .game-tags-bpm-focus:is(.gpfocus, :focus) > div {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important;
+  box-shadow: inset 0 0 0 2px var(--vf-accent), 0 0 16px rgb(from var(--vf-accent) r g b / .35) !important; color: var(--vf-highlight) !important;
+}
+
+/* tabs over a scrolled list (home: What's New / Friends / Recommended): the list keeps its own scroll position, so its cards showed right behind the tab names.
+   Steam hid that with a heavy blur; here the list fades out just under the tabs instead, and the dark band is not needed any more */
+html body .k18sWxCDbgs-.-lZeM6FxbKY- ~ .w1mFrfsGzvk- { -webkit-mask-image: linear-gradient(180deg, transparent 50px, #000 82px) !important; mask-image: linear-gradient(180deg, transparent 50px, #000 82px) !important; }
+html body .zlF-Nsad4p4-.Ow-vcu4p5Vk- > .k18sWxCDbgs-.-lZeM6FxbKY- ~ .w1mFrfsGzvk- { -webkit-mask-image: linear-gradient(180deg, transparent 90px, #000 122px) !important; mask-image: linear-gradient(180deg, transparent 90px, #000 122px) !important; }
+
+/* home > Friends > Favorites: friend cards and View Friends List were flat grey squares; rounded glass with the same gold highlight as the other buttons */
+html body :is(.IXdZTkHQzj4-, ._34lSXWnOJ08-) { background: var(--vf-glass-ctl) !important; box-shadow: var(--vf-glass-ctl-edge) !important; border-radius: var(--vf-btn-radius, 8px) !important; outline: none !important; transition: background .15s, box-shadow .15s; }
+html body :is(.IXdZTkHQzj4-, ._34lSXWnOJ08-):hover { background: rgb(from var(--vf-accent) r g b / .14) !important; box-shadow: inset 0 0 0 2px rgb(from var(--vf-accent) r g b / .55) !important; }
+html body :is(.IXdZTkHQzj4-, ._34lSXWnOJ08-):is(.gpfocus, :focus) {
+  background: linear-gradient(90deg, rgb(from var(--vf-accent) r g b / .30), rgb(from var(--vf-accent) r g b / .10)), color-mix(in srgb, var(--vf-deep) 80%, var(--vf-panel)) !important;
+  box-shadow: var(--vf-glass-ctl-edge) !important; /* no gold ring here: Steam draws its own ring around the selected card, two looked doubled */
+}
+html body ._34lSXWnOJ08-:is(.gpfocus, :focus, :hover) { color: var(--vf-highlight) !important; }
+html body .IXdZTkHQzj4- > .E6PH4y7-F5w- { background: transparent !important; }
